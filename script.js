@@ -1347,107 +1347,64 @@ const maxBurstLeaves = isMobileDevice ? 4 : 8;
     });
 })();
 /* =====================================
-   PRODUCTS IN-VIEW STAGGER & TAP LEAVES
+   FLOATING LEAVES, TOMATOES & GREENS ENGINE
+   Safe DOM Creation + Mobile Guard
 ===================================== */
-(function initProductsRevealAndTapLeaves() {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+(function initProduceMotion() {
+    if (window.__alRayedProduceMotionInit) return;
+    window.__alRayedProduceMotionInit = true;
+
     const ambientBg = document.querySelector(".ambient-bg");
+    if (!ambientBg || ambientBg.querySelector(".produce-field")) return;
 
-    if (ambientBg && !ambientBg.querySelector(".lodge-drift-layer")) {
-        const layer = document.createElement("div");
-        layer.className = "lodge-drift-layer";
-        layer.setAttribute("aria-hidden", "true");
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const field = document.createElement("div");
+    field.className = "produce-field";
+    field.setAttribute("aria-hidden", "true");
 
-        ["c1", "c2"].forEach((cls) => {
-            const c = document.createElement("span");
-            c.className = `lodge-contour ${cls}`;
-            layer.appendChild(c);
-        });
+    const items = [
+        { type: "leaf-green", top: "10%", left: "7%",  size: 38, dur: "8.2s", delay: "0s",    dx: 38,  dy: 28,  r1: -20, r2: 24,  op: 0.32 },
+        { type: "tomato",     top: "15%", left: "22%", size: 32, dur: "9.0s", delay: "-1.6s", dx: -30, dy: 34,  r1: -12, r2: 14,  op: 0.34 },
+        { type: "leaf-gold",  top: "12%", left: "46%", size: 34, dur: "7.8s", delay: "-2.8s", dx: 34,  dy: -24, r1: 18,  r2: -22, op: 0.28 },
+        { type: "greens",     top: "17%", left: "71%", size: 36, dur: "8.6s", delay: "-1.2s", dx: -36, dy: 28,  r1: -16, r2: 20,  op: 0.30 },
+        { type: "leaf-green", top: "11%", left: "90%", size: 42, dur: "8.4s", delay: "-3.5s", dx: -40, dy: 30,  r1: 22,  r2: -26, op: 0.32 },
 
-        ambientBg.appendChild(layer);
-    }
+        { type: "greens",     top: "36%", left: "9%",  size: 34, dur: "8.8s", delay: "-2.0s", dx: 34,  dy: -28, r1: -14, r2: 18,  op: 0.28 },
+        { type: "leaf-gold",  top: "40%", left: "31%", size: 30, dur: "7.6s", delay: "-4.0s", dx: -28, dy: 24,  r1: 16,  r2: -24, op: 0.26 },
+        { type: "tomato",     top: "34%", left: "58%", size: 34, dur: "9.2s", delay: "-1.8s", dx: 36,  dy: 26,  r1: -10, r2: 12,  op: 0.30 },
+        { type: "leaf-green", top: "42%", left: "85%", size: 38, dur: "8.0s", delay: "-3.0s", dx: -36, dy: -28, r1: -22, r2: 22,  op: 0.30 },
 
-    const productsSection = document.querySelector(".products-section");
+        { type: "tomato",     top: "63%", left: "8%",  size: 36, dur: "8.7s", delay: "-1.4s", dx: 38,  dy: -30, r1: -12, r2: 14,  op: 0.32 },
+        { type: "leaf-green", top: "67%", left: "27%", size: 34, dur: "7.9s", delay: "-3.6s", dx: -32, dy: -24, r1: 20,  r2: -22, op: 0.28 },
+        { type: "greens",     top: "61%", left: "53%", size: 32, dur: "8.5s", delay: "-2.4s", dx: 30,  dy: 28,  r1: -16, r2: 18,  op: 0.26 },
+        { type: "leaf-gold",  top: "69%", left: "77%", size: 40, dur: "8.1s", delay: "-0.9s", dx: -38, dy: -28, r1: 18,  r2: -26, op: 0.30 },
+        { type: "tomato",     top: "58%", left: "92%", size: 30, dur: "9.1s", delay: "-4.2s", dx: -28, dy: 24,  r1: -10, r2: 12,  op: 0.28 },
 
-    function assignCardDelays() {
-        if (!productsSection) return;
-        const cards = productsSection.querySelectorAll(".product-card");
-        cards.forEach((card, idx) => {
-            card.style.setProperty("--card-delay", `${Math.min(idx * 65, 420)}ms`);
-        });
-    }
+        { type: "leaf-gold",  top: "84%", left: "15%", size: 38, dur: "8.3s", delay: "-2.1s", dx: 34,  dy: -30, r1: 22,  r2: -20, op: 0.28 },
+        { type: "greens",     top: "87%", left: "43%", size: 34, dur: "7.7s", delay: "-3.8s", dx: -32, dy: -26, r1: -18, r2: 20,  op: 0.26 },
+        { type: "leaf-green", top: "82%", left: "69%", size: 36, dur: "8.6s", delay: "-1.5s", dx: 32,  dy: -28, r1: 16,  r2: -24, op: 0.28 },
+        { type: "tomato",     top: "89%", left: "88%", size: 34, dur: "9.0s", delay: "-2.9s", dx: -34, dy: -24, r1: -12, r2: 14,  op: 0.30 }
+    ];
 
-    function triggerProductsInView() {
-        if (!productsSection) return;
-        assignCardDelays();
-        productsSection.classList.add("products-in-view");
-    }
+    const list = isMobile ? items.slice(0, 8) : items;
+    const fragment = document.createDocumentFragment();
 
-    if (productsSection) {
-        assignCardDelays();
-
-        if (isMobile || !("IntersectionObserver" in window)) {
-            triggerProductsInView();
-        } else {
-            const observer = new IntersectionObserver(
-                (entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            triggerProductsInView();
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                },
-                { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-            );
-
-            observer.observe(productsSection);
-        }
-
-        const grid = productsSection.querySelector(".products-grid");
-        if (grid && "MutationObserver" in window) {
-            const mutObs = new MutationObserver(() => {
-                if (productsSection.classList.contains("products-in-view")) {
-                    assignCardDelays();
-                }
-            });
-            mutObs.observe(grid, { childList: true });
-        }
-    }
-
-    /* تطاير ورق الشجر عند الضغط على الأزرار */
-    document.addEventListener("click", (e) => {
-        const btn = e.target.closest("button, .shop-now-btn, .learn-more-btn, .whatsapp-btn");
-        if (!btn) return;
-
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX || rect.left + rect.width / 2;
-        const y = e.clientY || rect.top + rect.height / 2;
-        const count = isMobile ? 4 : 7;
-        const tones = ["green", "gold"];
-
-        for (let i = 0; i < count; i++) {
-            const p = document.createElement("span");
-            const tone = tones[i % tones.length];
-            const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
-            const dist = 32 + Math.random() * 38;
-            const tx = Math.cos(angle) * dist;
-            const ty = Math.sin(angle) * dist - 14;
-            const size = 15 + Math.round(Math.random() * 8);
-            const rot = Math.round(Math.random() * 360);
-            const dur = 620 + Math.round(Math.random() * 200);
-
-            p.className = `tap-leaf-pop ${tone}`;
-            p.style.setProperty("--tp-x", `${x}px`);
-            p.style.setProperty("--tp-y", `${y}px`);
-            p.style.setProperty("--tp-tx", `${tx.toFixed(1)}px`);
-            p.style.setProperty("--tp-ty", `${ty.toFixed(1)}px`);
-            p.style.setProperty("--tp-size", `${size}px`);
-            p.style.setProperty("--tp-rot", `${rot}deg`);
-            p.style.setProperty("--tp-dur", `${dur}ms`);
-
-            document.body.appendChild(p);
-            setTimeout(() => p.remove(), dur + 60);
-        }
+    list.forEach((it) => {
+        const el = document.createElement("span");
+        el.className = `produce-item ${it.type}`;
+        el.style.setProperty("--p-top", it.top);
+        el.style.setProperty("--p-left", it.left);
+        el.style.setProperty("--p-size", `${it.size}px`);
+        el.style.setProperty("--p-dur", it.dur);
+        el.style.setProperty("--p-delay", it.delay);
+        el.style.setProperty("--p-dx", `${it.dx}px`);
+        el.style.setProperty("--p-dy", `${it.dy}px`);
+        el.style.setProperty("--p-r1", `${it.r1}deg`);
+        el.style.setProperty("--p-r2", `${it.r2}deg`);
+        el.style.setProperty("--p-op", String(it.op));
+        fragment.appendChild(el);
     });
+
+    field.appendChild(fragment);
+    ambientBg.appendChild(field);
 })();
