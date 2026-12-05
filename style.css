@@ -2600,3 +2600,148 @@ body.dark-mode .search-box input::placeholder {
         -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
     }
 }
+/* =====================================
+   CLEAN LAYOUT & STABILITY FIX
+   Fix Search Alignment | Remove Layer Clutter | Crisp UI
+===================================== */
+
+/* إزالة طبقات الخلفية المتداخلة والإبقاء على خلفية ناعمة ومتوازنة */
+.ambient-bg .silk-field,
+.ambient-bg .shimmer-field,
+.ambient-bg .leaves-field,
+.ambient-bg .ux-stage,
+.ambient-bg .lodge-drift-layer,
+.ambient-bg .orb-3 {
+    display: none !important;
+}
+
+.ambient-bg {
+    background: linear-gradient(145deg, #E8F2E8 0%, #F5F8F2 55%, #F6E9CE 100%) !important;
+}
+
+.ambient-bg .orb-1 {
+    display: block !important;
+    width: 420px !important;
+    height: 420px !important;
+    top: -100px !important;
+    right: -80px !important;
+    filter: blur(75px) !important;
+    opacity: 0.55 !important;
+    background: radial-gradient(circle, rgba(30, 99, 69, 0.24) 0%, transparent 72%) !important;
+    animation: none !important;
+}
+
+.ambient-bg .orb-2 {
+    display: block !important;
+    width: 400px !important;
+    height: 400px !important;
+    bottom: -90px !important;
+    left: -80px !important;
+    filter: blur(75px) !important;
+    opacity: 0.55 !important;
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.22) 0%, transparent 72%) !important;
+    animation: none !important;
+}
+
+/* ضبط شريط البحث والهيرو بدون قص أو تزحزح */
+.hero-section {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 40px !important;
+    padding: 36px 4% 32px !important;
+    max-width: 1340px !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+}
+
+.hero-text {
+    flex: 1.15 !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+
+.search-box {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    padding: 6px !important;
+    border-radius: 50px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1.5px solid rgba(22, 56, 41, 0.16) !important;
+    box-shadow: 0 10px 26px rgba(16, 42, 30, 0.08) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: hidden !important;
+    margin-bottom: 20px !important;
+}
+
+.search-box input {
+    flex: 1 !important;
+    min-width: 0 !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    padding: 10px 16px !important;
+    font-size: 15px !important;
+    color: #0F241A !important;
+}
+
+.search-box button {
+    flex-shrink: 0 !important;
+    background: #1E6345 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 10px 26px !important;
+    border-radius: 50px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+}
+
+/* كروت المنتجات وتصنيفات واضحة ومرتبة */
+.product-card,
+.category-btn:not(.active),
+.learn-more-btn {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid rgba(22, 56, 41, 0.12) !important;
+    box-shadow: 0 8px 24px rgba(16, 42, 30, 0.06) !important;
+}
+
+.category-btn:not(.active),
+.learn-more-btn {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(22, 56, 41, 0.14) !important;
+}
+
+/* إبعاد زر واتساب قليلاً عن أطراف العناصر في الشاشات المتوسطة */
+.floating-wa {
+    bottom: 20px !important;
+    right: 20px !important;
+    z-index: 1100 !important;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        flex-direction: column !important;
+        text-align: center !important;
+        padding: 24px 4% !important;
+        gap: 24px !important;
+    }
+
+    .search-box {
+        margin: 0 auto 18px !important;
+        max-width: 100% !important;
+    }
+
+    .hero-buttons {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+    }
+}
