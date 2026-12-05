@@ -1800,174 +1800,166 @@ body.dark-mode .ambient-bg .leaf-item {
     }
 }
 /* =====================================
-   LUXURY SHIMMER ORBS & RIPPLE BURST
-   Lightweight, Smooth on Mobile & Desktop
+  /* =====================================
+   SILK CONTOUR WAVES & DOUBLE HALO TAP
 ===================================== */
 
-.ambient-bg .leaves-field {
+.ambient-bg .shimmer-field {
     display: none !important;
 }
 
-.ambient-bg .shimmer-field {
+.ambient-bg .silk-field {
     position: absolute;
-    inset: 0;
+    inset: -12%;
     overflow: hidden;
     pointer-events: none;
 }
 
-/* حلقات ضوئية هندسية فخمة وناعمة بدون blur ثقيل */
-.ambient-bg .aura-ring {
+.ambient-bg .silk-wave {
     position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
+    width: 145%;
+    height: 320px;
+    left: -22%;
+    border-radius: 44% 56% 48% 52% / 62% 38% 62% 38%;
     will-change: transform;
 }
 
-.ambient-bg .aura-ring.ring-a {
-    width: 340px;
-    height: 340px;
+.ambient-bg .silk-wave.wave-1 {
     top: 12%;
-    left: 6%;
-    border: 1.5px solid rgba(37, 89, 65, 0.14);
-    background: radial-gradient(circle, rgba(216, 243, 220, 0.22) 0%, transparent 70%);
-    animation: ringGlideA 14s ease-in-out infinite alternate;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(37, 89, 65, 0.11) 30%,
+        rgba(52, 211, 153, 0.14) 55%,
+        rgba(217, 119, 6, 0.09) 80%,
+        transparent 100%
+    );
+    animation: silkFlowA 14s ease-in-out infinite alternate;
 }
 
-.ambient-bg .aura-ring.ring-b {
-    width: 280px;
-    height: 280px;
-    bottom: 14%;
-    right: 8%;
-    border: 1.5px solid rgba(217, 119, 6, 0.16);
-    background: radial-gradient(circle, rgba(254, 243, 199, 0.22) 0%, transparent 70%);
-    animation: ringGlideB 16s ease-in-out infinite alternate;
+.ambient-bg .silk-wave.wave-2 {
+    top: 44%;
+    height: 290px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(217, 119, 6, 0.11) 28%,
+        rgba(251, 191, 36, 0.13) 52%,
+        rgba(37, 89, 65, 0.10) 78%,
+        transparent 100%
+    );
+    animation: silkFlowB 17s ease-in-out infinite alternate;
 }
 
-/* نقاط ضوئية متلألئة فخمة */
-.ambient-bg .spark-dot {
-    position: absolute;
-    width: var(--s-size, 7px);
-    height: var(--s-size, 7px);
-    top: var(--s-top, 50%);
-    left: var(--s-left, 50%);
-    border-radius: 50%;
-    opacity: var(--s-op, 0.45);
-    will-change: transform, opacity;
-    animation: sparkFloat var(--s-dur, 7s) ease-in-out infinite alternate;
-    animation-delay: var(--s-delay, 0s);
+.ambient-bg .silk-wave.wave-3 {
+    bottom: 8%;
+    height: 310px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(22, 56, 41, 0.12) 35%,
+        rgba(217, 119, 6, 0.11) 68%,
+        transparent 100%
+    );
+    animation: silkFlowC 19s ease-in-out infinite alternate;
 }
 
-.ambient-bg .spark-dot.gold {
-    background: radial-gradient(circle, #FBBF24 0%, rgba(217, 119, 6, 0.2) 75%, transparent 100%);
-    box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
-}
-
-.ambient-bg .spark-dot.emerald {
-    background: radial-gradient(circle, #34D399 0%, rgba(37, 89, 65, 0.2) 75%, transparent 100%);
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.35);
-}
-
-@keyframes ringGlideA {
-    0% { transform: translate3d(0, 0, 0) scale(0.96); }
-    100% { transform: translate3d(45px, 35px, 0) scale(1.06); }
-}
-
-@keyframes ringGlideB {
-    0% { transform: translate3d(0, 0, 0) scale(1.04); }
-    100% { transform: translate3d(-50px, -35px, 0) scale(0.95); }
-}
-
-@keyframes sparkFloat {
+@keyframes silkFlowA {
     0% {
-        transform: translate3d(0, 0, 0) scale(0.85);
-        opacity: calc(var(--s-op, 0.45) * 0.55);
-    }
-    50% {
-        opacity: var(--s-op, 0.45);
+        transform: translate3d(-4%, -18px, 0) rotate(-2.5deg) scaleY(0.95);
     }
     100% {
-        transform: translate3d(var(--s-dx, 24px), var(--s-dy, -26px), 0) scale(1.2);
-        opacity: calc(var(--s-op, 0.45) * 0.7);
+        transform: translate3d(4%, 22px, 0) rotate(2.5deg) scaleY(1.08);
     }
 }
 
-/* أنيميشن الضغط على الأزرار: موجة ضوئية ناعمة + شرارات خفيفة */
-.btn-ripple-ring {
-    position: fixed;
-    left: var(--r-x, 0px);
-    top: var(--r-y, 0px);
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid rgba(217, 119, 6, 0.75);
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 3000;
-    transform: translate(-50%, -50%) scale(0.3);
-    opacity: 0.9;
-    will-change: transform, opacity;
-    animation: rippleExpand 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes rippleExpand {
+@keyframes silkFlowB {
     0% {
-        opacity: 0.9;
-        transform: translate(-50%, -50%) scale(0.3);
+        transform: translate3d(4%, 16px, 0) rotate(2deg) scaleY(1.05);
     }
     100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(4.2);
+        transform: translate3d(-4%, -20px, 0) rotate(-2.5deg) scaleY(0.94);
     }
 }
 
-.btn-spark-particle {
+@keyframes silkFlowC {
+    0% {
+        transform: translate3d(-3%, 12px, 0) rotate(-1.5deg) scaleY(1);
+    }
+    100% {
+        transform: translate3d(3%, -18px, 0) rotate(2deg) scaleY(1.06);
+    }
+}
+
+/* نبضة مزدوجة فخمة عند الضغط على أي زرار */
+.btn-halo-wave {
     position: fixed;
-    left: var(--p-x, 0px);
-    top: var(--p-y, 0px);
-    width: var(--p-size, 7px);
-    height: var(--p-size, 7px);
+    left: var(--h-x, 0px);
+    top: var(--h-y, 0px);
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
+    border: 2px solid rgba(217, 119, 6, 0.8);
+    box-shadow: 0 0 0 6px rgba(37, 89, 65, 0.22);
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, transparent 72%);
     pointer-events: none;
     z-index: 3000;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.95;
     will-change: transform, opacity;
-    animation: sparkBurstOut var(--p-dur, 620ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: haloExpand 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.btn-spark-particle.gold {
-    background: #FBBF24;
-    box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
-}
-
-.btn-spark-particle.green {
-    background: #34D399;
-    box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
-}
-
-@keyframes sparkBurstOut {
+@keyframes haloExpand {
     0% {
         opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.6);
+        transform: translate(-50%, -50%) scale(0.25);
     }
     100% {
         opacity: 0;
-        transform:
-            translate(
-                calc(-50% + var(--p-tx, 35px)),
-                calc(-50% + var(--p-ty, -35px))
-            )
-            scale(0.15);
+        transform: translate(-50%, -50%) scale(4.4);
     }
 }
 
-/* تخفيف إضافي للموبايل لضمان سلاسة تامة بدون أي ريلود أو تهنيج */
+/* دارك مود */
+body.dark-mode .silk-wave.wave-1 {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(52, 211, 153, 0.09) 35%,
+        rgba(16, 185, 129, 0.12) 60%,
+        transparent 100%
+    );
+}
+
+body.dark-mode .silk-wave.wave-2 {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(245, 158, 11, 0.10) 35%,
+        rgba(251, 191, 36, 0.12) 62%,
+        transparent 100%
+    );
+}
+
+body.dark-mode .silk-wave.wave-3 {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(52, 211, 153, 0.08) 40%,
+        rgba(245, 158, 11, 0.08) 75%,
+        transparent 100%
+    );
+}
+
+/* تخفيف للموبايل لضمان ثبات كامل */
 @media (max-width: 768px) {
-    .ambient-bg .aura-ring {
-        display: none;
+    .ambient-bg .silk-wave {
+        height: 220px;
+        opacity: 0.75;
     }
 
-    .ambient-bg .spark-dot:nth-child(n+9) {
+    .ambient-bg .silk-wave.wave-3 {
         display: none;
     }
 }

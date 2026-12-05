@@ -1186,88 +1186,22 @@ const isMobileDevice = window.matchMedia("(max-width: 768px)").matches;
 const maxBurstLeaves = isMobileDevice ? 4 : 8;
 
 /* =====================================
-   LUXURY AMBIENT SPARKS & BUTTON RIPPLE
+   SILK WAVES & DOUBLE HALO TAP EFFECT
 ===================================== */
-(function initLuxuryMotion() {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+(function initSilkMotion() {
     const ambientBg = document.querySelector(".ambient-bg");
-
-    if (ambientBg && !ambientBg.querySelector(".shimmer-field")) {
+    if (ambientBg && !ambientBg.querySelector(".silk-field")) {
         const field = document.createElement("div");
-        field.className = "shimmer-field";
+        field.className = "silk-field";
         field.setAttribute("aria-hidden", "true");
 
-        const ringA = document.createElement("span");
-        ringA.className = "aura-ring ring-a";
-        field.appendChild(ringA);
-
-        const ringB = document.createElement("span");
-        ringB.className = "aura-ring ring-b";
-        field.appendChild(ringB);
-
-        const sparks = [
-            { top: "14%", left: "12%", size: 8, tone: "gold",    dur: "6.5s", delay: "0s",    dx: 24,  dy: -22, op: 0.5 },
-            { top: "20%", left: "34%", size: 6, tone: "emerald", dur: "7.2s", delay: "-1.5s", dx: -20, dy: 24,  op: 0.42 },
-            { top: "16%", left: "65%", size: 7, tone: "gold",    dur: "6.8s", delay: "-2.5s", dx: 22,  dy: -18, op: 0.48 },
-            { top: "24%", left: "86%", size: 8, tone: "emerald", dur: "7.5s", delay: "-1s",   dx: -24, dy: -20, op: 0.44 },
-            { top: "45%", left: "9%",  size: 6, tone: "emerald", dur: "6.9s", delay: "-3s",   dx: 20,  dy: 22,  op: 0.40 },
-            { top: "50%", left: "52%", size: 7, tone: "gold",    dur: "7.4s", delay: "-2s",   dx: -18, dy: -24, op: 0.45 },
-            { top: "48%", left: "91%", size: 6, tone: "gold",    dur: "6.6s", delay: "-3.8s", dx: -22, dy: 18,  op: 0.42 },
-            { top: "74%", left: "16%", size: 8, tone: "gold",    dur: "7.1s", delay: "-1.2s", dx: 24,  dy: -24, op: 0.48 },
-            { top: "78%", left: "44%", size: 6, tone: "emerald", dur: "6.7s", delay: "-2.8s", dx: 18,  dy: -20, op: 0.40 },
-            { top: "76%", left: "75%", size: 8, tone: "gold",    dur: "7.3s", delay: "-4s",   dx: -24, dy: -22, op: 0.46 },
-            { top: "86%", left: "88%", size: 6, tone: "emerald", dur: "6.9s", delay: "-1.8s", dx: -20, dy: -18, op: 0.42 }
-        ];
-
-        sparks.forEach((sp) => {
-            const dot = document.createElement("span");
-            dot.className = `spark-dot ${sp.tone}`;
-            dot.style.setProperty("--s-top", sp.top);
-            dot.style.setProperty("--s-left", sp.left);
-            dot.style.setProperty("--s-size", `${sp.size}px`);
-            dot.style.setProperty("--s-dur", sp.dur);
-            dot.style.setProperty("--s-delay", sp.delay);
-            dot.style.setProperty("--s-dx", `${sp.dx}px`);
-            dot.style.setProperty("--s-dy", `${sp.dy}px`);
-            dot.style.setProperty("--s-op", String(sp.op));
-            field.appendChild(dot);
+        ["wave-1", "wave-2", "wave-3"].forEach((cls) => {
+            const wave = document.createElement("span");
+            wave.className = `silk-wave ${cls}`;
+            field.appendChild(wave);
         });
 
         ambientBg.appendChild(field);
-    }
-
-    function triggerButtonEffect(x, y) {
-        const ring = document.createElement("span");
-        ring.className = "btn-ripple-ring";
-        ring.style.setProperty("--r-x", `${x}px`);
-        ring.style.setProperty("--r-y", `${y}px`);
-        document.body.appendChild(ring);
-        setTimeout(() => ring.remove(), 580);
-
-        const count = isMobile ? 5 : 9;
-        const tones = ["gold", "green"];
-
-        for (let i = 0; i < count; i++) {
-            const p = document.createElement("span");
-            const tone = tones[i % tones.length];
-            const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
-            const dist = 28 + Math.random() * 34;
-            const tx = Math.cos(angle) * dist;
-            const ty = Math.sin(angle) * dist - 10;
-            const size = 5 + Math.round(Math.random() * 4);
-            const dur = 520 + Math.round(Math.random() * 180);
-
-            p.className = `btn-spark-particle ${tone}`;
-            p.style.setProperty("--p-x", `${x}px`);
-            p.style.setProperty("--p-y", `${y}px`);
-            p.style.setProperty("--p-tx", `${tx.toFixed(1)}px`);
-            p.style.setProperty("--p-ty", `${ty.toFixed(1)}px`);
-            p.style.setProperty("--p-size", `${size}px`);
-            p.style.setProperty("--p-dur", `${dur}ms`);
-
-            document.body.appendChild(p);
-            setTimeout(() => p.remove(), dur + 50);
-        }
     }
 
     document.addEventListener("click", (e) => {
@@ -1276,6 +1210,12 @@ const maxBurstLeaves = isMobileDevice ? 4 : 8;
         const rect = btn.getBoundingClientRect();
         const x = e.clientX || rect.left + rect.width / 2;
         const y = e.clientY || rect.top + rect.height / 2;
-        triggerButtonEffect(x, y);
+
+        const halo = document.createElement("span");
+        halo.className = "btn-halo-wave";
+        halo.style.setProperty("--h-x", `${x}px`);
+        halo.style.setProperty("--h-y", `${y}px`);
+        document.body.appendChild(halo);
+        setTimeout(() => halo.remove(), 550);
     });
 })();
