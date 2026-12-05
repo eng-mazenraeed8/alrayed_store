@@ -3451,3 +3451,18 @@ html.dark-mode,
 body.dark-mode {
     background-color: #0B1913 !important;
 }
+/* =====================================
+   MINIMAL CLEAN UI (HIDE DECORATIVE EMOJIS/ICONS)
+===================================== */
+.feature-card .feature-icon,
+.feature-card .emoji,
+.badge-emoji,
+.hero-badge .emoji,
+.btn .emoji,
+.nav-item .emoji {
+    display: none !important;
+}
+
+.feature-card {
+    text-align: right;
+}
