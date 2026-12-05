@@ -1186,36 +1186,163 @@ const isMobileDevice = window.matchMedia("(max-width: 768px)").matches;
 const maxBurstLeaves = isMobileDevice ? 4 : 8;
 
 /* =====================================
-   SILK WAVES & DOUBLE HALO TAP EFFECT
+   /* =====================================
+   INTERACTIVE RIBBONS, CHASING LEAVES & RELOAD CASCADE
 ===================================== */
-(function initSilkMotion() {
+(function initInteractiveStage() {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const ambientBg = document.querySelector(".ambient-bg");
-    if (ambientBg && !ambientBg.querySelector(".silk-field")) {
-        const field = document.createElement("div");
-        field.className = "silk-field";
-        field.setAttribute("aria-hidden", "true");
+    let stage = null;
 
-        ["wave-1", "wave-2", "wave-3"].forEach((cls) => {
-            const wave = document.createElement("span");
-            wave.className = `silk-wave ${cls}`;
-            field.appendChild(wave);
+    const leafSpecs = [
+        { top: "18%", left: "10%", size: 28, tone: "green", op: 0.34, factor: 0.45, phase: 0.0 },
+        { top: "21%", left: "16%", size: 22, tone: "gold",  op: 0.30, factor: 0.55, phase: 0.4 },
+        { top: "24%", left: "22%", size: 18, tone: "green", op: 0.25, factor: 0.65, phase: 0.8 },
+
+        { top: "46%", left: "78%", size: 30, tone: "gold",  op: 0.32, factor: -0.50, phase: 1.2 },
+        { top: "49%", left: "83%", size: 24, tone: "green", op: 0.28, factor: -0.60, phase: 1.6 },
+        { top: "52%", left: "88%", size: 19, tone: "gold",  op: 0.24, factor: -0.70, phase: 2.0 },
+
+        { top: "74%", left: "14%", size: 28, tone: "green", op: 0.30, factor: 0.42, phase: 2.4 },
+        { top: "77%", left: "20%", size: 22, tone: "gold",  op: 0.27, factor: 0.52, phase: 2.8 },
+        { top: "80%", left: "26%", size: 18, tone: "green", op: 0.22, factor: 0.62, phase: 3.2 },
+
+        { top: "68%", left: "72%", size: 26, tone: "gold",  op: 0.28, factor: -0.45, phase: 3.6 },
+        { top: "71%", left: "77%", size: 20, tone: "green", op: 0.24, factor: -0.55, phase: 4.0 }
+    ];
+
+    const leafElements = [];
+
+    if (ambientBg && !ambientBg.querySelector(".ux-stage")) {
+        stage = document.createElement("div");
+        stage.className = "ux-stage";
+        stage.setAttribute("aria-hidden", "true");
+
+        ["r1", "r2", "r3"].forEach((cls) => {
+            const line = document.createElement("span");
+            line.className = `light-ribbon ${cls}`;
+            stage.appendChild(line);
         });
 
-        ambientBg.appendChild(field);
+        leafSpecs.forEach((spec) => {
+            const el = document.createElement("span");
+            el.className = `chase-leaf ${spec.tone}`;
+            el.style.setProperty("--cl-top", spec.top);
+            el.style.setProperty("--cl-left", spec.left);
+            el.style.setProperty("--cl-size", `${spec.size}px`);
+            el.style.setProperty("--cl-op", String(spec.op));
+            stage.appendChild(el);
+            leafElements.push({ el, spec });
+        });
+
+        ambientBg.appendChild(stage);
     }
 
+    let pointerX = 0;
+    let pointerY = 0;
+    let scrollY = 0;
+    let rafId = null;
+
+    function updateMotion(now) {
+        const t = (now || 0) * 0.0018;
+        if (stage) {
+            stage.style.setProperty("--mx", `${pointerX.toFixed(1)}px`);
+            stage.style.setProperty("--my", `${pointerY.toFixed(1)}px`);
+            stage.style.setProperty("--sy", `${scrollY.toFixed(1)}px`);
+        }
+
+        leafElements.forEach(({ el, spec }) => {
+            const waveX = Math.sin(t + spec.phase) * 26;
+            const waveY = Math.cos(t * 0.85 + spec.phase) * 16;
+            const followX = pointerX * spec.factor * 0.45;
+            const followY = pointerY * spec.factor * 0.35 - scrollY * 0.05 * spec.factor;
+            const rot = Math.sin(t + spec.phase) * 24 + pointerX * 0.08 * spec.factor;
+
+            el.style.transform = `translate3d(${(waveX + followX).toFixed(1)}px, ${(waveY + followY).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+        });
+
+        rafId = requestAnimationFrame(updateMotion);
+    }
+
+    window.addEventListener("pointermove", (e) => {
+        const nx = (e.clientX / Math.max(window.innerWidth, 1)) - 0.5;
+        const ny = (e.clientY / Math.max(window.innerHeight, 1)) - 0.5;
+        pointerX = nx * 90;
+        pointerY = ny * 70;
+    }, { passive: true });
+
+    window.addEventListener("scroll", () => {
+        scrollY = window.scrollY || 0;
+    }, { passive: true });
+
+    rafId = requestAnimationFrame(updateMotion);
+
+    /* أوراق شجر تتساقط وتنجرف عند فتح/ريلود الصفحة */
+    function playReloadLeafCascade() {
+        const count = isMobile ? 7 : 14;
+        const tones = ["green", "gold"];
+
+        for (let i = 0; i < count; i++) {
+            const leaf = document.createElement("span");
+            const tone = tones[i % tones.length];
+            const leftPct = 8 + ((i * 84) / count) + (Math.random() * 5 - 2.5);
+            const size = 20 + Math.round(Math.random() * 12);
+            const drift = (Math.random() > 0.5 ? 1 : -1) * (45 + Math.round(Math.random() * 65));
+            const rot = -35 + Math.round(Math.random() * 70);
+            const dur = 1050 + Math.round(Math.random() * 450);
+            const delay = i * 55;
+
+            leaf.className = `reload-falling-leaf ${tone}`;
+            leaf.style.setProperty("--rl-left", `${leftPct.toFixed(1)}%`);
+            leaf.style.setProperty("--rl-size", `${size}px`);
+            leaf.style.setProperty("--rl-drift", `${drift}px`);
+            leaf.style.setProperty("--rl-rot", `${rot}deg`);
+            leaf.style.setProperty("--rl-dur", `${dur}ms`);
+            leaf.style.setProperty("--rl-delay", `${delay}ms`);
+
+            document.body.appendChild(leaf);
+            setTimeout(() => leaf.remove(), dur + delay + 120);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", playReloadLeafCascade, { once: true });
+    } else {
+        playReloadLeafCascade();
+    }
+
+    /* تطاير أوراق شجر عند الضغط على الأزرار */
     document.addEventListener("click", (e) => {
         const btn = e.target.closest("button, .shop-now-btn, .learn-more-btn, .whatsapp-btn");
         if (!btn) return;
         const rect = btn.getBoundingClientRect();
         const x = e.clientX || rect.left + rect.width / 2;
         const y = e.clientY || rect.top + rect.height / 2;
+        const count = isMobile ? 4 : 7;
+        const tones = ["green", "gold"];
 
-        const halo = document.createElement("span");
-        halo.className = "btn-halo-wave";
-        halo.style.setProperty("--h-x", `${x}px`);
-        halo.style.setProperty("--h-y", `${y}px`);
-        document.body.appendChild(halo);
-        setTimeout(() => halo.remove(), 550);
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement("span");
+            const tone = tones[i % tones.length];
+            const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+            const dist = 32 + Math.random() * 38;
+            const tx = Math.cos(angle) * dist;
+            const ty = Math.sin(angle) * dist - 14;
+            const size = 15 + Math.round(Math.random() * 8);
+            const rot = Math.round(Math.random() * 360);
+            const dur = 620 + Math.round(Math.random() * 200);
+
+            p.className = `tap-leaf-pop ${tone}`;
+            p.style.setProperty("--tp-x", `${x}px`);
+            p.style.setProperty("--tp-y", `${y}px`);
+            p.style.setProperty("--tp-tx", `${tx.toFixed(1)}px`);
+            p.style.setProperty("--tp-ty", `${ty.toFixed(1)}px`);
+            p.style.setProperty("--tp-size", `${size}px`);
+            p.style.setProperty("--tp-rot", `${rot}deg`);
+            p.style.setProperty("--tp-dur", `${dur}ms`);
+
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), dur + 60);
+        }
     });
 })();

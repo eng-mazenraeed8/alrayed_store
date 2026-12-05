@@ -1801,165 +1801,188 @@ body.dark-mode .ambient-bg .leaf-item {
 }
 /* =====================================
   /* =====================================
-   SILK CONTOUR WAVES & DOUBLE HALO TAP
+   UI/UX SIGNATURE MOTION:
+   Interactive Light Lines + Chasing Leaves + Reload Entry
 ===================================== */
 
-.ambient-bg .shimmer-field {
+.ambient-bg .silk-field {
     display: none !important;
 }
 
-.ambient-bg .silk-field {
+.ambient-bg .ux-stage {
     position: absolute;
-    inset: -12%;
+    inset: 0;
     overflow: hidden;
     pointer-events: none;
+    --mx: 0px;
+    --my: 0px;
+    --sy: 0px;
 }
 
-.ambient-bg .silk-wave {
+/* خطوط مضيئة تتفاعل مع الماوس والـ Scroll */
+.ambient-bg .light-ribbon {
     position: absolute;
-    width: 145%;
-    height: 320px;
-    left: -22%;
-    border-radius: 44% 56% 48% 52% / 62% 38% 62% 38%;
-    will-change: transform;
-}
-
-.ambient-bg .silk-wave.wave-1 {
-    top: 12%;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(37, 89, 65, 0.11) 30%,
-        rgba(52, 211, 153, 0.14) 55%,
-        rgba(217, 119, 6, 0.09) 80%,
-        transparent 100%
-    );
-    animation: silkFlowA 14s ease-in-out infinite alternate;
-}
-
-.ambient-bg .silk-wave.wave-2 {
-    top: 44%;
-    height: 290px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(217, 119, 6, 0.11) 28%,
-        rgba(251, 191, 36, 0.13) 52%,
-        rgba(37, 89, 65, 0.10) 78%,
-        transparent 100%
-    );
-    animation: silkFlowB 17s ease-in-out infinite alternate;
-}
-
-.ambient-bg .silk-wave.wave-3 {
-    bottom: 8%;
-    height: 310px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(22, 56, 41, 0.12) 35%,
-        rgba(217, 119, 6, 0.11) 68%,
-        transparent 100%
-    );
-    animation: silkFlowC 19s ease-in-out infinite alternate;
-}
-
-@keyframes silkFlowA {
-    0% {
-        transform: translate3d(-4%, -18px, 0) rotate(-2.5deg) scaleY(0.95);
-    }
-    100% {
-        transform: translate3d(4%, 22px, 0) rotate(2.5deg) scaleY(1.08);
-    }
-}
-
-@keyframes silkFlowB {
-    0% {
-        transform: translate3d(4%, 16px, 0) rotate(2deg) scaleY(1.05);
-    }
-    100% {
-        transform: translate3d(-4%, -20px, 0) rotate(-2.5deg) scaleY(0.94);
-    }
-}
-
-@keyframes silkFlowC {
-    0% {
-        transform: translate3d(-3%, 12px, 0) rotate(-1.5deg) scaleY(1);
-    }
-    100% {
-        transform: translate3d(3%, -18px, 0) rotate(2deg) scaleY(1.06);
-    }
-}
-
-/* نبضة مزدوجة فخمة عند الضغط على أي زرار */
-.btn-halo-wave {
-    position: fixed;
-    left: var(--h-x, 0px);
-    top: var(--h-y, 0px);
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 2px solid rgba(217, 119, 6, 0.8);
-    box-shadow: 0 0 0 6px rgba(37, 89, 65, 0.22);
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.24) 0%, transparent 72%);
+    left: -15%;
+    width: 130%;
+    height: 2px;
     pointer-events: none;
-    z-index: 3000;
-    transform: translate(-50%, -50%) scale(0.25);
-    opacity: 0.95;
-    will-change: transform, opacity;
-    animation: haloExpand 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes haloExpand {
+.ambient-bg .light-ribbon.r1 {
+    top: 22%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(37, 89, 65, 0.08) 20%,
+        rgba(52, 211, 153, 0.55) 50%,
+        rgba(217, 119, 6, 0.45) 75%,
+        transparent 100%
+    );
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.28);
+    transform: translate3d(calc(var(--mx) * -0.45), calc(var(--my) * -0.25 + var(--sy) * -0.06), 0) rotate(-1.5deg);
+}
+
+.ambient-bg .light-ribbon.r2 {
+    top: 52%;
+    height: 1.5px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(217, 119, 6, 0.12) 25%,
+        rgba(251, 191, 36, 0.65) 55%,
+        rgba(37, 89, 65, 0.35) 80%,
+        transparent 100%
+    );
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.32);
+    transform: translate3d(calc(var(--mx) * 0.65), calc(var(--my) * 0.3 + var(--sy) * 0.08), 0) rotate(1.8deg);
+}
+
+.ambient-bg .light-ribbon.r3 {
+    top: 78%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(37, 89, 65, 0.1) 18%,
+        rgba(16, 185, 129, 0.45) 48%,
+        rgba(245, 158, 11, 0.45) 76%,
+        transparent 100%
+    );
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+    transform: translate3d(calc(var(--mx) * -0.35), calc(var(--my) * -0.2 + var(--sy) * -0.05), 0) rotate(-1deg);
+}
+
+/* أوراق شجر تجري ورا بعضها وتتفاعل مع الحركة */
+.ambient-bg .chase-leaf {
+    position: absolute;
+    width: var(--cl-size, 26px);
+    height: var(--cl-size, 26px);
+    top: var(--cl-top, 30%);
+    left: var(--cl-left, 20%);
+    opacity: var(--cl-op, 0.32);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+    will-change: transform;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ambient-bg .chase-leaf.green {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
+}
+
+.ambient-bg .chase-leaf.gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23D97706' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FEF3C7' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
+}
+
+/* أوراق شجر تتساقط عند فتح/ريلود الصفحة */
+.reload-falling-leaf {
+    position: fixed;
+    top: -45px;
+    left: var(--rl-left, 50%);
+    width: var(--rl-size, 26px);
+    height: var(--rl-size, 26px);
+    pointer-events: none;
+    z-index: 2600;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: reloadLeafFall var(--rl-dur, 1300ms) cubic-bezier(0.22, 1, 0.36, 1) var(--rl-delay, 0ms) forwards;
+}
+
+.reload-falling-leaf.green {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
+}
+
+.reload-falling-leaf.gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F59E0B' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FFFBEB' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
+}
+
+@keyframes reloadLeafFall {
     0% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.25);
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(var(--rl-rot, -20deg)) scale(0.75);
+    }
+    18% {
+        opacity: 0.9;
     }
     100% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(4.4);
+        transform: translate3d(var(--rl-drift, 65px), 92vh, 0) rotate(calc(var(--rl-rot, -20deg) + 210deg)) scale(1.05);
     }
 }
 
-/* دارك مود */
-body.dark-mode .silk-wave.wave-1 {
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(52, 211, 153, 0.09) 35%,
-        rgba(16, 185, 129, 0.12) 60%,
-        transparent 100%
-    );
+/* تطاير أوراق خفيف عند الضغط على الأزرار */
+.tap-leaf-pop {
+    position: fixed;
+    left: var(--tp-x, 0px);
+    top: var(--tp-y, 0px);
+    width: var(--tp-size, 20px);
+    height: var(--tp-size, 20px);
+    pointer-events: none;
+    z-index: 3000;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    will-change: transform, opacity;
+    animation: tapLeafPopAnim var(--tp-dur, 700ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-body.dark-mode .silk-wave.wave-2 {
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(245, 158, 11, 0.10) 35%,
-        rgba(251, 191, 36, 0.12) 62%,
-        transparent 100%
-    );
+.tap-leaf-pop.green {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3C/svg%3E");
 }
 
-body.dark-mode .silk-wave.wave-3 {
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(52, 211, 153, 0.08) 40%,
-        rgba(245, 158, 11, 0.08) 75%,
-        transparent 100%
-    );
+.tap-leaf-pop.gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F59E0B' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3C/svg%3E");
 }
 
-/* تخفيف للموبايل لضمان ثبات كامل */
+@keyframes tapLeafPopAnim {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) rotate(var(--tp-rot, 0deg)) scale(0.55);
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--tp-tx, 35px)),
+                calc(-50% + var(--tp-ty, -45px))
+            )
+            rotate(calc(var(--tp-rot, 0deg) + 135deg))
+            scale(1.05);
+    }
+}
+
+/* تحسين الأداء على الموبايل */
 @media (max-width: 768px) {
-    .ambient-bg .silk-wave {
-        height: 220px;
-        opacity: 0.75;
-    }
-
-    .ambient-bg .silk-wave.wave-3 {
+    .ambient-bg .light-ribbon.r3,
+    .ambient-bg .chase-leaf:nth-child(n+9) {
         display: none;
     }
 }
