@@ -1933,6 +1933,7 @@ body {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
+    border-radius:  0px 0px 20px 20px;
 }
 
 .trust-item {
