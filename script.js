@@ -1,6 +1,5 @@
 // ======================================
-// 
-// HIDE PRELOADER IMMEDIATELY & SAFELY
+// 1. HIDE PRELOADER IMMEDIATELY & SAFELY
 // ======================================
 function hidePageLoader() {
     const loader = document.getElementById("pageLoader");
@@ -233,6 +232,7 @@ const products = [
 // ======================================
 const STORE_WHATSAPP = "966597098044";
 const FREE_SHIPPING_GOAL = 100;
+const THEME_STORAGE_KEY = "alRayedTheme";
 
 const productsGrid = document.getElementById("productsGrid");
 const categories = document.getElementById("categories");
@@ -950,11 +950,34 @@ let totalSeconds = (14 * 3600) + (45 * 60) + 30;
 const hoursEl = document.getElementById("hoursVal");
 const minsEl = document.getElementById("minsVal");
 const secsEl = document.getElementById("secsVal");
-
 const metaTheme = document.getElementById("themeColorMeta");
-if (metaTheme) {
-    metaTheme.setAttribute("content", document.body.classList.contains("dark-mode") ? "#0B1913" : "#1B4332");
+
+function setDarkThemeState(isDark, notify = false) {
+    document.documentElement.classList.toggle("dark-mode", isDark);
+    document.body.classList.toggle("dark-mode", isDark);
+
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+    } catch (_) {}
+
+    if (metaTheme) {
+        metaTheme.setAttribute("content", isDark ? "#07120D" : "#163829");
+    }
+
+    document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
+        btn.innerHTML = isDark ? "☀️" : "🌙";
+    });
+
+    if (notify) {
+        showToast(isDark ? "تم تفعيل الوضع الليلي الفخم 🌙" : "تم تفعيل الوضع النهاري ☀️");
+    }
 }
+
+let initialDark = false;
+try {
+    initialDark = localStorage.getItem(THEME_STORAGE_KEY) === "dark";
+} catch (_) {}
+setDarkThemeState(initialDark, false);
 
 if (hoursEl && minsEl && secsEl) {
     setInterval(() => {
@@ -984,7 +1007,7 @@ let glowX = mouseX, glowY = mouseY;
 document.addEventListener("mousemove", (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-});
+}, { passive: true });
 
 function animateGlow() {
     glowX += (mouseX - glowX) * 0.08;
@@ -1013,37 +1036,24 @@ window.addEventListener("scroll", () => {
     progressBar.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : "0%";
     backToTopBtn.classList.toggle("show", scrollTop > 350);
     if (headerEl) headerEl.classList.toggle("scrolled", scrollTop > 40);
-});
+}, { passive: true });
 
 backToTopBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-const savedTheme = localStorage.getItem("alRayedTheme");
-if (savedTheme === "dark") {
-    document.body.classList.add("dark-mode");
-    document.documentElement.classList.add("dark-mode");
-    if (metaTheme) metaTheme.setAttribute("content", "#0B1913");
-}
-
 const headerActions = document.querySelector(".header-actions");
-if (headerActions) {
+if (headerActions && !headerActions.querySelector(".theme-toggle-btn")) {
     const themeBtn = document.createElement("button");
+    themeBtn.type = "button";
     themeBtn.classList.add("theme-toggle-btn");
-    const isInitiallyDark = document.body.classList.contains("dark-mode");
-    themeBtn.innerHTML = isInitiallyDark ? "☀️" : "🌙";
+    themeBtn.innerHTML = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
     themeBtn.title = "تبديل الوضع الليلي";
     headerActions.prepend(themeBtn);
 
     themeBtn.addEventListener("click", () => {
-        const isDark = document.body.classList.toggle("dark-mode");
-        document.documentElement.classList.toggle("dark-mode", isDark);
-        localStorage.setItem("alRayedTheme", isDark ? "dark" : "light");
-        themeBtn.innerHTML = isDark ? "☀️" : "🌙";
-        if (metaTheme) {
-            metaTheme.setAttribute("content", isDark ? "#0B1913" : "#1B4332");
-        }
-        showToast(isDark ? "تم تفعيل الوضع الليلي الفخم 🌙" : "تم تفعيل الوضع النهاري ☀️");
+        const nextDark = !document.body.classList.contains("dark-mode");
+        setDarkThemeState(nextDark, true);
     });
 }
 
@@ -1189,138 +1199,65 @@ window.addEventListener("load", () => {
     setTimeout(syncCloudProducts, 800);
 });
 
-
-/* حد أقصى لعناصر التطاير على الموبايل لمنع ضغط الذاكرة */
-const isMobileDevice = window.matchMedia("(max-width: 768px)").matches;
-const maxBurstLeaves = isMobileDevice ? 4 : 8;
-
-/* =====================================
-   /* =====================================
-   INTERACTIVE RIBBONS, CHASING LEAVES & RELOAD CASCADE
-===================================== */
-(function initInteractiveStage() {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+// ======================================
+// 18. FLOATING PRODUCE MOTION & BUTTON LEAF BURST
+// ======================================
+(function initProduceAndLeafEffects() {
     const ambientBg = document.querySelector(".ambient-bg");
-    let stage = null;
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
-    const leafSpecs = [
-        { top: "18%", left: "10%", size: 28, tone: "green", op: 0.34, factor: 0.45, phase: 0.0 },
-        { top: "21%", left: "16%", size: 22, tone: "gold",  op: 0.30, factor: 0.55, phase: 0.4 },
-        { top: "24%", left: "22%", size: 18, tone: "green", op: 0.25, factor: 0.65, phase: 0.8 },
+    if (ambientBg && !ambientBg.querySelector(".produce-field")) {
+        const field = document.createElement("div");
+        field.className = "produce-field";
+        field.setAttribute("aria-hidden", "true");
 
-        { top: "46%", left: "78%", size: 30, tone: "gold",  op: 0.32, factor: -0.50, phase: 1.2 },
-        { top: "49%", left: "83%", size: 24, tone: "green", op: 0.28, factor: -0.60, phase: 1.6 },
-        { top: "52%", left: "88%", size: 19, tone: "gold",  op: 0.24, factor: -0.70, phase: 2.0 },
+        const items = [
+            { type: "leaf-green", top: "10%", left: "7%",  size: 38, dur: "8.2s", delay: "0s",    dx: 38,  dy: 28,  r1: -20, r2: 24,  op: 0.34 },
+            { type: "tomato",     top: "15%", left: "22%", size: 32, dur: "9.0s", delay: "-1.6s", dx: -30, dy: 34,  r1: -12, r2: 14,  op: 0.36 },
+            { type: "leaf-gold",  top: "12%", left: "46%", size: 34, dur: "7.8s", delay: "-2.8s", dx: 34,  dy: -24, r1: 18,  r2: -22, op: 0.30 },
+            { type: "greens",     top: "17%", left: "71%", size: 36, dur: "8.6s", delay: "-1.2s", dx: -36, dy: 28,  r1: -16, r2: 20,  op: 0.32 },
+            { type: "leaf-green", top: "11%", left: "90%", size: 42, dur: "8.4s", delay: "-3.5s", dx: -40, dy: 30,  r1: 22,  r2: -26, op: 0.34 },
 
-        { top: "74%", left: "14%", size: 28, tone: "green", op: 0.30, factor: 0.42, phase: 2.4 },
-        { top: "77%", left: "20%", size: 22, tone: "gold",  op: 0.27, factor: 0.52, phase: 2.8 },
-        { top: "80%", left: "26%", size: 18, tone: "green", op: 0.22, factor: 0.62, phase: 3.2 },
+            { type: "greens",     top: "36%", left: "9%",  size: 34, dur: "8.8s", delay: "-2.0s", dx: 34,  dy: -28, r1: -14, r2: 18,  op: 0.30 },
+            { type: "leaf-gold",  top: "40%", left: "31%", size: 30, dur: "7.6s", delay: "-4.0s", dx: -28, dy: 24,  r1: 16,  r2: -24, op: 0.28 },
+            { type: "tomato",     top: "34%", left: "58%", size: 34, dur: "9.2s", delay: "-1.8s", dx: 36,  dy: 26,  r1: -10, r2: 12,  op: 0.32 },
+            { type: "leaf-green", top: "42%", left: "85%", size: 38, dur: "8.0s", delay: "-3.0s", dx: -36, dy: -28, r1: -22, r2: 22,  op: 0.32 },
 
-        { top: "68%", left: "72%", size: 26, tone: "gold",  op: 0.28, factor: -0.45, phase: 3.6 },
-        { top: "71%", left: "77%", size: 20, tone: "green", op: 0.24, factor: -0.55, phase: 4.0 }
-    ];
+            { type: "tomato",     top: "63%", left: "8%",  size: 36, dur: "8.7s", delay: "-1.4s", dx: 38,  dy: -30, r1: -12, r2: 14,  op: 0.34 },
+            { type: "leaf-green", top: "67%", left: "27%", size: 34, dur: "7.9s", delay: "-3.6s", dx: -32, dy: -24, r1: 20,  r2: -22, op: 0.30 },
+            { type: "greens",     top: "61%", left: "53%", size: 32, dur: "8.5s", delay: "-2.4s", dx: 30,  dy: 28,  r1: -16, r2: 18,  op: 0.28 },
+            { type: "leaf-gold",  top: "69%", left: "77%", size: 40, dur: "8.1s", delay: "-0.9s", dx: -38, dy: -28, r1: 18,  r2: -26, op: 0.32 },
+            { type: "tomato",     top: "58%", left: "92%", size: 30, dur: "9.1s", delay: "-4.2s", dx: -28, dy: 24,  r1: -10, r2: 12,  op: 0.30 },
 
-    const leafElements = [];
+            { type: "leaf-gold",  top: "84%", left: "15%", size: 38, dur: "8.3s", delay: "-2.1s", dx: 34,  dy: -30, r1: 22,  r2: -20, op: 0.30 },
+            { type: "greens",     top: "87%", left: "43%", size: 34, dur: "7.7s", delay: "-3.8s", dx: -32, dy: -26, r1: -18, r2: 20,  op: 0.28 },
+            { type: "leaf-green", top: "82%", left: "69%", size: 36, dur: "8.6s", delay: "-1.5s", dx: 32,  dy: -28, r1: 16,  r2: -24, op: 0.30 },
+            { type: "tomato",     top: "89%", left: "88%", size: 34, dur: "9.0s", delay: "-2.9s", dx: -34, dy: -24, r1: -12, r2: 14,  op: 0.32 }
+        ];
 
-    if (ambientBg && !ambientBg.querySelector(".ux-stage")) {
-        stage = document.createElement("div");
-        stage.className = "ux-stage";
-        stage.setAttribute("aria-hidden", "true");
+        const list = isMobile ? items.slice(0, 8) : items;
+        const fragment = document.createDocumentFragment();
 
-        ["r1", "r2", "r3"].forEach((cls) => {
-            const line = document.createElement("span");
-            line.className = `light-ribbon ${cls}`;
-            stage.appendChild(line);
-        });
-
-        leafSpecs.forEach((spec) => {
+        list.forEach((it) => {
             const el = document.createElement("span");
-            el.className = `chase-leaf ${spec.tone}`;
-            el.style.setProperty("--cl-top", spec.top);
-            el.style.setProperty("--cl-left", spec.left);
-            el.style.setProperty("--cl-size", `${spec.size}px`);
-            el.style.setProperty("--cl-op", String(spec.op));
-            stage.appendChild(el);
-            leafElements.push({ el, spec });
+            el.className = `produce-item ${it.type}`;
+            el.style.setProperty("--p-top", it.top);
+            el.style.setProperty("--p-left", it.left);
+            el.style.setProperty("--p-size", `${it.size}px`);
+            el.style.setProperty("--p-dur", it.dur);
+            el.style.setProperty("--p-delay", it.delay);
+            el.style.setProperty("--p-dx", `${it.dx}px`);
+            el.style.setProperty("--p-dy", `${it.dy}px`);
+            el.style.setProperty("--p-r1", `${it.r1}deg`);
+            el.style.setProperty("--p-r2", `${it.r2}deg`);
+            el.style.setProperty("--p-op", String(it.op));
+            fragment.appendChild(el);
         });
 
-        ambientBg.appendChild(stage);
+        field.appendChild(fragment);
+        ambientBg.appendChild(field);
     }
 
-    let pointerX = 0;
-    let pointerY = 0;
-    let scrollY = 0;
-    let rafId = null;
-
-    function updateMotion(now) {
-        const t = (now || 0) * 0.0018;
-        if (stage) {
-            stage.style.setProperty("--mx", `${pointerX.toFixed(1)}px`);
-            stage.style.setProperty("--my", `${pointerY.toFixed(1)}px`);
-            stage.style.setProperty("--sy", `${scrollY.toFixed(1)}px`);
-        }
-
-        leafElements.forEach(({ el, spec }) => {
-            const waveX = Math.sin(t + spec.phase) * 26;
-            const waveY = Math.cos(t * 0.85 + spec.phase) * 16;
-            const followX = pointerX * spec.factor * 0.45;
-            const followY = pointerY * spec.factor * 0.35 - scrollY * 0.05 * spec.factor;
-            const rot = Math.sin(t + spec.phase) * 24 + pointerX * 0.08 * spec.factor;
-
-            el.style.transform = `translate3d(${(waveX + followX).toFixed(1)}px, ${(waveY + followY).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
-        });
-
-        rafId = requestAnimationFrame(updateMotion);
-    }
-
-    window.addEventListener("pointermove", (e) => {
-        const nx = (e.clientX / Math.max(window.innerWidth, 1)) - 0.5;
-        const ny = (e.clientY / Math.max(window.innerHeight, 1)) - 0.5;
-        pointerX = nx * 90;
-        pointerY = ny * 70;
-    }, { passive: true });
-
-    window.addEventListener("scroll", () => {
-        scrollY = window.scrollY || 0;
-    }, { passive: true });
-
-    rafId = requestAnimationFrame(updateMotion);
-
-    /* أوراق شجر تتساقط وتنجرف عند فتح/ريلود الصفحة */
-    function playReloadLeafCascade() {
-        const count = isMobile ? 7 : 14;
-        const tones = ["green", "gold"];
-
-        for (let i = 0; i < count; i++) {
-            const leaf = document.createElement("span");
-            const tone = tones[i % tones.length];
-            const leftPct = 8 + ((i * 84) / count) + (Math.random() * 5 - 2.5);
-            const size = 20 + Math.round(Math.random() * 12);
-            const drift = (Math.random() > 0.5 ? 1 : -1) * (45 + Math.round(Math.random() * 65));
-            const rot = -35 + Math.round(Math.random() * 70);
-            const dur = 1050 + Math.round(Math.random() * 450);
-            const delay = i * 55;
-
-            leaf.className = `reload-falling-leaf ${tone}`;
-            leaf.style.setProperty("--rl-left", `${leftPct.toFixed(1)}%`);
-            leaf.style.setProperty("--rl-size", `${size}px`);
-            leaf.style.setProperty("--rl-drift", `${drift}px`);
-            leaf.style.setProperty("--rl-rot", `${rot}deg`);
-            leaf.style.setProperty("--rl-dur", `${dur}ms`);
-            leaf.style.setProperty("--rl-delay", `${delay}ms`);
-
-            document.body.appendChild(leaf);
-            setTimeout(() => leaf.remove(), dur + delay + 120);
-        }
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", playReloadLeafCascade, { once: true });
-    } else {
-        playReloadLeafCascade();
-    }
-
-    /* تطاير أوراق شجر عند الضغط على الأزرار */
     document.addEventListener("click", (e) => {
         const btn = e.target.closest("button, .shop-now-btn, .learn-more-btn, .whatsapp-btn");
         if (!btn) return;
@@ -1334,202 +1271,33 @@ const maxBurstLeaves = isMobileDevice ? 4 : 8;
             const p = document.createElement("span");
             const tone = tones[i % tones.length];
             const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
-            const dist = 32 + Math.random() * 38;
+            const dist = 36 + Math.random() * 44;
             const tx = Math.cos(angle) * dist;
             const ty = Math.sin(angle) * dist - 14;
-            const size = 15 + Math.round(Math.random() * 8);
+            const size = 16 + Math.round(Math.random() * 9);
             const rot = Math.round(Math.random() * 360);
-            const dur = 620 + Math.round(Math.random() * 200);
+            const spin = (Math.random() > 0.5 ? 1 : -1) * (110 + Math.round(Math.random() * 120));
+            const dur = 680 + Math.round(Math.random() * 220);
 
-            p.className = `tap-leaf-pop ${tone}`;
-            p.style.setProperty("--tp-x", `${x}px`);
-            p.style.setProperty("--tp-y", `${y}px`);
-            p.style.setProperty("--tp-tx", `${tx.toFixed(1)}px`);
-            p.style.setProperty("--tp-ty", `${ty.toFixed(1)}px`);
-            p.style.setProperty("--tp-size", `${size}px`);
-            p.style.setProperty("--tp-rot", `${rot}deg`);
-            p.style.setProperty("--tp-dur", `${dur}ms`);
+            p.className = `click-leaf-particle ${tone}`;
+            p.style.setProperty("--p-x", `${x}px`);
+            p.style.setProperty("--p-y", `${y}px`);
+            p.style.setProperty("--p-tx", `${tx.toFixed(1)}px`);
+            p.style.setProperty("--p-ty", `${ty.toFixed(1)}px`);
+            p.style.setProperty("--p-size", `${size}px`);
+            p.style.setProperty("--p-rot", `${rot}deg`);
+            p.style.setProperty("--p-spin", `${spin}deg`);
+            p.style.setProperty("--p-dur", `${dur}ms`);
 
             document.body.appendChild(p);
             setTimeout(() => p.remove(), dur + 60);
         }
     });
 })();
-/* =====================================
-   FLOATING LEAVES, TOMATOES & GREENS ENGINE
-   Safe DOM Creation + Mobile Guard
-===================================== */
-(function initProduceMotion() {
-    if (window.__alRayedProduceMotionInit) return;
-    window.__alRayedProduceMotionInit = true;
 
-    const ambientBg = document.querySelector(".ambient-bg");
-    if (!ambientBg || ambientBg.querySelector(".produce-field")) return;
-
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const field = document.createElement("div");
-    field.className = "produce-field";
-    field.setAttribute("aria-hidden", "true");
-
-    const items = [
-        { type: "leaf-green", top: "10%", left: "7%",  size: 38, dur: "8.2s", delay: "0s",    dx: 38,  dy: 28,  r1: -20, r2: 24,  op: 0.32 },
-        { type: "tomato",     top: "15%", left: "22%", size: 32, dur: "9.0s", delay: "-1.6s", dx: -30, dy: 34,  r1: -12, r2: 14,  op: 0.34 },
-        { type: "leaf-gold",  top: "12%", left: "46%", size: 34, dur: "7.8s", delay: "-2.8s", dx: 34,  dy: -24, r1: 18,  r2: -22, op: 0.28 },
-        { type: "greens",     top: "17%", left: "71%", size: 36, dur: "8.6s", delay: "-1.2s", dx: -36, dy: 28,  r1: -16, r2: 20,  op: 0.30 },
-        { type: "leaf-green", top: "11%", left: "90%", size: 42, dur: "8.4s", delay: "-3.5s", dx: -40, dy: 30,  r1: 22,  r2: -26, op: 0.32 },
-
-        { type: "greens",     top: "36%", left: "9%",  size: 34, dur: "8.8s", delay: "-2.0s", dx: 34,  dy: -28, r1: -14, r2: 18,  op: 0.28 },
-        { type: "leaf-gold",  top: "40%", left: "31%", size: 30, dur: "7.6s", delay: "-4.0s", dx: -28, dy: 24,  r1: 16,  r2: -24, op: 0.26 },
-        { type: "tomato",     top: "34%", left: "58%", size: 34, dur: "9.2s", delay: "-1.8s", dx: 36,  dy: 26,  r1: -10, r2: 12,  op: 0.30 },
-        { type: "leaf-green", top: "42%", left: "85%", size: 38, dur: "8.0s", delay: "-3.0s", dx: -36, dy: -28, r1: -22, r2: 22,  op: 0.30 },
-
-        { type: "tomato",     top: "63%", left: "8%",  size: 36, dur: "8.7s", delay: "-1.4s", dx: 38,  dy: -30, r1: -12, r2: 14,  op: 0.32 },
-        { type: "leaf-green", top: "67%", left: "27%", size: 34, dur: "7.9s", delay: "-3.6s", dx: -32, dy: -24, r1: 20,  r2: -22, op: 0.28 },
-        { type: "greens",     top: "61%", left: "53%", size: 32, dur: "8.5s", delay: "-2.4s", dx: 30,  dy: 28,  r1: -16, r2: 18,  op: 0.26 },
-        { type: "leaf-gold",  top: "69%", left: "77%", size: 40, dur: "8.1s", delay: "-0.9s", dx: -38, dy: -28, r1: 18,  r2: -26, op: 0.30 },
-        { type: "tomato",     top: "58%", left: "92%", size: 30, dur: "9.1s", delay: "-4.2s", dx: -28, dy: 24,  r1: -10, r2: 12,  op: 0.28 },
-
-        { type: "leaf-gold",  top: "84%", left: "15%", size: 38, dur: "8.3s", delay: "-2.1s", dx: 34,  dy: -30, r1: 22,  r2: -20, op: 0.28 },
-        { type: "greens",     top: "87%", left: "43%", size: 34, dur: "7.7s", delay: "-3.8s", dx: -32, dy: -26, r1: -18, r2: 20,  op: 0.26 },
-        { type: "leaf-green", top: "82%", left: "69%", size: 36, dur: "8.6s", delay: "-1.5s", dx: 32,  dy: -28, r1: 16,  r2: -24, op: 0.28 },
-        { type: "tomato",     top: "89%", left: "88%", size: 34, dur: "9.0s", delay: "-2.9s", dx: -34, dy: -24, r1: -12, r2: 14,  op: 0.30 }
-    ];
-
-    const list = isMobile ? items.slice(0, 8) : items;
-    const fragment = document.createDocumentFragment();
-
-    list.forEach((it) => {
-        const el = document.createElement("span");
-        el.className = `produce-item ${it.type}`;
-        el.style.setProperty("--p-top", it.top);
-        el.style.setProperty("--p-left", it.left);
-        el.style.setProperty("--p-size", `${it.size}px`);
-        el.style.setProperty("--p-dur", it.dur);
-        el.style.setProperty("--p-delay", it.delay);
-        el.style.setProperty("--p-dx", `${it.dx}px`);
-        el.style.setProperty("--p-dy", `${it.dy}px`);
-        el.style.setProperty("--p-r1", `${it.r1}deg`);
-        el.style.setProperty("--p-r2", `${it.r2}deg`);
-        el.style.setProperty("--p-op", String(it.op));
-        fragment.appendChild(el);
-    });
-
-    field.appendChild(fragment);
-    ambientBg.appendChild(field);
-})();
-(function fixDarkModeToggle() {
-    function applyTheme(isDark) {
-        document.documentElement.classList.toggle("dark-mode", isDark);
-        document.body.classList.toggle("dark-mode", isDark);
-        try {
-            localStorage.setItem("alRayedTheme", isDark ? "dark" : "light");
-        } catch (e) {}
-    }
-
-    const saved = localStorage.getItem("alRayedTheme");
-    if (saved === "dark") {
-        applyTheme(true);
-    }
-
-    document.addEventListener("click", (e) => {
-        const btn = e.target.closest(".theme-toggle-btn");
-        if (!btn) return;
-        const nextDark = !document.body.classList.contains("dark-mode");
-        applyTheme(nextDark);
-        btn.innerHTML = nextDark ? "☀️" : "🌙";
-    });
-})();
-/* =====================================
-   GUARANTEED DARK MODE CONTROLLER
-===================================== */
-(function ensureDarkModeWorks() {
-    if (window.__alRayedDarkController) return;
-    window.__alRayedDarkController = true;
-
-    const STORAGE_KEY = "alRayedThemeMode";
-
-    function syncButtonIcons(isDark) {
-        document.querySelectorAll(".theme-toggle-btn, [data-theme-toggle]").forEach((btn) => {
-            btn.innerHTML = isDark ? "☀️" : "🌙";
-        });
-    }
-
-    function applyDarkMode(isDark, persist = true) {
-        document.documentElement.classList.toggle("dark-mode", isDark);
-        document.body.classList.toggle("dark-mode", isDark);
-
-        const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) {
-            metaTheme.setAttribute("content", isDark ? "#07120D" : "#163829");
-        }
-
-        if (persist) {
-            try {
-                localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
-            } catch (err) {}
-        }
-
-        syncButtonIcons(isDark);
-    }
-
-    function createToggleIfMissing() {
-        const existing = document.querySelector(".theme-toggle-btn, [data-theme-toggle]");
-        if (existing) return existing;
-
-        const targetContainer =
-            document.querySelector(".header-actions") ||
-            document.querySelector(".header") ||
-            document.body;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "theme-toggle-btn guaranteed-dark-btn";
-        btn.setAttribute("data-theme-toggle", "true");
-        btn.setAttribute("aria-label", "تبديل الوضع الليلي");
-        btn.title = "الوضع الليلي / النهاري (Alt + D)";
-        btn.innerHTML = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-
-        if (targetContainer.classList.contains("header-actions")) {
-            targetContainer.prepend(btn);
-        } else {
-            btn.style.position = "fixed";
-            btn.style.top = "14px";
-            btn.style.left = "14px";
-            btn.style.zIndex = "2200";
-            document.body.appendChild(btn);
-        }
-        return btn;
-    }
-
-    function init() {
-        createToggleIfMissing();
-        let saved = null;
-        try {
-            saved = localStorage.getItem(STORAGE_KEY);
-        } catch (err) {}
-        applyDarkMode(saved === "dark", false);
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init, { once: true });
-    } else {
-        init();
-    }
-
-    document.addEventListener("click", (e) => {
-        const trigger = e.target.closest(
-            ".theme-toggle-btn, [data-theme-toggle], [aria-label*='ليلي'], [title*='ليلي']"
-        );
-        if (!trigger) return;
-        const nextDark = !document.body.classList.contains("dark-mode");
-        applyDarkMode(nextDark, true);
-    });
-
-    document.addEventListener("keydown", (e) => {
-        if (e.altKey && (e.key === "d" || e.key === "D" || e.key === "ي")) {
-            e.preventDefault();
-            const nextDark = !document.body.classList.contains("dark-mode");
-            applyDarkMode(nextDark, true);
-        }
-    });
-})();
+// ======================================
+// 19. INITIAL RENDER
+// ======================================
+displayProducts();
+updateCart();
+applyScrollAnimations();

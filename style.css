@@ -1,6 +1,6 @@
 /* =====================================
-   AL RAYED STORE - CLEAN LUXURY THEME
-   Top-Flush Header | Bottom Radius | Floating Leaves
+   AL RAYED STORE - FULL-STACK LUXURY STYLESHEET
+   Clean Dark Mode Contrast + Live Produce Motion
 ===================================== */
 
 :root {
@@ -11,10 +11,10 @@
     --accent-gold-light: #FBBF24;
     --accent-gold-hover: #B45309;
     --bg-page: #F8F9F6;
-    --bg-card: rgba(255, 255, 255, 0.9);
+    --bg-card: rgba(255, 255, 255, 0.92);
     --text-dark: #1A202C;
-    --text-muted: #64748B;
-    --border-light: rgba(22, 56, 41, 0.1);
+    --text-muted: #526071;
+    --border-light: rgba(22, 56, 41, 0.12);
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 24px;
@@ -44,7 +44,7 @@ body {
 }
 
 /* =====================================
-   1. LUXURY FLOATING LEAVES BACKGROUND
+   1. AMBIENT BACKGROUND & FLOATING PRODUCE
 ===================================== */
 
 .ambient-bg {
@@ -53,23 +53,23 @@ body {
     z-index: -2;
     overflow: hidden;
     pointer-events: none;
-    background: linear-gradient(150deg, #F5F9F3 0%, #ECF4E9 55%, #FBF6E9 100%);
+    background: linear-gradient(150deg, #F3F8F1 0%, #E7F2E4 52%, #F9EED7 100%);
 }
 
 .ambient-bg .orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(85px);
+    filter: blur(80px);
     opacity: 0.55;
     pointer-events: none;
 }
 
 .ambient-bg .orb-1 {
-    width: 480px;
-    height: 480px;
-    top: -120px;
+    width: 460px;
+    height: 460px;
+    top: -110px;
     right: -80px;
-    background: radial-gradient(circle, rgba(37, 89, 65, 0.22) 0%, transparent 72%);
+    background: radial-gradient(circle, rgba(37, 89, 65, 0.24) 0%, transparent 72%);
 }
 
 .ambient-bg .orb-2 {
@@ -77,93 +77,118 @@ body {
     height: 440px;
     bottom: 6%;
     left: -90px;
-    background: radial-gradient(circle, rgba(217, 119, 6, 0.18) 0%, transparent 72%);
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.20) 0%, transparent 72%);
 }
 
-.ambient-bg .orb-3 {
+.ambient-bg .orb-3,
+.leaf-decor {
     display: none;
 }
 
-/* شكل ورقة شجر فخمة ومهذبة */
-.leaf-decor {
+.ambient-bg .produce-field {
     position: absolute;
-    width: 46px;
-    height: 74px;
-    border-radius: 0 85% 0 85%;
-    border: 1.5px solid rgba(37, 89, 65, 0.22);
-    background: linear-gradient(135deg, rgba(45, 106, 79, 0.14), rgba(216, 243, 220, 0.22));
-    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.35);
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ambient-bg .produce-item {
+    position: absolute;
+    top: var(--p-top, 30%);
+    left: var(--p-left, 30%);
+    width: var(--p-size, 34px);
+    height: var(--p-size, 34px);
+    opacity: var(--p-op, 0.36);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
     will-change: transform;
+    animation:
+        produceDrift var(--p-dur, 8s) ease-in-out infinite alternate,
+        produceTilt calc(var(--p-dur, 8s) * 1.25) ease-in-out infinite alternate;
+    animation-delay: var(--p-delay, 0s);
 }
 
-/* عرق ورقة الشجر الداخلي لإعطائها طابع تصميمي راقٍ */
-.leaf-decor::after {
-    content: "";
-    position: absolute;
-    top: 12%;
-    left: 50%;
-    width: 1px;
-    height: 76%;
-    background: rgba(37, 89, 65, 0.18);
-    transform: translateX(-50%) rotate(45deg);
+.ambient-bg .produce-item.leaf-green {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
 }
 
-.leaf-1 {
-    top: 16%;
-    right: 7%;
-    width: 52px;
-    height: 82px;
-    border-color: rgba(37, 89, 65, 0.24);
-    animation: leafDriftA 15s ease-in-out infinite alternate;
+.ambient-bg .produce-item.leaf-gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23D97706' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FEF3C7' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
 }
 
-.leaf-2 {
-    top: 34%;
-    left: 6%;
-    width: 40px;
-    height: 64px;
-    border-color: rgba(217, 119, 6, 0.28);
-    background: linear-gradient(135deg, rgba(217, 119, 6, 0.13), rgba(254, 243, 199, 0.22));
-    animation: leafDriftB 18s ease-in-out infinite alternate;
+.ambient-bg .produce-item.tomato {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='22' fill='%23E11D48'/%3E%3Cpath fill='%23FDA4AF' opacity='0.45' d='M21 24c4-4 10-5 15-3-5 1-10 4-13 9-2 2-4 1-2-6z'/%3E%3Cpath fill='%231E6345' d='M32 10l3 7 8-2-5 6 6 5-8-1-2 7-2-7-8 1 6-5-5-6 8 2z'/%3E%3C/svg%3E");
 }
 
-.leaf-3 {
-    bottom: 22%;
-    right: 11%;
-    width: 38px;
-    height: 60px;
-    border-color: rgba(217, 119, 6, 0.25);
-    background: linear-gradient(135deg, rgba(217, 119, 6, 0.12), rgba(254, 243, 199, 0.18));
-    animation: leafDriftC 16s ease-in-out infinite alternate;
+.ambient-bg .produce-item.greens {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2316A34A' d='M32 10c11 0 20 8 20 19 0 12-9 23-20 25-11-2-20-13-20-25 0-11 9-19 20-19z'/%3E%3Cpath fill='none' stroke='%23DCFCE7' stroke-width='2.2' stroke-linecap='round' d='M32 16v34M32 30l-9-7M32 35l10-8M32 41l-8-6'/%3E%3C/svg%3E");
 }
 
-.leaf-4 {
-    bottom: 12%;
-    left: 14%;
-    width: 48px;
-    height: 76px;
-    border-color: rgba(37, 89, 65, 0.22);
-    animation: leafDriftD 20s ease-in-out infinite alternate;
+@keyframes produceDrift {
+    0% {
+        translate: 0px 0px;
+    }
+    50% {
+        translate: var(--p-dx, 36px) calc(var(--p-dy, -28px) * 0.65);
+    }
+    100% {
+        translate: calc(var(--p-dx, 36px) * -0.75) var(--p-dy, -28px);
+    }
 }
 
-@keyframes leafDriftA {
-    0% { transform: translate3d(0, 0, 0) rotate(-18deg); }
-    100% { transform: translate3d(-26px, 42px, 0) rotate(12deg); }
+@keyframes produceTilt {
+    0% {
+        rotate: var(--p-r1, -18deg) scale(0.95);
+    }
+    100% {
+        rotate: var(--p-r2, 22deg) scale(1.06);
+    }
 }
 
-@keyframes leafDriftB {
-    0% { transform: translate3d(0, 0, 0) rotate(24deg); }
-    100% { transform: translate3d(32px, -36px, 0) rotate(-8deg); }
+/* تطاير أوراق شجر عند الضغط على الأزرار */
+.click-leaf-particle {
+    position: fixed;
+    width: var(--p-size, 22px);
+    height: var(--p-size, 22px);
+    left: var(--p-x, 0px);
+    top: var(--p-y, 0px);
+    pointer-events: none;
+    z-index: 3000;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    transform: translate(-50%, -50%) rotate(var(--p-rot, 0deg)) scale(0.5);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: buttonLeafBurst var(--p-dur, 800ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes leafDriftC {
-    0% { transform: translate3d(0, 0, 0) rotate(-30deg); }
-    100% { transform: translate3d(-22px, -38px, 0) rotate(6deg); }
+.click-leaf-particle.green {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2.2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
 }
 
-@keyframes leafDriftD {
-    0% { transform: translate3d(0, 0, 0) rotate(15deg); }
-    100% { transform: translate3d(28px, 28px, 0) rotate(-18deg); }
+.click-leaf-particle.gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F59E0B' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FFFBEB' stroke-width='2.2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
+}
+
+@keyframes buttonLeafBurst {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) rotate(var(--p-rot, 0deg)) scale(0.55);
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--p-tx, 50px)),
+                calc(-50% + var(--p-ty, -65px))
+            )
+            rotate(calc(var(--p-rot, 0deg) + var(--p-spin, 140deg)))
+            scale(1.08);
+    }
 }
 
 .cursor-glow {
@@ -185,7 +210,7 @@ body {
 }
 
 /* =====================================
-   2. TOP-FLUSH HEADER & BOTTOM RADIUS TICKER
+   2. HEADER & TICKER
 ===================================== */
 
 .top-nav-wrapper {
@@ -193,8 +218,6 @@ body {
     top: 0;
     z-index: 900;
     width: 100%;
-    margin: 0;
-    padding: 0;
     transition: all 0.3s ease;
 }
 
@@ -206,7 +229,6 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 10px 4%;
-    border-radius: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 6px 22px rgba(15, 38, 29, 0.14);
     transition: all 0.3s ease;
@@ -220,9 +242,7 @@ body {
     transition: transform 0.3s ease, width 0.3s ease;
 }
 
-.logo:hover {
-    transform: scale(1.04);
-}
+.logo:hover { transform: scale(1.04); }
 
 .header-links {
     display: flex;
@@ -262,23 +282,24 @@ body {
 }
 
 .theme-toggle-btn {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     color: #FFFFFF;
     width: 36px;
     height: 36px;
     border-radius: 50%;
     cursor: pointer;
     font-size: 15px;
-    display: flex;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
-    transition: 0.3s;
+    transition: 0.25s ease;
+    flex-shrink: 0;
 }
 
 .theme-toggle-btn:hover {
-    background: rgba(255, 255, 255, 0.24);
-    transform: rotate(20deg);
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.06);
 }
 
 .cart-nav {
@@ -296,9 +317,7 @@ body {
     transition: 0.25s ease;
 }
 
-.cart-nav:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-}
+.cart-nav:hover { background-color: rgba(255, 255, 255, 0.2); }
 
 .cart-nav.bump {
     animation: cartPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
@@ -337,11 +356,8 @@ body {
     transition: 0.25s ease;
 }
 
-.login-btn:hover {
-    transform: translateY(-2px);
-}
+.login-btn:hover { transform: translateY(-2px); }
 
-/* شريط الأخبار: حواف مستقيمة من فوق ودائرية من تحت فقط */
 .marquee-bar {
     direction: ltr;
     background-color: #102A1E;
@@ -362,27 +378,16 @@ body {
     animation: marqueeScroll 30s linear infinite;
 }
 
-.marquee-track span {
-    direction: rtl;
-    display: inline-block;
-}
-
-.marquee-bar:hover .marquee-track {
-    animation-play-state: paused;
-}
+.marquee-track span { direction: rtl; display: inline-block; }
+.marquee-bar:hover .marquee-track { animation-play-state: paused; }
 
 @keyframes marqueeScroll {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
 }
 
-.header.scrolled {
-    padding: 8px 4%;
-}
-
-.header.scrolled .logo {
-    width: 60px;
-}
+.header.scrolled { padding: 8px 4%; }
+.header.scrolled .logo { width: 60px; }
 
 /* =====================================
    3. HERO SECTION
@@ -398,9 +403,7 @@ body {
     margin: 0 auto;
 }
 
-.hero-text {
-    flex: 1.1;
-}
+.hero-text { flex: 1.1; }
 
 .hero-badge {
     display: inline-block;
@@ -463,9 +466,7 @@ body {
     transition: 0.25s;
 }
 
-.search-box button:hover {
-    background-color: var(--primary-dark);
-}
+.search-box button:hover { background-color: var(--primary-dark); }
 
 .hero-buttons {
     display: flex;
@@ -490,7 +491,7 @@ body {
 }
 
 .learn-more-btn {
-    background-color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.75);
     color: var(--primary-dark);
     border: 1.5px solid var(--primary-dark);
     text-decoration: none;
@@ -501,9 +502,7 @@ body {
     transition: 0.3s;
 }
 
-.learn-more-btn:hover {
-    background-color: var(--primary-light);
-}
+.learn-more-btn:hover { background-color: var(--primary-light); }
 
 .hero-image-container {
     flex: 0.9;
@@ -642,9 +641,7 @@ body {
     transition: transform 0.4s ease;
 }
 
-.product-card:hover .product-image img {
-    transform: scale(1.06);
-}
+.product-card:hover .product-image img { transform: scale(1.06); }
 
 .product-badge {
     position: absolute;
@@ -659,9 +656,7 @@ body {
     border-radius: 8px;
 }
 
-.product-badge.gold {
-    background: var(--accent-gold);
-}
+.product-badge.gold { background: var(--accent-gold); }
 
 .wishlist-btn {
     position: absolute;
@@ -716,9 +711,7 @@ body {
     cursor: pointer;
 }
 
-.product-info h3:hover {
-    color: var(--primary-main);
-}
+.product-info h3:hover { color: var(--primary-main); }
 
 .product-bottom {
     margin-top: auto;
@@ -727,7 +720,7 @@ body {
     align-items: center;
     gap: 10px;
     padding-top: 12px;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .product-price {
@@ -756,9 +749,7 @@ body {
     transition: 0.25s;
 }
 
-.add-cart-btn:hover {
-    background: var(--accent-gold);
-}
+.add-cart-btn:hover { background: var(--accent-gold); }
 
 .no-products {
     grid-column: 1 / -1;
@@ -805,8 +796,8 @@ body {
 
 .deal-badge {
     display: inline-block;
-    background: rgba(217, 119, 6, 0.2);
-    border: 1px solid rgba(251, 191, 36, 0.4);
+    background: rgba(217, 119, 6, 0.22);
+    border: 1px solid rgba(251, 191, 36, 0.45);
     color: #FCD34D;
     padding: 6px 16px;
     border-radius: var(--radius-pill);
@@ -820,6 +811,7 @@ body {
     font-weight: 800;
     line-height: 1.3;
     margin-bottom: 14px;
+    color: #FFFFFF;
 }
 
 .deals-text p {
@@ -870,6 +862,7 @@ body {
     font-size: 30px;
     font-weight: 800;
     display: block;
+    color: #FFFFFF;
 }
 
 .deal-old-price {
@@ -896,9 +889,7 @@ body {
     transform: translateY(-3px);
 }
 
-.deals-image {
-    position: relative;
-}
+.deals-image { position: relative; }
 
 .deals-image img {
     width: 100%;
@@ -969,9 +960,7 @@ body {
     box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
 }
 
-.cart-drawer.open {
-    right: 0;
-}
+.cart-drawer.open { right: 0; }
 
 .cart-header {
     display: flex;
@@ -982,10 +971,7 @@ body {
     color: #FFFFFF;
 }
 
-.cart-header h2 {
-    font-size: 19px;
-    font-weight: 700;
-}
+.cart-header h2 { font-size: 19px; font-weight: 700; }
 
 .close-cart,
 .close-auth,
@@ -1029,10 +1015,7 @@ body {
     color: var(--text-muted);
 }
 
-.empty-cart h3 {
-    font-size: 40px;
-    margin-bottom: 8px;
-}
+.empty-cart h3 { font-size: 40px; margin-bottom: 8px; }
 
 .cart-item {
     display: flex;
@@ -1049,19 +1032,9 @@ body {
     border-radius: 12px;
 }
 
-.cart-item-info {
-    flex: 1;
-}
-
-.cart-item-info h4 {
-    font-size: 15px;
-    margin-bottom: 4px;
-}
-
-.cart-item-info strong {
-    color: var(--primary-main);
-    font-size: 15px;
-}
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 15px; margin-bottom: 4px; color: var(--text-dark); }
+.cart-item-info strong { color: var(--primary-main); font-size: 15px; }
 
 .quantity-controls {
     display: flex;
@@ -1122,11 +1095,7 @@ body {
     transition: width 0.4s ease;
 }
 
-.promo-box {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 10px;
-}
+.promo-box { display: flex; gap: 6px; margin-bottom: 10px; }
 
 .promo-box input,
 .checkout-fields input,
@@ -1138,11 +1107,10 @@ body {
     font-size: 13.5px;
     outline: none;
     background: #FFFFFF;
+    color: var(--text-dark);
 }
 
-.promo-box input {
-    text-transform: uppercase;
-}
+.promo-box input { text-transform: uppercase; }
 
 .promo-box button {
     background: var(--accent-gold);
@@ -1196,6 +1164,7 @@ body {
 
 .pay-option {
     background: #FFFFFF;
+    color: var(--text-dark);
     border: 1.5px solid #E2E8F0;
     border-radius: 10px;
     padding: 8px 4px;
@@ -1244,9 +1213,7 @@ body {
 }
 
 .checkout-btn:hover,
-.auth-submit-btn:hover {
-    background: var(--accent-gold);
-}
+.auth-submit-btn:hover { background: var(--accent-gold); }
 
 .continue-btn {
     background: #E2E8F0;
@@ -1260,6 +1227,7 @@ body {
 .auth-modal,
 .qv-modal {
     background: #FFFFFF;
+    color: var(--text-dark);
     width: 100%;
     max-width: 430px;
     border-radius: var(--radius-lg);
@@ -1268,16 +1236,8 @@ body {
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
 }
 
-.qv-modal {
-    max-width: 720px;
-    padding: 0;
-    overflow: hidden;
-}
-
-.policy-modal {
-    max-width: 580px;
-    text-align: right;
-}
+.qv-modal { max-width: 720px; padding: 0; overflow: hidden; }
+.policy-modal { max-width: 580px; text-align: right; }
 
 .auth-header { text-align: center; margin-bottom: 20px; }
 .auth-logo { width: 65px; margin: 0 auto 10px; display: block; }
@@ -1312,25 +1272,25 @@ body {
 .auth-form { display: none; }
 .auth-form.active { display: block; }
 .input-group { margin-bottom: 14px; }
-.input-group label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
+.input-group label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-dark); }
 
 .qv-content { display: grid; grid-template-columns: 1fr 1.1fr; }
 .qv-image-box { background: #F1F5F9; min-height: 320px; }
 .qv-image-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .qv-details { padding: 30px 26px; display: flex; flex-direction: column; justify-content: center; }
 .qv-category { align-self: flex-start; background: var(--primary-light); color: var(--primary-dark); font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: var(--radius-pill); margin-bottom: 12px; }
-.qv-details h2 { font-size: 24px; margin-bottom: 8px; }
+.qv-details h2 { font-size: 24px; margin-bottom: 8px; color: var(--text-dark); }
 .qv-price { font-size: 22px; font-weight: 800; color: var(--primary-main); margin-bottom: 14px; }
 .qv-desc { font-size: 14.5px; color: var(--text-muted); margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #E2E8F0; }
 .qv-actions { display: flex; align-items: center; gap: 12px; }
 .qv-qty { display: flex; align-items: center; background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 4px; }
-.qv-qty button { width: 32px; height: 32px; border: none; background: transparent; font-size: 18px; font-weight: 800; cursor: pointer; }
-.qv-qty span { width: 32px; text-align: center; font-weight: 800; }
+.qv-qty button { width: 32px; height: 32px; border: none; background: transparent; font-size: 18px; font-weight: 800; cursor: pointer; color: var(--text-dark); }
+.qv-qty span { width: 32px; text-align: center; font-weight: 800; color: var(--text-dark); }
 .qv-add-btn { flex: 1; background: var(--primary-dark); color: #FFFFFF; border: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; }
 
 .policy-header { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; }
 .policy-header h2 { font-size: 21px; color: var(--primary-dark); margin-top: 8px; }
-.policy-body { max-height: 58vh; overflow-y: auto; font-size: 14px; line-height: 1.9; }
+.policy-body { max-height: 58vh; overflow-y: auto; font-size: 14px; line-height: 1.9; color: var(--text-dark); }
 .policy-body h4 { color: var(--primary-main); margin: 12px 0 4px; }
 .policy-body ul { padding-right: 20px; margin-bottom: 10px; }
 
@@ -1400,16 +1360,8 @@ body {
     transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.back-to-top.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.back-to-top:hover {
-    background: var(--accent-gold);
-    transform: translateY(-4px);
-}
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: var(--accent-gold); transform: translateY(-4px); }
 
 .floating-wa {
     position: fixed;
@@ -1430,10 +1382,7 @@ body {
     transition: 0.3s;
 }
 
-.floating-wa:hover {
-    transform: translateY(-4px);
-    background: #15803D;
-}
+.floating-wa:hover { transform: translateY(-4px); background: #15803D; }
 
 .wa-online-dot {
     width: 9px;
@@ -1455,6 +1404,7 @@ body {
     width: 310px;
     max-width: calc(100vw - 40px);
     background: #FFFFFF;
+    color: var(--text-dark);
     border: 2px solid var(--primary-main);
     border-radius: 20px;
     padding: 18px;
@@ -1465,7 +1415,7 @@ body {
 .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .tracker-status-badge { background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 50px; }
 .tracker-status-badge.ready { background: #DCFCE7; color: #15803D; }
-.close-tracker { border: none; background: #F1F5F9; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; }
+.close-tracker { border: none; background: #F1F5F9; color: var(--text-dark); width: 26px; height: 26px; border-radius: 50%; cursor: pointer; }
 .tracker-timer { background: var(--primary-dark); color: #FBBF24; font-size: 24px; font-weight: 800; text-align: center; padding: 8px; border-radius: 12px; margin: 10px 0 14px; }
 .tracker-steps { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
 .t-step.done, .t-step.active { color: var(--primary-dark); }
@@ -1562,85 +1512,188 @@ body {
 .reveal.active { opacity: 1; transform: translateY(0); }
 
 /* =====================================
-   9. DARK MODE THEME (COMPLETE)
+   9. DARK MODE THEME (HIGH CONTRAST + LIVE MOTION)
 ===================================== */
 
 html.dark-mode,
 body.dark-mode {
-    --bg-page: #0B1913;
-    --bg-card: rgba(18, 38, 30, 0.9);
-    --text-dark: #F3F4F6;
-    --text-muted: #9CA3AF;
-    --border-light: rgba(110, 231, 183, 0.14);
-    --primary-light: #1A382B;
-    background-color: #0B1913;
-    color: var(--text-dark);
+    --bg-page: #07120D;
+    --bg-card: rgba(16, 38, 28, 0.94);
+    --text-dark: #F8FAFC;
+    --text-muted: #CBD5E1;
+    --border-light: rgba(110, 231, 183, 0.20);
+    --primary-light: #1B4332;
+    background-color: #07120D;
+    color: #F8FAFC;
 }
 
+html.dark-mode .ambient-bg,
 body.dark-mode .ambient-bg {
-    background: linear-gradient(150deg, #07120D 0%, #0C1E17 55%, #121B15 100%);
+    background: linear-gradient(150deg, #07120D 0%, #0D2218 52%, #141F14 100%);
 }
 
-body.dark-mode .leaf-decor {
-    border-color: rgba(110, 231, 183, 0.22);
-    background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(251, 191, 36, 0.08));
+html.dark-mode .ambient-bg .produce-item,
+body.dark-mode .ambient-bg .produce-item {
+    opacity: calc(var(--p-op, 0.36) * 1.35);
+    filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.25));
 }
 
+html.dark-mode .hero-text h1,
 body.dark-mode .hero-text h1,
+html.dark-mode .section-heading h2,
 body.dark-mode .section-heading h2,
+html.dark-mode .product-info h3,
+body.dark-mode .product-info h3,
+html.dark-mode .product-price,
 body.dark-mode .product-price,
+html.dark-mode .hero-badge,
 body.dark-mode .hero-badge,
+html.dark-mode .products-total,
 body.dark-mode .products-total,
+html.dark-mode .cart-item-info h4,
+body.dark-mode .cart-item-info h4,
+html.dark-mode .total-row,
+body.dark-mode .total-row,
+html.dark-mode .free-shipping-box,
+body.dark-mode .free-shipping-box,
+html.dark-mode .payment-label,
+body.dark-mode .payment-label,
+html.dark-mode .auth-header h2,
+body.dark-mode .auth-header h2,
+html.dark-mode .input-group label,
+body.dark-mode .input-group label,
+html.dark-mode .qv-details h2,
+body.dark-mode .qv-details h2,
+html.dark-mode .qv-price,
+body.dark-mode .qv-price,
+html.dark-mode .policy-header h2,
+body.dark-mode .policy-header h2,
+html.dark-mode .policy-body,
+body.dark-mode .policy-body,
+html.dark-mode .order-tracker-card h4,
 body.dark-mode .order-tracker-card h4,
+html.dark-mode .t-step.done,
 body.dark-mode .t-step.done,
+html.dark-mode .t-step.active,
 body.dark-mode .t-step.active {
-    color: #ECFDF5;
+    color: #F8FAFC;
 }
 
+html.dark-mode .hero-text p,
+body.dark-mode .hero-text p,
+html.dark-mode .hero-text p strong,
+body.dark-mode .hero-text p strong,
+html.dark-mode .section-heading p,
+body.dark-mode .section-heading p,
+html.dark-mode .auth-header p,
+body.dark-mode .auth-header p,
+html.dark-mode .qv-desc,
+body.dark-mode .qv-desc,
+html.dark-mode .empty-cart,
+body.dark-mode .empty-cart,
+html.dark-mode .no-products,
+body.dark-mode .no-products,
+html.dark-mode .tracker-steps,
+body.dark-mode .tracker-steps {
+    color: #D1FAE5;
+}
+
+html.dark-mode .product-category,
+body.dark-mode .product-category,
+html.dark-mode .qv-category,
+body.dark-mode .qv-category {
+    background-color: #1B4332;
+    color: #A7F3D0;
+}
+
+html.dark-mode .search-box,
 body.dark-mode .search-box,
+html.dark-mode .category-btn:not(.active),
 body.dark-mode .category-btn:not(.active),
+html.dark-mode .learn-more-btn,
 body.dark-mode .learn-more-btn {
-    background: rgba(18, 38, 30, 0.92);
-    color: #E5E7EB;
+    background: rgba(16, 38, 28, 0.94);
+    color: #F8FAFC;
     border-color: var(--border-light);
 }
 
+html.dark-mode .search-box input,
 body.dark-mode .search-box input {
     color: #FFFFFF;
 }
 
+html.dark-mode .search-box input::placeholder,
+body.dark-mode .search-box input::placeholder {
+    color: #94A3B8;
+}
+
+html.dark-mode .category-btn.active,
 body.dark-mode .category-btn.active {
     background: var(--accent-gold);
     border-color: var(--accent-gold);
     color: #FFFFFF;
 }
 
+html.dark-mode .cart-drawer,
 body.dark-mode .cart-drawer,
+html.dark-mode .auth-modal,
 body.dark-mode .auth-modal,
+html.dark-mode .qv-modal,
 body.dark-mode .qv-modal,
+html.dark-mode .order-tracker-card,
 body.dark-mode .order-tracker-card {
-    background: #12261E;
-    color: #F3F4F6;
+    background: #10241B;
+    color: #F8FAFC;
 }
 
+html.dark-mode .cart-footer,
 body.dark-mode .cart-footer,
+html.dark-mode .qv-qty,
 body.dark-mode .qv-qty,
+html.dark-mode .auth-tabs,
 body.dark-mode .auth-tabs {
-    background: #0D1C16;
+    background: #0A1912;
     border-color: var(--border-light);
 }
 
+html.dark-mode .auth-tab.active,
 body.dark-mode .auth-tab.active {
-    background: #1B3A2E;
+    background: #1B4332;
     color: #FFFFFF;
 }
 
+html.dark-mode .promo-box input,
 body.dark-mode .promo-box input,
+html.dark-mode .checkout-fields input,
 body.dark-mode .checkout-fields input,
-body.dark-mode .input-group input {
-    background: #0B1913;
+html.dark-mode .input-group input,
+body.dark-mode .input-group input,
+html.dark-mode .pay-option,
+body.dark-mode .pay-option {
+    background: #07120D;
     color: #FFFFFF;
     border-color: var(--border-light);
+}
+
+html.dark-mode .pay-option.active,
+body.dark-mode .pay-option.active {
+    background: #1B4332;
+    border-color: #34D399;
+    color: #FFFFFF;
+}
+
+html.dark-mode .qv-qty button,
+body.dark-mode .qv-qty button,
+html.dark-mode .qv-qty span,
+body.dark-mode .qv-qty span,
+html.dark-mode .close-auth,
+body.dark-mode .close-auth,
+html.dark-mode .close-qv,
+body.dark-mode .close-qv,
+html.dark-mode .close-tracker,
+body.dark-mode .close-tracker {
+    background: #163829;
+    color: #FFFFFF;
 }
 
 /* =====================================
@@ -1653,17 +1706,23 @@ body.dark-mode .input-group input {
 }
 
 @media (max-width: 768px) {
-    .top-nav-wrapper {
-        top: 0;
-        margin: 0;
-        padding: 0;
+    .ambient-bg .orb {
+        filter: none;
+        opacity: 0.25;
+    }
+
+    .ambient-bg .produce-item {
+        opacity: calc(var(--p-op, 0.36) * 0.78);
+    }
+
+    .ambient-bg .produce-item:nth-child(n+9) {
+        display: none;
     }
 
     .header {
         flex-wrap: wrap;
         padding: 10px 4%;
         gap: 10px;
-        border-radius: 0;
     }
 
     .logo { width: 58px; }
@@ -1679,7 +1738,8 @@ body.dark-mode .input-group input {
         font-size: 14px;
     }
 
-    .cart-nav, .login-btn {
+    .cart-nav,
+    .login-btn {
         padding: 6px 12px;
         font-size: 13px;
     }
@@ -1698,9 +1758,7 @@ body.dark-mode .input-group input {
         white-space: nowrap;
     }
 
-    .marquee-bar {
-        border-radius: 0 0 20px 20px;
-    }
+    .marquee-bar { border-radius: 0 0 20px 20px; }
 
     .hero-section {
         flex-direction: column;
@@ -1720,710 +1778,16 @@ body.dark-mode .input-group input {
     .product-bottom { flex-direction: column; align-items: stretch; }
     .add-cart-btn { width: 100%; }
 
-    .deals-container, .qv-content, .footer-container { grid-template-columns: 1fr; }
+    .deals-container,
+    .qv-content,
+    .footer-container { grid-template-columns: 1fr; }
+
     .deals-container { padding: 28px 20px; text-align: center; }
-    .countdown-box, .deal-price-row { justify-content: center; }
+    .countdown-box,
+    .deal-price-row { justify-content: center; }
     .cursor-glow { display: none; }
 }
 
 @media (max-width: 400px) {
     .products-grid { grid-template-columns: 1fr; }
-}
-/* =====================================
-
-/* حركة تطاير أوراق الشجر عند الضغط على أي زرار */
-.click-leaf-particle {
-    position: fixed;
-    width: var(--p-size, 22px);
-    height: var(--p-size, 22px);
-    left: var(--p-x, 0px);
-    top: var(--p-y, 0px);
-    pointer-events: none;
-    z-index: 3000;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    transform: translate(-50%, -50%) rotate(var(--p-rot, 0deg)) scale(0.5);
-    opacity: 0;
-    will-change: transform, opacity;
-    animation: buttonLeafBurst var(--p-dur, 850ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.click-leaf-particle.green {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2.2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
-}
-
-.click-leaf-particle.gold {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F59E0B' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FFFBEB' stroke-width='2.2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
-}
-
-@keyframes buttonLeafBurst {
-    0% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) rotate(var(--p-rot, 0deg)) scale(0.55);
-    }
-    100% {
-        opacity: 0;
-        transform:
-            translate(
-                calc(-50% + var(--p-tx, 50px)),
-                calc(-50% + var(--p-ty, -65px))
-            )
-            rotate(calc(var(--p-rot, 0deg) + var(--p-spin, 140deg)))
-            scale(1.08);
-    }
-}
-
-/* دارك مود */
-body.dark-mode .ambient-bg .leaf-item {
-    opacity: calc(var(--leaf-opacity, 0.24) * 0.85);
-}
-
-@media (max-width: 768px) {
-    .ambient-bg .leaf-item:nth-child(n+11) {
-        display: none;
-    }
-}
-/* تخفيف ضغط الخلفية على الموبايل لمنع الانهيار والـ Reload */
-@media (max-width: 768px) {
-    .ambient-bg .orb {
-        filter: none !important;
-        opacity: 0.25 !important;
-    }
-
-    .ambient-bg .leaf-item {
-        will-change: auto !important;
-    }
-
-    .ambient-bg .leaf-item:nth-child(n+6) {
-        display: none !important;
-    }
-}
-/* =====================================
-  /* =====================================
-   UI/UX SIGNATURE MOTION:
-   Interactive Light Lines + Chasing Leaves + Reload Entry
-===================================== */
-
-.ambient-bg .silk-field {
-    display: none !important;
-}
-
-.ambient-bg .ux-stage {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    --mx: 0px;
-    --my: 0px;
-    --sy: 0px;
-}
-
-/* خطوط مضيئة تتفاعل مع الماوس والـ Scroll */
-.ambient-bg .light-ribbon {
-    position: absolute;
-    left: -15%;
-    width: 130%;
-    height: 2px;
-    pointer-events: none;
-    will-change: transform;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ambient-bg .light-ribbon.r1 {
-    top: 22%;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(37, 89, 65, 0.08) 20%,
-        rgba(52, 211, 153, 0.55) 50%,
-        rgba(217, 119, 6, 0.45) 75%,
-        transparent 100%
-    );
-    box-shadow: 0 0 14px rgba(52, 211, 153, 0.28);
-    transform: translate3d(calc(var(--mx) * -0.45), calc(var(--my) * -0.25 + var(--sy) * -0.06), 0) rotate(-1.5deg);
-}
-
-.ambient-bg .light-ribbon.r2 {
-    top: 52%;
-    height: 1.5px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(217, 119, 6, 0.12) 25%,
-        rgba(251, 191, 36, 0.65) 55%,
-        rgba(37, 89, 65, 0.35) 80%,
-        transparent 100%
-    );
-    box-shadow: 0 0 16px rgba(251, 191, 36, 0.32);
-    transform: translate3d(calc(var(--mx) * 0.65), calc(var(--my) * 0.3 + var(--sy) * 0.08), 0) rotate(1.8deg);
-}
-
-.ambient-bg .light-ribbon.r3 {
-    top: 78%;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(37, 89, 65, 0.1) 18%,
-        rgba(16, 185, 129, 0.45) 48%,
-        rgba(245, 158, 11, 0.45) 76%,
-        transparent 100%
-    );
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
-    transform: translate3d(calc(var(--mx) * -0.35), calc(var(--my) * -0.2 + var(--sy) * -0.05), 0) rotate(-1deg);
-}
-
-/* أوراق شجر تجري ورا بعضها وتتفاعل مع الحركة */
-.ambient-bg .chase-leaf {
-    position: absolute;
-    width: var(--cl-size, 26px);
-    height: var(--cl-size, 26px);
-    top: var(--cl-top, 30%);
-    left: var(--cl-left, 20%);
-    opacity: var(--cl-op, 0.32);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    pointer-events: none;
-    will-change: transform;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ambient-bg .chase-leaf.green {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
-}
-
-.ambient-bg .chase-leaf.gold {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23D97706' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FEF3C7' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
-}
-
-/* أوراق شجر تتساقط عند فتح/ريلود الصفحة */
-.reload-falling-leaf {
-    position: fixed;
-    top: -45px;
-    left: var(--rl-left, 50%);
-    width: var(--rl-size, 26px);
-    height: var(--rl-size, 26px);
-    pointer-events: none;
-    z-index: 2600;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    opacity: 0;
-    will-change: transform, opacity;
-    animation: reloadLeafFall var(--rl-dur, 1300ms) cubic-bezier(0.22, 1, 0.36, 1) var(--rl-delay, 0ms) forwards;
-}
-
-.reload-falling-leaf.green {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
-}
-
-.reload-falling-leaf.gold {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F59E0B' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FFFBEB' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
-}
-
-@keyframes reloadLeafFall {
-    0% {
-        opacity: 0;
-        transform: translate3d(0, 0, 0) rotate(var(--rl-rot, -20deg)) scale(0.75);
-    }
-    18% {
-        opacity: 0.9;
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(var(--rl-drift, 65px), 92vh, 0) rotate(calc(var(--rl-rot, -20deg) + 210deg)) scale(1.05);
-    }
-}
-
-/* تطاير أوراق خفيف عند الضغط على الأزرار */
-.tap-leaf-pop {
-    position: fixed;
-    left: var(--tp-x, 0px);
-    top: var(--tp-y, 0px);
-    width: var(--tp-size, 20px);
-    height: var(--tp-size, 20px);
-    pointer-events: none;
-    z-index: 3000;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    will-change: transform, opacity;
-    animation: tapLeafPopAnim var(--tp-dur, 700ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.tap-leaf-pop.green {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3C/svg%3E");
-}
-
-.tap-leaf-pop.gold {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F59E0B' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3C/svg%3E");
-}
-
-@keyframes tapLeafPopAnim {
-    0% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) rotate(var(--tp-rot, 0deg)) scale(0.55);
-    }
-    100% {
-        opacity: 0;
-        transform:
-            translate(
-                calc(-50% + var(--tp-tx, 35px)),
-                calc(-50% + var(--tp-ty, -45px))
-            )
-            rotate(calc(var(--tp-rot, 0deg) + 135deg))
-            scale(1.05);
-    }
-}
-
-/* تحسين الأداء على الموبايل */
-@media (max-width: 768px) {
-    .ambient-bg .light-ribbon.r3,
-    .ambient-bg .chase-leaf:nth-child(n+9) {
-        display: none;
-    }
-}
-/* =====================================
-   FLOATING LEAVES, TOMATOES & GREENS
-   Smooth Motion + Mobile Safe Performance
-===================================== */
-
-.ambient-bg .produce-field {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.ambient-bg .produce-item {
-    position: absolute;
-    top: var(--p-top, 30%);
-    left: var(--p-left, 30%);
-    width: var(--p-size, 34px);
-    height: var(--p-size, 34px);
-    opacity: var(--p-op, 0.34);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    pointer-events: none;
-    transform: translate3d(0, 0, 0);
-    animation:
-        produceDrift var(--p-dur, 9s) ease-in-out infinite alternate,
-        produceTilt calc(var(--p-dur, 9s) * 1.25) ease-in-out infinite alternate;
-    animation-delay: var(--p-delay, 0s);
-}
-
-/* ورقة شجر خضراء */
-.ambient-bg .produce-item.leaf-green {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
-}
-
-/* ورقة شجر ذهبية */
-.ambient-bg .produce-item.leaf-gold {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23D97706' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FEF3C7' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
-}
-
-/* طماطم طازجة */
-.ambient-bg .produce-item.tomato {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='22' fill='%23E11D48'/%3E%3Cpath fill='%23FDA4AF' opacity='0.45' d='M21 24c4-4 10-5 15-3-5 1-10 4-13 9-2 2-4 1-2-6z'/%3E%3Cpath fill='%231E6345' d='M32 10l3 7 8-2-5 6 6 5-8-1-2 7-2-7-8 1 6-5-5-6 8 2z'/%3E%3C/svg%3E");
-}
-
-/* خضرة ورقية / خس طازج */
-.ambient-bg .produce-item.greens {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2316A34A' d='M32 10c11 0 20 8 20 19 0 12-9 23-20 25-11-2-20-13-20-25 0-11 9-19 20-19z'/%3E%3Cpath fill='none' stroke='%23DCFCE7' stroke-width='2.2' stroke-linecap='round' d='M32 16v34M32 30l-9-7M32 35l10-8M32 41l-8-6'/%3E%3C/svg%3E");
-}
-
-@keyframes produceDrift {
-    0% {
-        translate: 0px 0px;
-    }
-    50% {
-        translate: var(--p-dx, 36px) calc(var(--p-dy, -28px) * 0.65);
-    }
-    100% {
-        translate: calc(var(--p-dx, 36px) * -0.75) var(--p-dy, -28px);
-    }
-}
-
-@keyframes produceTilt {
-    0% {
-        rotate: var(--p-r1, -18deg) scale(0.95);
-    }
-    100% {
-        rotate: var(--p-r2, 22deg) scale(1.06);
-    }
-}
-
-/* تأمين الأداء على الموبايل لمنع أي ريلود أو ضغط ذاكرة */
-@media (max-width: 768px) {
-    .ambient-bg .orb {
-        filter: none !important;
-        opacity: 0.22 !important;
-        animation: none !important;
-    }
-
-    .ambient-bg .produce-item {
-        opacity: calc(var(--p-op, 0.34) * 0.72);
-        animation-duration: calc(var(--p-dur, 9s) * 1.25), calc(var(--p-dur, 9s) * 1.5);
-    }
-
-    .ambient-bg .produce-item:nth-child(n+9) {
-        display: none !important;
-    }
-}
-/* =====================================
-   DARK MODE MOTION & PRODUCE VISIBILITY FIX
-===================================== */
-
-html.dark-mode .ambient-bg,
-body.dark-mode .ambient-bg {
-    background: linear-gradient(145deg, #07130E 0%, #0D2219 52%, #151F14 100%) !important;
-}
-
-/* إظهار وتشغيل حركة العناصر الطايرة والهالات في الدارك مود */
-html.dark-mode .ambient-bg .produce-field,
-body.dark-mode .ambient-bg .produce-field {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-html.dark-mode .ambient-bg .produce-item,
-body.dark-mode .ambient-bg .produce-item {
-    display: block !important;
-    opacity: calc(var(--p-op, 0.34) * 1.15) !important;
-    animation-play-state: running !important;
-}
-
-html.dark-mode .ambient-bg .orb-1,
-body.dark-mode .ambient-bg .orb-1 {
-    display: block !important;
-    opacity: 0.55 !important;
-    background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 72%) !important;
-    animation: richOrbMove1 12s ease-in-out infinite alternate !important;
-}
-
-html.dark-mode .ambient-bg .orb-2,
-body.dark-mode .ambient-bg .orb-2 {
-    display: block !important;
-    opacity: 0.55 !important;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, transparent 72%) !important;
-    animation: richOrbMove2 14s ease-in-out infinite alternate !important;
-}
-
-/* تحسين وضوح ورق الشجر والطماطم والخضروات فوق الخلفية الداكنة */
-html.dark-mode .ambient-bg .produce-item.tomato,
-body.dark-mode .ambient-bg .produce-item.tomato {
-    filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.35));
-}
-
-html.dark-mode .ambient-bg .produce-item.leaf-gold,
-body.dark-mode .ambient-bg .produce-item.leaf-gold {
-    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.32));
-}
-
-html.dark-mode .ambient-bg .produce-item.leaf-green,
-html.dark-mode .ambient-bg .produce-item.leaf-green,
-html.dark-mode .ambient-bg .produce-item.greens,
-body.dark-mode .ambient-bg .produce-item.leaf-green,
-body.dark-mode .ambient-bg .produce-item.greens {
-    filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.28));
-}
-
-/* الحفاظ على ثبات الأداء على الموبايل في الدارك مود */
-@media (max-width: 768px) {
-    html.dark-mode .ambient-bg .orb-1,
-    html.dark-mode .ambient-bg .orb-2,
-    body.dark-mode .ambient-bg .orb-1,
-    body.dark-mode .ambient-bg .orb-2 {
-        filter: none !important;
-        opacity: 0.25 !important;
-        animation: none !important;
-    }
-
-    html.dark-mode .ambient-bg .produce-item:nth-child(n+9),
-    body.dark-mode .ambient-bg .produce-item:nth-child(n+9) {
-        display: none !important;
-    }
-}
-/* =====================================
-   FORCE LIVE MOTION IN DARK MODE
-===================================== */
-html.dark-mode,
-body.dark-mode {
-    background-color: #07120D !important;
-    color: #F3F4F6 !important;
-}
-
-html.dark-mode .ambient-bg,
-body.dark-mode .ambient-bg {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    background: linear-gradient(145deg, #07120D 0%, #0D2219 52%, #141E14 100%) !important;
-}
-
-html.dark-mode .ambient-bg .produce-field,
-body.dark-mode .ambient-bg .produce-field {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-html.dark-mode .ambient-bg .produce-item,
-body.dark-mode .ambient-bg .produce-item {
-    display: block !important;
-    opacity: 0.45 !important;
-    animation-name: produceDrift, produceTilt !important;
-    animation-play-state: running !important;
-}
-
-html.dark-mode .ambient-bg .orb-1,
-body.dark-mode .ambient-bg .orb-1 {
-    display: block !important;
-    opacity: 0.5 !important;
-    filter: blur(65px) !important;
-    background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 72%) !important;
-    animation: richOrbMove1 12s ease-in-out infinite alternate !important;
-}
-
-html.dark-mode .ambient-bg .orb-2,
-body.dark-mode .ambient-bg .orb-2 {
-    display: block !important;
-    opacity: 0.5 !important;
-    filter: blur(65px) !important;
-    background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, transparent 72%) !important;
-    animation: richOrbMove2 14s ease-in-out infinite alternate !important;
-}
-
-html.dark-mode .product-card,
-body.dark-mode .product-card {
-    background: rgba(16, 36, 28, 0.92) !important;
-    border-color: rgba(110, 231, 183, 0.16) !important;
-    color: #F3F4F6 !important;
-}
-
-html.dark-mode .product-info h3,
-body.dark-mode .product-price,
-body.dark-mode .hero-text h1,
-body.dark-mode .section-heading h2,
-body.dark-mode .products-total {
-    color: #ECFDF5 !important;
-}
-
-html.dark-mode .hero-text p,
-body.dark-mode .section-heading p {
-    color: #A7F3D0 !important;
-}
-
-html.dark-mode .search-box,
-body.dark-mode .search-box,
-html.dark-mode .category-btn:not(.active),
-body.dark-mode .category-btn:not(.active),
-html.dark-mode .learn-more-btn,
-body.dark-mode .learn-more-btn {
-    background: rgba(16, 36, 28, 0.92) !important;
-    color: #ECFDF5 !important;
-    border-color: rgba(110, 231, 183, 0.18) !important;
-}
-
-html.dark-mode .search-box input,
-body.dark-mode .search-box input {
-    color: #FFFFFF !important;
-}
-
-@media (max-width: 768px) {
-    html.dark-mode .ambient-bg .orb-1,
-    html.dark-mode .ambient-bg .orb-2,
-    body.dark-mode .ambient-bg .orb-1,
-    body.dark-mode .ambient-bg .orb-2 {
-        animation: none !important;
-        filter: none !important;
-        opacity: 0.22 !important;
-    }
-
-    html.dark-mode .ambient-bg .produce-item:nth-child(n+9),
-    body.dark-mode .ambient-bg .produce-item:nth-child(n+9) {
-        display: none !important;
-    }
-} 
-
-.theme-toggle-btn,
-[data-theme-toggle] {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 38px !important;
-    height: 38px !important;
-    border-radius: 50% !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    background: rgba(255, 255, 255, 0.14) !important;
-    color: #FFFFFF !important;
-    font-size: 16px !important;
-    cursor: pointer !important;
-    flex-shrink: 0 !important;
-    transition: transform 0.25s ease, background 0.25s ease !important;
-}
-
-.theme-toggle-btn:hover,
-[data-theme-toggle]:hover {
-    background: rgba(255, 255, 255, 0.24) !important;
-    transform: scale(1.06) !important;
-}
-
-html.dark-mode,
-body.dark-mode {
-    background-color: #07120D !important;
-    color: #F3F4F6 !important;
-}
-
-html.dark-mode .ambient-bg,
-body.dark-mode .ambient-bg {
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: -1 !important;
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    background: linear-gradient(145deg, #07120D 0%, #0E241A 52%, #151E14 100%) !important;
-}
-
-html.dark-mode .ambient-bg .produce-field,
-body.dark-mode .ambient-bg .produce-field {
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-html.dark-mode .ambient-bg .produce-item,
-body.dark-mode .ambient-bg .produce-item {
-    display: block !important;
-    opacity: 0.5 !important;
-    animation:
-        produceDrift var(--p-dur, 9s) ease-in-out infinite alternate,
-        produceTilt calc(var(--p-dur, 9s) * 1.25) ease-in-out infinite alternate !important;
-    animation-play-state: running !important;
-}
-
-html.dark-mode .product-card,
-body.dark-mode .product-card,
-html.dark-mode .search-box,
-body.dark-mode .search-box,
-html.dark-mode .category-btn:not(.active),
-body.dark-mode .category-btn:not(.active),
-html.dark-mode .learn-more-btn,
-body.dark-mode .learn-more-btn {
-    background: rgba(16, 36, 28, 0.90) !important;
-    color: #ECFDF5 !important;
-    border-color: rgba(110, 231, 183, 0.18) !important;
-}
-
-html.dark-mode .search-box input,
-body.dark-mode .search-box input {
-    color: #FFFFFF !important;
-}
-
-html.dark-mode .hero-text h1,
-body.dark-mode .hero-text h1,
-html.dark-mode .section-heading h2,
-body.dark-mode .section-heading h2,
-html.dark-mode .product-price,
-body.dark-mode .product-price {
-    color: #ECFDF5 !important;
-}
-
-html.dark-mode .hero-text p,
-body.dark-mode .hero-text p,
-html.dark-mode .section-heading p,
-body.dark-mode .section-heading p {
-    color: #A7F3D0 !important;
-}
-/* =====================================
-   FINAL FULL-STACK DARK MODE & ANIMATION LOCK
-===================================== */
-html.dark-mode,
-body.dark-mode {
-    background-color: #07120D !important;
-    color: #F3F4F6 !important;
-}
-
-.ambient-bg {
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: -1 !important;
-    pointer-events: none !important;
-    overflow: hidden !important;
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-html.dark-mode .ambient-bg,
-body.dark-mode .ambient-bg {
-    background: linear-gradient(145deg, #07120D 0%, #0E241A 52%, #151E14 100%) !important;
-}
-
-.ambient-bg .produce-field {
-    position: absolute !important;
-    inset: 0 !important;
-    display: block !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: none !important;
-}
-
-.ambient-bg .produce-item {
-    position: absolute !important;
-    top: var(--p-top, 30%) !important;
-    left: var(--p-left, 30%) !important;
-    width: var(--p-size, 34px) !important;
-    height: var(--p-size, 34px) !important;
-    display: block !important;
-    opacity: 0.45 !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-    background-size: contain !important;
-    animation:
-        produceDrift var(--p-dur, 8s) ease-in-out infinite alternate,
-        produceTilt calc(var(--p-dur, 8s) * 1.2) ease-in-out infinite alternate !important;
-    animation-delay: var(--p-delay, 0s) !important;
-    animation-play-state: running !important;
-}
-
-html.dark-mode .product-card,
-body.dark-mode .product-card,
-html.dark-mode .search-box,
-body.dark-mode .search-box,
-html.dark-mode .category-btn:not(.active),
-body.dark-mode .category-btn:not(.active),
-html.dark-mode .learn-more-btn,
-body.dark-mode .learn-more-btn {
-    background: rgba(16, 36, 28, 0.92) !important;
-    color: #ECFDF5 !important;
-    border-color: rgba(110, 231, 183, 0.2) !important;
-}
-
-html.dark-mode .search-box input,
-body.dark-mode .search-box input {
-    color: #FFFFFF !important;
-}
-
-html.dark-mode .hero-text h1,
-body.dark-mode .hero-text h1,
-html.dark-mode .section-heading h2,
-body.dark-mode .section-heading h2,
-html.dark-mode .product-price,
-body.dark-mode .product-price {
-    color: #ECFDF5 !important;
-}
-
-html.dark-mode .hero-text p,
-body.dark-mode .hero-text p,
-html.dark-mode .section-heading p,
-body.dark-mode .section-heading p {
-    color: #A7F3D0 !important;
 }
