@@ -1986,3 +1986,376 @@ body.dark-mode .ambient-bg .leaf-item {
         display: none;
     }
 }
+/* =====================================
+   EDITORIAL LODGE MOTION & PRODUCTS REVEAL
+   Clean Ribbons Off | Smooth Section Cascade | Tap Leaves Kept
+===================================== */
+
+.ambient-bg .light-ribbon,
+.ambient-bg .chase-leaf,
+.reload-falling-leaf {
+    display: none !important;
+}
+
+/* طبقة حركة طبيعية هادئة خلف الصفحة مستوحاة من أجواء اللودج والطبيعة */
+.ambient-bg .lodge-drift-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ambient-bg .lodge-contour {
+    position: absolute;
+    border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%;
+    border: 1px solid rgba(22, 56, 41, 0.08);
+    background: radial-gradient(circle at 30% 30%, rgba(216, 243, 220, 0.28), transparent 72%);
+    pointer-events: none;
+    will-change: transform;
+    animation: lodgeBreathe 16s ease-in-out infinite alternate;
+}
+
+.ambient-bg .lodge-contour.c1 {
+    width: 520px;
+    height: 520px;
+    top: 8%;
+    left: -120px;
+}
+
+.ambient-bg .lodge-contour.c2 {
+    width: 460px;
+    height: 460px;
+    bottom: 6%;
+    right: -110px;
+    border-color: rgba(217, 119, 6, 0.11);
+    background: radial-gradient(circle at 70% 70%, rgba(254, 243, 199, 0.30), transparent 72%);
+    animation-duration: 20s;
+    animation-direction: alternate-reverse;
+}
+
+@keyframes lodgeBreathe {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.96);
+    }
+    100% {
+        transform: translate3d(28px, -22px, 0) rotate(10deg) scale(1.05);
+    }
+}
+
+/* تحسين الإيقاع البصري للأقسام والكروت على طراز اللودج الحديث */
+.hero-section {
+    padding-top: 44px;
+    padding-bottom: 36px;
+    gap: 52px;
+}
+
+.hero-image {
+    border-radius: 28px;
+    box-shadow: 0 26px 54px rgba(16, 42, 30, 0.15);
+}
+
+.products-section {
+    padding-top: 38px;
+}
+
+/* حركة ظهور المنتجات عند وصولها للشاشة */
+.products-section .product-card {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    transition-delay: var(--card-delay, 0ms);
+}
+
+.products-section.products-in-view .product-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.products-section.products-in-view .product-card:hover {
+    transform: translateY(-6px) scale(1);
+    transition-delay: 0ms;
+}
+
+/* الحفاظ على أنيميشن ورق الشجر عند ضغط الزرار */
+.tap-leaf-pop {
+    position: fixed;
+    left: var(--tp-x, 0px);
+    top: var(--tp-y, 0px);
+    width: var(--tp-size, 20px);
+    height: var(--tp-size, 20px);
+    pointer-events: none;
+    z-index: 3000;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    will-change: transform, opacity;
+    animation: tapLeafPopAnim var(--tp-dur, 700ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tap-leaf-pop.green {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3C/svg%3E");
+}
+
+.tap-leaf-pop.gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F59E0B' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3C/svg%3E");
+}
+
+@keyframes tapLeafPopAnim {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) rotate(var(--tp-rot, 0deg)) scale(0.55);
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--tp-tx, 35px)),
+                calc(-50% + var(--tp-ty, -45px))
+            )
+            rotate(calc(var(--tp-rot, 0deg) + 135deg))
+            scale(1.05);
+    }
+}
+
+/* دارك مود */
+body.dark-mode .lodge-contour {
+    border-color: rgba(110, 231, 183, 0.08);
+    background: radial-gradient(circle at 30% 30%, rgba(52, 211, 153, 0.08), transparent 72%);
+}
+
+@media (max-width: 768px) {
+    .ambient-bg .lodge-contour.c2 {
+        display: none;
+    }
+
+    .products-section .product-card {
+        opacity: 1;
+        transform: none;
+        transition-delay: 0ms;
+    }
+}
+/* =====================================
+   APPLE iOS LIQUID GLASSMORPHISM THEME
+   Frosted Blur + Specular Rim + Crisp Contrast
+===================================== */
+
+:root {
+    --ios-glass-bg: rgba(255, 255, 255, 0.58);
+    --ios-glass-bg-strong: rgba(255, 255, 255, 0.72);
+    --ios-glass-border: rgba(255, 255, 255, 0.65);
+    --ios-glass-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(22, 56, 41, 0.05);
+    --ios-glass-shadow: 0 16px 36px -8px rgba(16, 42, 30, 0.10), 0 4px 12px -2px rgba(16, 42, 30, 0.05);
+    --ios-blur: blur(24px) saturate(185%);
+}
+
+/* خلفية بتباين لوني ناعم لإظهار التغبيش الزجاجي بوضوح */
+.ambient-bg {
+    background:
+        radial-gradient(circle at 15% 18%, rgba(37, 89, 65, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(217, 119, 6, 0.15) 0%, transparent 46%),
+        radial-gradient(circle at 45% 78%, rgba(52, 211, 153, 0.13) 0%, transparent 50%),
+        linear-gradient(155deg, #EEF5EC 0%, #F7FAF5 52%, #FAF1DF 100%) !important;
+}
+
+/* 1. الهيدر الزجاجي الداكن المصقول */
+.header {
+    background: rgba(18, 46, 34, 0.78) !important;
+    backdrop-filter: blur(26px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(10, 28, 20, 0.16) !important;
+}
+
+.header-links {
+    background: rgba(255, 255, 255, 0.10) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.marquee-bar {
+    background: rgba(13, 35, 26, 0.86) !important;
+    backdrop-filter: blur(22px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+/* 2. شريط البحث وأزرار التصنيفات الزجاجية */
+.search-box,
+.category-btn:not(.active),
+.learn-more-btn {
+    background: var(--ios-glass-bg) !important;
+    backdrop-filter: var(--ios-blur) !important;
+    -webkit-backdrop-filter: var(--ios-blur) !important;
+    border: 1px solid var(--ios-glass-border) !important;
+    box-shadow: var(--ios-glass-rim), var(--ios-glass-shadow) !important;
+}
+
+.category-btn:not(.active):hover,
+.learn-more-btn:hover {
+    background: var(--ios-glass-bg-strong) !important;
+    transform: translateY(-2px);
+}
+
+/* 3. كروت المنتجات الزجاجية بطراز iOS */
+.product-card {
+    background: var(--ios-glass-bg) !important;
+    backdrop-filter: var(--ios-blur) !important;
+    -webkit-backdrop-filter: var(--ios-blur) !important;
+    border: 1px solid var(--ios-glass-border) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--ios-glass-rim), var(--ios-glass-shadow) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, box-shadow 0.35s ease !important;
+}
+
+.product-card:hover {
+    background: var(--ios-glass-bg-strong) !important;
+    border-color: rgba(255, 255, 255, 0.9) !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        0 24px 48px -10px rgba(16, 42, 30, 0.16) !important;
+}
+
+.product-image {
+    margin: 10px 10px 0 !important;
+    border-radius: 18px !important;
+    height: 192px !important;
+}
+
+.wishlist-btn {
+    top: 20px !important;
+    left: 20px !important;
+    background: rgba(255, 255, 255, 0.68) !important;
+    backdrop-filter: blur(14px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+.product-badge {
+    top: 20px !important;
+    right: 20px !important;
+    background: rgba(22, 56, 41, 0.78) !important;
+    backdrop-filter: blur(14px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 10px !important;
+}
+
+.product-badge.gold {
+    background: rgba(217, 119, 6, 0.85) !important;
+}
+
+.product-bottom {
+    border-top: 1px solid rgba(22, 56, 41, 0.07) !important;
+}
+
+/* 4. النوافذ المنبثقة والسلة وتراكب الخلفية */
+.cart-overlay,
+.auth-overlay,
+.qv-overlay {
+    background: rgba(12, 26, 20, 0.38) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+.cart-drawer,
+.auth-modal,
+.qv-modal,
+.order-tracker-card {
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 28px 60px rgba(0, 0, 0, 0.22) !important;
+}
+
+.cart-footer {
+    background: rgba(248, 250, 252, 0.65) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.7) !important;
+}
+
+.time-unit {
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.toast {
+    background: rgba(18, 46, 34, 0.84) !important;
+    backdrop-filter: blur(22px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 16px 34px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* 5. الوضع الليلي بطراز iOS Dark Glass */
+body.dark-mode .ambient-bg {
+    background:
+        radial-gradient(circle at 18% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 30%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+        linear-gradient(155deg, #07120D 0%, #0C1E17 55%, #121B15 100%) !important;
+}
+
+body.dark-mode .product-card,
+body.dark-mode .search-box,
+body.dark-mode .category-btn:not(.active),
+body.dark-mode .learn-more-btn {
+    background: rgba(18, 38, 30, 0.62) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 18px 38px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.dark-mode .product-card:hover {
+    background: rgba(24, 50, 39, 0.74) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+body.dark-mode .cart-drawer,
+body.dark-mode .auth-modal,
+body.dark-mode .qv-modal,
+body.dark-mode .order-tracker-card {
+    background: rgba(16, 34, 27, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 28px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.dark-mode .cart-footer {
+    background: rgba(11, 25, 19, 0.72) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-mode .wishlist-btn {
+    background: rgba(18, 38, 30, 0.72) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* 6. تحسين الأداء على الهواتف لمنع ثقل التغبيش */
+@media (max-width: 768px) {
+    .product-card,
+    .search-box,
+    .category-btn:not(.active),
+    .learn-more-btn {
+        backdrop-filter: blur(12px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+    }
+
+    .product-image {
+        margin: 8px 8px 0 !important;
+        border-radius: 14px !important;
+        height: 145px !important;
+    }
+}

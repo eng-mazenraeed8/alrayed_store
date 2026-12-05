@@ -1346,3 +1346,108 @@ const maxBurstLeaves = isMobileDevice ? 4 : 8;
         }
     });
 })();
+/* =====================================
+   PRODUCTS IN-VIEW STAGGER & TAP LEAVES
+===================================== */
+(function initProductsRevealAndTapLeaves() {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const ambientBg = document.querySelector(".ambient-bg");
+
+    if (ambientBg && !ambientBg.querySelector(".lodge-drift-layer")) {
+        const layer = document.createElement("div");
+        layer.className = "lodge-drift-layer";
+        layer.setAttribute("aria-hidden", "true");
+
+        ["c1", "c2"].forEach((cls) => {
+            const c = document.createElement("span");
+            c.className = `lodge-contour ${cls}`;
+            layer.appendChild(c);
+        });
+
+        ambientBg.appendChild(layer);
+    }
+
+    const productsSection = document.querySelector(".products-section");
+
+    function assignCardDelays() {
+        if (!productsSection) return;
+        const cards = productsSection.querySelectorAll(".product-card");
+        cards.forEach((card, idx) => {
+            card.style.setProperty("--card-delay", `${Math.min(idx * 65, 420)}ms`);
+        });
+    }
+
+    function triggerProductsInView() {
+        if (!productsSection) return;
+        assignCardDelays();
+        productsSection.classList.add("products-in-view");
+    }
+
+    if (productsSection) {
+        assignCardDelays();
+
+        if (isMobile || !("IntersectionObserver" in window)) {
+            triggerProductsInView();
+        } else {
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            triggerProductsInView();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+            );
+
+            observer.observe(productsSection);
+        }
+
+        const grid = productsSection.querySelector(".products-grid");
+        if (grid && "MutationObserver" in window) {
+            const mutObs = new MutationObserver(() => {
+                if (productsSection.classList.contains("products-in-view")) {
+                    assignCardDelays();
+                }
+            });
+            mutObs.observe(grid, { childList: true });
+        }
+    }
+
+    /* تطاير ورق الشجر عند الضغط على الأزرار */
+    document.addEventListener("click", (e) => {
+        const btn = e.target.closest("button, .shop-now-btn, .learn-more-btn, .whatsapp-btn");
+        if (!btn) return;
+
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX || rect.left + rect.width / 2;
+        const y = e.clientY || rect.top + rect.height / 2;
+        const count = isMobile ? 4 : 7;
+        const tones = ["green", "gold"];
+
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement("span");
+            const tone = tones[i % tones.length];
+            const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+            const dist = 32 + Math.random() * 38;
+            const tx = Math.cos(angle) * dist;
+            const ty = Math.sin(angle) * dist - 14;
+            const size = 15 + Math.round(Math.random() * 8);
+            const rot = Math.round(Math.random() * 360);
+            const dur = 620 + Math.round(Math.random() * 200);
+
+            p.className = `tap-leaf-pop ${tone}`;
+            p.style.setProperty("--tp-x", `${x}px`);
+            p.style.setProperty("--tp-y", `${y}px`);
+            p.style.setProperty("--tp-tx", `${tx.toFixed(1)}px`);
+            p.style.setProperty("--tp-ty", `${ty.toFixed(1)}px`);
+            p.style.setProperty("--tp-size", `${size}px`);
+            p.style.setProperty("--tp-rot", `${rot}deg`);
+            p.style.setProperty("--tp-dur", `${dur}ms`);
+
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), dur + 60);
+        }
+    });
+})();
