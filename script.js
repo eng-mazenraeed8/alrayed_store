@@ -18,7 +18,6 @@ if (document.readyState === "loading") {
 }
 setTimeout(hidePageLoader, 2500);
 
-// تنظيف أي مفتاح قديم للدارك مود من المتصفح
 try {
     localStorage.removeItem("alRayedTheme");
 } catch (_) {}
@@ -308,23 +307,37 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 function applyScrollAnimations() {
-    document.querySelectorAll(".section-heading, .categories, .footer-column").forEach(sec => {
+    document.querySelectorAll(".section-heading, .category-index, .footer-column").forEach(sec => {
         sec.classList.add("reveal");
         revealObserver.observe(sec);
     });
 
     document.querySelectorAll(".product-card").forEach((card, index) => {
         card.classList.add("reveal");
-        card.style.transitionDelay = `${(index % 4) * 0.08}s`;
+        card.style.transitionDelay = `${(index % 4) * 0.06}s`;
         revealObserver.observe(card);
     });
 }
 
 // ======================================
-// 7. DISPLAY PRODUCTS + BADGES + WISHLIST
+// 7. DISPLAY PRODUCTS + FRAMED EDITORIAL CARDS
 // ======================================
+function updateCategoryCounts() {
+    const visibleProducts = products.filter(p => p.id !== 99);
+    const allCountEl = document.querySelector('[data-count-for="all"]');
+    if (allCountEl) allCountEl.textContent = visibleProducts.length;
+
+    ["vegetables", "fruits", "dates", "food", "snacks"].forEach(cat => {
+        const el = document.querySelector(`[data-count-for="${cat}"]`);
+        if (el) {
+            el.textContent = visibleProducts.filter(p => p.category === cat).length;
+        }
+    });
+}
+
 function displayProducts() {
     if (!productsGrid) return;
+    updateCategoryCounts();
 
     const filteredProducts = products.filter(product => {
         if (product.id === 99) return false;
@@ -338,43 +351,50 @@ function displayProducts() {
     }
 
     if (filteredProducts.length === 0) {
-        productsGrid.innerHTML = '<div class="no-products">عذرًا، لم يتم العثور على منتجات.</div>';
+        productsGrid.innerHTML = '<div class="no-products">عذرًا، لم يتم العثور على منتجات مطابقة.</div>';
         return;
     }
 
     productsGrid.innerHTML = filteredProducts.map((product, index) => {
         const isLiked = wishlist.includes(product.id);
-        let badgeHTML = "";
-        let priceHTML = formatPrice(product.price);
+        const serialNum = String(index + 1).padStart(2, "0");
+
+        let noteHTML = "";
+        let priceInnerHTML = `<span class="product-price">${formatPrice(product.price)}</span>`;
 
         if (index % 3 === 0) {
-            badgeHTML = `<span class="product-badge gold">الأكثر طلبًا ⭐</span>`;
+            noteHTML = `<span class="editorial-note gold-note">الأكثر طلبًا</span>`;
             const oldVal = (product.price * 1.2).toFixed(2);
-            priceHTML = `${product.price.toFixed(2)} ر.س <span class="old-price">${oldVal}</span>`;
+            priceInnerHTML = `<span class="product-price">${product.price.toFixed(2)} ر.س</span><span class="old-price">${oldVal}</span>`;
         } else if (index % 4 === 1) {
-            badgeHTML = `<span class="product-badge">طازج اليوم 🌿</span>`;
+            noteHTML = `<span class="editorial-note">طازج اليوم</span>`;
         }
 
         return `
-            <div class="product-card">
-                ${badgeHTML}
-                <button class="wishlist-btn ${isLiked ? "liked" : ""}" data-wishlist-id="${product.id}" title="أضف للمفضلة">
-                    ${isLiked ? "❤️" : "🤍"}
-                </button>
+            <article class="product-card">
+                <div class="card-top-meta">
+                    <span class="specimen-code">#${serialNum}</span>
+                    ${noteHTML}
+                    <button type="button" class="wishlist-btn ${isLiked ? "liked" : ""}" data-wishlist-id="${product.id}">
+                        ${isLiked ? "محفوظ" : "حفظ"}
+                    </button>
+                </div>
 
                 <div class="product-image">
                     <img src="${product.image}" alt="${product.name}" loading="lazy">
                 </div>
 
                 <div class="product-info">
-                    <div class="product-category">${product.categoryName}</div>
+                    <span class="product-category">${product.categoryName}</span>
                     <h3>${product.name}</h3>
                     <div class="product-bottom">
-                        <span class="product-price">${priceHTML}</span>
-                        <button class="add-cart-btn" data-id="${product.id}">+ أضف للسلة</button>
+                        <div class="product-price-box">${priceInnerHTML}</div>
+                        <button type="button" class="add-cart-btn" data-id="${product.id}">
+                            <span>إضافة للسلة</span>
+                        </button>
                     </div>
                 </div>
-            </div>
+            </article>
         `;
     }).join("");
 
@@ -386,10 +406,10 @@ function displayProducts() {
 // ======================================
 if (categories) {
     categories.addEventListener("click", (event) => {
-        const button = event.target.closest(".category-btn");
+        const button = event.target.closest(".index-item");
         if (!button) return;
 
-        document.querySelectorAll(".category-btn").forEach(btn => btn.classList.remove("active"));
+        document.querySelectorAll(".index-item").forEach(btn => btn.classList.remove("active"));
         button.classList.add("active");
         selectedCategory = button.dataset.category;
         displayProducts();
@@ -426,7 +446,7 @@ function addToCart(productId) {
 
     saveCart();
     updateCart();
-    showToast("تمت إضافة المنتج إلى السلة ✓");
+    showToast("تمت إضافة المنتج إلى السلة");
 
     if (cartToggle) {
         cartToggle.classList.remove("bump");
@@ -443,9 +463,8 @@ function updateCart() {
         if (cartItems) {
             cartItems.innerHTML = `
                 <div class="empty-cart">
-                    <h3>🛒</h3>
-                    <p>سلة المشتريات فارغة</p>
-                    <small>ابدأ بإضافة منتجاتك المفضلة</small>
+                    <h3>السلة فارغة</h3>
+                    <p>ابدأ بإضافة منتجاتك المفضلة من القائمة</p>
                 </div>
             `;
         }
@@ -493,13 +512,13 @@ function updateCart() {
     const shippingProgress = document.getElementById("shippingProgress");
     if (shippingText && shippingProgress) {
         if (finalTotal >= FREE_SHIPPING_GOAL) {
-            shippingText.innerHTML = "مبروك! حصلت على <strong>توصيل مجاني 🎉🚚</strong>";
+            shippingText.innerHTML = "مبروك! حصلت على <strong>توصيل مجاني</strong>";
             shippingProgress.style.width = "100%";
             shippingProgress.style.backgroundColor = "#15803D";
         } else {
             const remaining = (FREE_SHIPPING_GOAL - finalTotal).toFixed(2);
             const percentage = Math.min((finalTotal / FREE_SHIPPING_GOAL) * 100, 100);
-            shippingText.innerHTML = `أضف منتجات بقيمة <strong>${remaining} ر.س</strong> للحصول على توصيل مجاني 🚚`;
+            shippingText.innerHTML = `أضف منتجات بقيمة <strong>${remaining} ر.س</strong> للحصول على توصيل مجاني`;
             shippingProgress.style.width = `${percentage}%`;
             shippingProgress.style.backgroundColor = "var(--primary-main)";
         }
@@ -586,10 +605,10 @@ let trackingInterval = null;
 
 function setOrderDispatchedState() {
     if (!orderTrackerCard) return;
-    trackerBadge.textContent = "✅ تم التجهيز";
+    trackerBadge.textContent = "تم التجهيز";
     trackerBadge.classList.add("ready");
-    trackerTitle.textContent = "الطلب طلع مع المندوب 🛵🎉";
-    trackerDesc.textContent = "مندوب متجر الرايد في الطريق إليك الآن!";
+    trackerTitle.textContent = "الطلب خرج مع المندوب";
+    trackerDesc.textContent = "مندوب متجر الرايد في الطريق إليك الآن.";
     trackerTimer.style.display = "none";
     if (tLine2) tLine2.classList.add("active");
     if (tStep3) tStep3.classList.add("active");
@@ -615,9 +634,9 @@ function renderOrderTracker() {
         const mins = String(Math.floor(totalSecs / 60)).padStart(2, "0");
         const secs = String(totalSecs % 60).padStart(2, "0");
 
-        trackerBadge.textContent = "⏳ جاري التجهيز";
+        trackerBadge.textContent = "جاري التجهيز";
         trackerBadge.classList.remove("ready");
-        trackerTitle.textContent = "جاري تجهيز طلبك بعناية 📦";
+        trackerTitle.textContent = "جاري تجهيز طلبك بعناية";
         trackerDesc.textContent = "الوقت المتبقي لجهوزية الطلب:";
         trackerTimer.style.display = "block";
         trackerTimer.textContent = `${mins}:${secs}`;
@@ -667,10 +686,10 @@ document.querySelectorAll(".pay-option").forEach(option => {
         if (transferInfoBox && transferDetailsText && radio) {
             if (radio.value.includes("تحويل بنكي")) {
                 transferInfoBox.style.display = "block";
-                transferDetailsText.innerHTML = "🏦 <strong>مصرف الراجحي:</strong> Al Rayed Store<br><strong>IBAN:</strong> SA0000000000000000000000<br><em>يرجى إرسال صورة الإيصال في واتساب بعد تأكيد الطلب.</em>";
+                transferDetailsText.innerHTML = "<strong>مصرف الراجحي:</strong> Al Rayed Store<br><strong>IBAN:</strong> SA0000000000000000000000<br><em>يرجى إرسال صورة الإيصال في واتساب بعد تأكيد الطلب.</em>";
             } else if (radio.value.includes("STC Pay")) {
                 transferInfoBox.style.display = "block";
-                transferDetailsText.innerHTML = "📱 <strong>محفظة STC Pay:</strong> 0500000000<br><em>يرجى إرفاق لقطة التحويل في واتساب لتأكيد الطلب.</em>";
+                transferDetailsText.innerHTML = "<strong>محفظة STC Pay:</strong> 0500000000<br><em>يرجى إرفاق لقطة التحويل في واتساب لتأكيد الطلب.</em>";
             } else {
                 transferInfoBox.style.display = "none";
             }
@@ -690,7 +709,7 @@ if (checkoutBtn) {
 
         if (!isCheckoutStep) {
             if (checkoutFields) checkoutFields.style.display = "flex";
-            checkoutBtn.textContent = "تأكيد وإرسال الطلب عبر واتساب 💬";
+            checkoutBtn.textContent = "تأكيد وإرسال الطلب عبر واتساب";
             checkoutBtn.style.backgroundColor = "#15803D";
             isCheckoutStep = true;
             if (cartDrawer) cartDrawer.scrollTop = cartDrawer.scrollHeight;
@@ -701,7 +720,7 @@ if (checkoutBtn) {
         const name = customerName ? customerName.value.trim() : "";
         const phone = customerPhone ? customerPhone.value.trim() : "";
         const address = customerAddress ? customerAddress.value.trim() : "";
-        const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked')?.value || "الدفع عند الاستلام 💵";
+        const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked')?.value || "الدفع عند الاستلام";
 
         if (!name || !phone || !address) {
             showToast("من فضلك أكمل الاسم ورقم الجوال والعنوان");
@@ -710,11 +729,11 @@ if (checkoutBtn) {
 
         localStorage.setItem("alRayedCustomer", JSON.stringify({ name, phone, address }));
 
-        let orderDetails = `*طلب جديد من متجر الرايد 🛒*\n━━━━━━━━━━━━━━\n`;
-        orderDetails += `👤 *الاسم:* ${name}\n`;
-        orderDetails += `📞 *الجوال:* ${phone}\n`;
-        orderDetails += `📍 *العنوان:* ${address}\n`;
-        orderDetails += `💳 *طريقة الدفع:* ${selectedPayment}\n`;
+        let orderDetails = `*طلب جديد من متجر الرايد*\n━━━━━━━━━━━━━━\n`;
+        orderDetails += `*الاسم:* ${name}\n`;
+        orderDetails += `*الجوال:* ${phone}\n`;
+        orderDetails += `*العنوان:* ${address}\n`;
+        orderDetails += `*طريقة الدفع:* ${selectedPayment}\n`;
         orderDetails += `━━━━━━━━━━━━━━\n`;
         orderDetails += `*المنتجات المطلوبة:*\n`;
 
@@ -739,13 +758,13 @@ if (checkoutBtn) {
             ? rawTotal * (1 - activeDiscountPercent / 100)
             : rawTotal;
 
-        const shippingStatus = finalTotal >= FREE_SHIPPING_GOAL ? "مجاني 🎉" : "يُحدد حسب المنطقة";
+        const shippingStatus = finalTotal >= FREE_SHIPPING_GOAL ? "مجاني" : "يُحدد حسب المنطقة";
         orderDetails += `━━━━━━━━━━━━━━\n`;
         if (activeDiscountPercent > 0) {
-            orderDetails += `🏷️ *الخصم:* ${activeDiscountPercent}%\n`;
+            orderDetails += `*الخصم:* ${activeDiscountPercent}%\n`;
         }
-        orderDetails += `🚚 *التوصيل:* ${shippingStatus}\n`;
-        orderDetails += `💰 *الإجمالي:* ${finalTotal.toFixed(2)} ر.س`;
+        orderDetails += `*التوصيل:* ${shippingStatus}\n`;
+        orderDetails += `*الإجمالي:* ${finalTotal.toFixed(2)} ر.س`;
 
         if (window.AlRayedDB && typeof window.AlRayedDB.saveOrderToCloud === "function") {
             await window.AlRayedDB.saveOrderToCloud({
@@ -765,7 +784,7 @@ if (checkoutBtn) {
         const cleanPhone = String(STORE_WHATSAPP).replace(/\D/g, "");
         const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(orderDetails)}`;
 
-        showToast("تم تأكيد طلبك! جاري فتح واتساب... 💬");
+        showToast("تم تأكيد طلبك، جاري فتح واتساب...");
         setTimeout(() => {
             window.location.href = whatsappUrl;
         }, 600);
@@ -837,13 +856,13 @@ if (productsGrid) {
             if (wishlist.includes(id)) {
                 wishlist = wishlist.filter(w => w !== id);
                 wishBtn.classList.remove("liked");
-                wishBtn.innerHTML = "🤍";
-                showToast("تمت الإزالة من المفضلة");
+                wishBtn.textContent = "حفظ";
+                showToast("تمت الإزالة من القائمة المحفوظة");
             } else {
                 wishlist.push(id);
                 wishBtn.classList.add("liked");
-                wishBtn.innerHTML = "❤️";
-                showToast("تمت الإضافة للمفضلة ❤️");
+                wishBtn.textContent = "محفوظ";
+                showToast("تمت الإضافة للقائمة المحفوظة");
             }
             localStorage.setItem("alRayedWishlist", JSON.stringify(wishlist));
             return;
@@ -870,7 +889,7 @@ if (qvOverlay) {
             saveCart();
             updateCart();
             closeQuickViewModal();
-            showToast(`تمت إضافة ${currentQvQty} إلى السلة ✓`);
+            showToast(`تمت إضافة ${currentQvQty} إلى السلة`);
         });
     }
     if (closeQv) closeQv.addEventListener("click", closeQuickViewModal);
@@ -924,16 +943,16 @@ if (loginBtn && authOverlay) {
         loginForm.addEventListener("submit", (e) => {
             e.preventDefault();
             closeAuthModal();
-            loginBtn.textContent = "أهلاً بك ✓";
-            showToast("تم تسجيل الدخول بنجاح!");
+            loginBtn.textContent = "حسابي";
+            showToast("تم تسجيل الدخول بنجاح");
         });
     }
     if (registerForm) {
         registerForm.addEventListener("submit", (e) => {
             e.preventDefault();
             closeAuthModal();
-            loginBtn.textContent = "أهلاً بك ✓";
-            showToast("تم إنشاء حسابك بنجاح!");
+            loginBtn.textContent = "حسابي";
+            showToast("تم إنشاء حسابك بنجاح");
         });
     }
 }
@@ -1020,7 +1039,7 @@ backToTopBtn.addEventListener("click", () => {
 
 const floatingWa = document.createElement("a");
 floatingWa.classList.add("floating-wa");
-floatingWa.href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent("مرحباً متجر الرايد، أود الاستفسار عن المنتجات 🌿")}`;
+floatingWa.href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent("مرحباً متجر الرايد، أود الاستفسار عن المنتجات")}`;
 floatingWa.target = "_blank";
 floatingWa.rel = "noopener noreferrer";
 floatingWa.innerHTML = `<span class="wa-online-dot"></span> خدمة العملاء`;
@@ -1031,7 +1050,7 @@ document.body.appendChild(floatingWa);
 // ======================================
 const policiesContent = {
     privacy: {
-        title: "سياسة الخصوصية وحماية البيانات 🔒",
+        title: "سياسة الخصوصية وحماية البيانات",
         body: `
             <p>نلتزم في <strong>متجر الرايد (Al Rayed Store)</strong> بحماية خصوصية بيانات عملائنا وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية.</p>
             <h4>أولاً: البيانات التي نجمعها</h4>
@@ -1044,7 +1063,7 @@ const policiesContent = {
         `
     },
     terms: {
-        title: "الشروط والأحكام 📜",
+        title: "الشروط والأحكام",
         body: `
             <p>باستخدامك لموقع <strong>متجر الرايد</strong> وإتمام أي طلب، فإنك توافق على الشروط التالية:</p>
             <ul>
@@ -1055,7 +1074,7 @@ const policiesContent = {
         `
     },
     refund: {
-        title: "سياسة الاستبدال والاسترجاع 🔄",
+        title: "سياسة الاستبدال والاسترجاع",
         body: `
             <p>حرصاً على سلامة وصحة عملائنا، تخضع المنتجات الغذائية والتمور للضوابط التالية:</p>
             <h4>1. المنتجات الطازجة والغذائية</h4>
@@ -1119,14 +1138,14 @@ if (applyPromoBtn && promoInput) {
             activeDiscountPercent = VALID_PROMOS[code];
             promoMsg.style.display = "block";
             promoMsg.className = "promo-msg success";
-            promoMsg.textContent = `🎉 تم تفعيل خصم ${activeDiscountPercent}% بنجاح!`;
-            showToast(`تم تطبيق كود الخصم (${activeDiscountPercent}%) ✓`);
+            promoMsg.textContent = `تم تفعيل خصم ${activeDiscountPercent}% بنجاح`;
+            showToast(`تم تطبيق كود الخصم (${activeDiscountPercent}%)`);
             updateCart();
         } else {
             activeDiscountPercent = 0;
             promoMsg.style.display = "block";
             promoMsg.className = "promo-msg error";
-            promoMsg.textContent = "❌ كود الخصم غير صحيح أو منتهي الصلاحية";
+            promoMsg.textContent = "كود الخصم غير صحيح أو منتهي الصلاحية";
             updateCart();
         }
     });

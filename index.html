@@ -128,14 +128,43 @@
             <span class="products-total" id="productsTotal"></span>
         </div>
 
-        <!-- أزرار التصنيفات -->
-        <div class="categories" id="categories">
-            <button class="category-btn active" data-category="all">الكل</button>
-            <button class="category-btn" data-category="vegetables">الخضروات</button>
-            <button class="category-btn" data-category="fruits">الفواكه</button>
-            <button class="category-btn" data-category="dates">التمور</button>
-            <button class="category-btn" data-category="food">مواد غذائية</button>
-            <button class="category-btn" data-category="snacks">سناكس ومشروبات</button>
+        <!-- فهرس التصنيفات المعماري (بدون أيقونات أو إيموجيز) -->
+        <div class="category-index" id="categories" role="tablist" aria-label="تصنيفات المنتجات">
+            <button type="button" class="index-item active" data-category="all">
+                <span class="index-num">01</span>
+                <span class="index-label">الكل</span>
+                <span class="index-count" data-count-for="all">23</span>
+            </button>
+
+            <button type="button" class="index-item" data-category="vegetables">
+                <span class="index-num">02</span>
+                <span class="index-label">الخضروات</span>
+                <span class="index-count" data-count-for="vegetables">4</span>
+            </button>
+
+            <button type="button" class="index-item" data-category="fruits">
+                <span class="index-num">03</span>
+                <span class="index-label">الفواكه</span>
+                <span class="index-count" data-count-for="fruits">4</span>
+            </button>
+
+            <button type="button" class="index-item" data-category="dates">
+                <span class="index-num">04</span>
+                <span class="index-label">التمور</span>
+                <span class="index-count" data-count-for="dates">5</span>
+            </button>
+
+            <button type="button" class="index-item" data-category="food">
+                <span class="index-num">05</span>
+                <span class="index-label">مواد غذائية</span>
+                <span class="index-count" data-count-for="food">6</span>
+            </button>
+
+            <button type="button" class="index-item" data-category="snacks">
+                <span class="index-num">06</span>
+                <span class="index-label">سناكس ومشروبات</span>
+                <span class="index-count" data-count-for="snacks">4</span>
+            </button>
         </div>
 
         <!-- شبكة المنتجات (تُملأ تلقائيًا عبر JS) -->
@@ -146,7 +175,7 @@
     <section class="deals-section reveal" id="deals">
         <div class="deals-container">
             <div class="deals-text">
-                <span class="deal-badge">🔥 عرض لفترة محدودة</span>
+                <span class="deal-badge">عرض لفترة محدودة</span>
                 <h2>بوكس التمور الملكية والعسل الطبيعي</h2>
                 <p>
                     تشكيلة فاخرة تجمع بين تمر عجوة المدينة، التمر السكري الملكي، وعسل السدر الطبيعي الأصلي بخصم حصري لفترة محدودة.
@@ -174,7 +203,7 @@
                         <span class="deal-old-price">165.00 ر.س</span>
                     </div>
                     <button class="deal-order-btn" id="orderDealBtn">
-                        🛒 اطلب البوكس الآن
+                        اطلب البوكس الآن
                     </button>
                 </div>
             </div>
@@ -191,7 +220,7 @@
 
     <aside class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
-            <h2>🛒 سلة المشتريات</h2>
+            <h2>سلة المشتريات</h2>
             <button id="closeCart" class="close-cart" aria-label="إغلاق السلة">✕</button>
         </div>
 
@@ -199,7 +228,7 @@
 
         <div class="cart-footer">
             <div class="free-shipping-box">
-                <p id="shippingText">أضف منتجات بقيمة <strong>100.00 ر.س</strong> للحصول على توصيل مجاني 🚚</p>
+                <p id="shippingText">أضف منتجات بقيمة <strong>100.00 ر.س</strong> للحصول على توصيل مجاني</p>
                 <div class="shipping-bar">
                     <div class="shipping-progress" id="shippingProgress"></div>
                 </div>
@@ -225,16 +254,16 @@
                     <label class="payment-label">طريقة الدفع المفضلة:</label>
                     <div class="payment-options">
                         <label class="pay-option active">
-                            <input type="radio" name="paymentMethod" value="الدفع عند الاستلام 💵" checked>
-                            <span>💵 عند الاستلام</span>
+                            <input type="radio" name="paymentMethod" value="الدفع عند الاستلام" checked>
+                            <span>عند الاستلام</span>
                         </label>
                         <label class="pay-option">
-                            <input type="radio" name="paymentMethod" value="تحويل بنكي (مدى) 💳">
-                            <span>💳 تحويل بنكي</span>
+                            <input type="radio" name="paymentMethod" value="تحويل بنكي (مدى)">
+                            <span>تحويل بنكي</span>
                         </label>
                         <label class="pay-option">
-                            <input type="radio" name="paymentMethod" value="محفظة STC Pay 📱">
-                            <span>📱 STC Pay</span>
+                            <input type="radio" name="paymentMethod" value="محفظة STC Pay">
+                            <span>STC Pay</span>
                         </label>
                     </div>
 
@@ -281,21 +310,21 @@
 
             <div class="footer-column footer-contact">
                 <h3>تواصل معنا</h3>
-                <p><span>📞</span> <a href="tel:+966597098044" dir="ltr">+966 59 709 8044</a></p>
-                <p><span>✉️</span> <a href="mailto:info@alrayedstore.com">info@alrayedstore.com</a></p>
-                <p><span>📍</span> المملكة العربية السعودية - الرياض</p>
-                <p><span>🕒</span> يوميًا من 8 صباحًا حتى 11 مساءً</p>
+                <p><a href="tel:+966597098044" dir="ltr">+966 59 709 8044</a></p>
+                <p><a href="mailto:info@alrayedstore.com">info@alrayedstore.com</a></p>
+                <p>المملكة العربية السعودية - الرياض</p>
+                <p>يوميًا من 8 صباحًا حتى 11 مساءً</p>
                 <a class="whatsapp-btn" href="https://wa.me/966597098044" target="_blank">
-                    <span>💬</span> ابدأ الدردشة على واتساب
+                    ابدأ الدردشة على واتساب
                 </a>
             </div>
         </div>
 
         <div class="official-trust-strip">
             <div class="cr-info">
-                <span>🏛️ <strong>السجل التجاري:</strong> 1010XXXXXX (قيد التحديث)</span>
+                <span><strong>السجل التجاري:</strong> 1010XXXXXX (قيد التحديث)</span>
                 <span class="sep">|</span>
-                <span>🧾 <strong>الرقم الضريبي:</strong> 300XXXXXXXXXXX3</span>
+                <span><strong>الرقم الضريبي:</strong> 300XXXXXXXXXXX3</span>
             </div>
             <div class="saudi-business-badge" title="موثق في المركز السعودي للأعمال">
                 <span class="qr-placeholder">QR</span>
@@ -308,7 +337,7 @@
 
         <div class="footer-bottom">
             <p>جميع الحقوق محفوظة © 2026 <strong>Al Rayed Store</strong></p>
-            <p>صُنع بكل ❤️ لتجربة تسوق أفضل</p>
+            <p>صُنع بعناية لتجربة تسوق أفضل</p>
         </div>
     </footer>
 
@@ -397,7 +426,7 @@
                         </div>
 
                         <button type="button" class="qv-add-btn" id="qvAddBtn">
-                            🛒 أضف للسلة
+                            أضف للسلة
                         </button>
                     </div>
                 </div>
@@ -408,21 +437,21 @@
     <!-- شريط تتبع الطلب الحي (Live Order Tracker) -->
     <div class="order-tracker-card" id="orderTrackerCard" style="display: none;">
         <div class="tracker-header">
-            <span class="tracker-status-badge" id="trackerBadge">⏳ جاري التجهيز</span>
+            <span class="tracker-status-badge" id="trackerBadge">جاري التجهيز</span>
             <button class="close-tracker" id="closeTracker" title="إخفاء">✕</button>
         </div>
 
-        <h4 id="trackerTitle">جاري تجهيز طلبك بعناية 📦</h4>
+        <h4 id="trackerTitle">جاري تجهيز طلبك بعناية</h4>
         <p id="trackerDesc">الوقت المتبقي لجهوزية الطلب:</p>
 
         <div class="tracker-timer" id="trackerTimer">05:00</div>
 
         <div class="tracker-steps">
-            <div class="t-step done">✓ استلام</div>
+            <div class="t-step done">استلام</div>
             <div class="t-line active" id="tLine1"></div>
-            <div class="t-step active" id="tStep2">📦 تجهيز</div>
+            <div class="t-step active" id="tStep2">تجهيز</div>
             <div class="t-line" id="tLine2"></div>
-            <div class="t-step" id="tStep3">🛵 مع المندوب</div>
+            <div class="t-step" id="tStep3">مع المندوب</div>
         </div>
     </div>
 
