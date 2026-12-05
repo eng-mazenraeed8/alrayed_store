@@ -1438,3 +1438,97 @@ const maxBurstLeaves = isMobileDevice ? 4 : 8;
         btn.innerHTML = nextDark ? "☀️" : "🌙";
     });
 })();
+/* =====================================
+   GUARANTEED DARK MODE CONTROLLER
+===================================== */
+(function ensureDarkModeWorks() {
+    if (window.__alRayedDarkController) return;
+    window.__alRayedDarkController = true;
+
+    const STORAGE_KEY = "alRayedThemeMode";
+
+    function syncButtonIcons(isDark) {
+        document.querySelectorAll(".theme-toggle-btn, [data-theme-toggle]").forEach((btn) => {
+            btn.innerHTML = isDark ? "☀️" : "🌙";
+        });
+    }
+
+    function applyDarkMode(isDark, persist = true) {
+        document.documentElement.classList.toggle("dark-mode", isDark);
+        document.body.classList.toggle("dark-mode", isDark);
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+            metaTheme.setAttribute("content", isDark ? "#07120D" : "#163829");
+        }
+
+        if (persist) {
+            try {
+                localStorage.setItem(STORAGE_KEY, isDark ? "dark" : "light");
+            } catch (err) {}
+        }
+
+        syncButtonIcons(isDark);
+    }
+
+    function createToggleIfMissing() {
+        const existing = document.querySelector(".theme-toggle-btn, [data-theme-toggle]");
+        if (existing) return existing;
+
+        const targetContainer =
+            document.querySelector(".header-actions") ||
+            document.querySelector(".header") ||
+            document.body;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theme-toggle-btn guaranteed-dark-btn";
+        btn.setAttribute("data-theme-toggle", "true");
+        btn.setAttribute("aria-label", "تبديل الوضع الليلي");
+        btn.title = "الوضع الليلي / النهاري (Alt + D)";
+        btn.innerHTML = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+
+        if (targetContainer.classList.contains("header-actions")) {
+            targetContainer.prepend(btn);
+        } else {
+            btn.style.position = "fixed";
+            btn.style.top = "14px";
+            btn.style.left = "14px";
+            btn.style.zIndex = "2200";
+            document.body.appendChild(btn);
+        }
+        return btn;
+    }
+
+    function init() {
+        createToggleIfMissing();
+        let saved = null;
+        try {
+            saved = localStorage.getItem(STORAGE_KEY);
+        } catch (err) {}
+        applyDarkMode(saved === "dark", false);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else {
+        init();
+    }
+
+    document.addEventListener("click", (e) => {
+        const trigger = e.target.closest(
+            ".theme-toggle-btn, [data-theme-toggle], [aria-label*='ليلي'], [title*='ليلي']"
+        );
+        if (!trigger) return;
+        const nextDark = !document.body.classList.contains("dark-mode");
+        applyDarkMode(nextDark, true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.altKey && (e.key === "d" || e.key === "D" || e.key === "ي")) {
+            e.preventDefault();
+            const nextDark = !document.body.classList.contains("dark-mode");
+            applyDarkMode(nextDark, true);
+        }
+    });
+})();
