@@ -2075,3 +2075,78 @@ body.dark-mode .ambient-bg .leaf-item {
         display: none !important;
     }
 }
+/* =====================================
+   DARK MODE MOTION & PRODUCE VISIBILITY FIX
+===================================== */
+
+html.dark-mode .ambient-bg,
+body.dark-mode .ambient-bg {
+    background: linear-gradient(145deg, #07130E 0%, #0D2219 52%, #151F14 100%) !important;
+}
+
+/* إظهار وتشغيل حركة العناصر الطايرة والهالات في الدارك مود */
+html.dark-mode .ambient-bg .produce-field,
+body.dark-mode .ambient-bg .produce-field {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+html.dark-mode .ambient-bg .produce-item,
+body.dark-mode .ambient-bg .produce-item {
+    display: block !important;
+    opacity: calc(var(--p-op, 0.34) * 1.15) !important;
+    animation-play-state: running !important;
+}
+
+html.dark-mode .ambient-bg .orb-1,
+body.dark-mode .ambient-bg .orb-1 {
+    display: block !important;
+    opacity: 0.55 !important;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 72%) !important;
+    animation: richOrbMove1 12s ease-in-out infinite alternate !important;
+}
+
+html.dark-mode .ambient-bg .orb-2,
+body.dark-mode .ambient-bg .orb-2 {
+    display: block !important;
+    opacity: 0.55 !important;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, transparent 72%) !important;
+    animation: richOrbMove2 14s ease-in-out infinite alternate !important;
+}
+
+/* تحسين وضوح ورق الشجر والطماطم والخضروات فوق الخلفية الداكنة */
+html.dark-mode .ambient-bg .produce-item.tomato,
+body.dark-mode .ambient-bg .produce-item.tomato {
+    filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.35));
+}
+
+html.dark-mode .ambient-bg .produce-item.leaf-gold,
+body.dark-mode .ambient-bg .produce-item.leaf-gold {
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.32));
+}
+
+html.dark-mode .ambient-bg .produce-item.leaf-green,
+html.dark-mode .ambient-bg .produce-item.leaf-green,
+html.dark-mode .ambient-bg .produce-item.greens,
+body.dark-mode .ambient-bg .produce-item.leaf-green,
+body.dark-mode .ambient-bg .produce-item.greens {
+    filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.28));
+}
+
+/* الحفاظ على ثبات الأداء على الموبايل في الدارك مود */
+@media (max-width: 768px) {
+    html.dark-mode .ambient-bg .orb-1,
+    html.dark-mode .ambient-bg .orb-2,
+    body.dark-mode .ambient-bg .orb-1,
+    body.dark-mode .ambient-bg .orb-2 {
+        filter: none !important;
+        opacity: 0.25 !important;
+        animation: none !important;
+    }
+
+    html.dark-mode .ambient-bg .produce-item:nth-child(n+9),
+    body.dark-mode .ambient-bg .produce-item:nth-child(n+9) {
+        display: none !important;
+    }
+}
