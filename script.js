@@ -1,5 +1,122 @@
 // ======================================
-// 1. HIDE PRELOADER IMMEDIATELY & SAFELY
+// 1. 
+
+
+/* =====================================
+   FULL-STACK EMERGENCY & GUARANTEED ENGINE
+   Runs Immediately | Self-Healing | Dark Mode + Motion
+===================================== */
+(function fullStackThemeAndMotionFix() {
+    const THEME_KEY = "alRayedThemeMode";
+
+    function applyThemeState(isDark) {
+        document.documentElement.classList.toggle("dark-mode", isDark);
+        document.body.classList.toggle("dark-mode", isDark);
+        try {
+            localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        } catch (_) {}
+
+        document.querySelectorAll(".theme-toggle-btn, [data-theme-toggle]").forEach((btn) => {
+            btn.textContent = isDark ? "☀️" : "🌙";
+        });
+    }
+
+    function ensureAmbientLayer() {
+        let bg = document.querySelector(".ambient-bg");
+        if (!bg) {
+            bg = document.createElement("div");
+            bg.className = "ambient-bg";
+            bg.setAttribute("aria-hidden", "true");
+            document.body.prepend(bg);
+        }
+
+        let field = bg.querySelector(".produce-field");
+        if (!field) {
+            field = document.createElement("div");
+            field.className = "produce-field";
+            bg.appendChild(field);
+        }
+
+        if (field.children.length === 0) {
+            const isMobile = window.innerWidth <= 768;
+            const presets = [
+                { cls: "leaf-green", top: "12%", left: "8%",  size: 38, dur: "7.5s", dx: "36px",  dy: "26px",  r1: "-18deg", r2: "22deg" },
+                { cls: "tomato",     top: "18%", left: "25%", size: 32, dur: "8.2s", dx: "-28px", dy: "30px",  r1: "-10deg", r2: "12deg" },
+                { cls: "leaf-gold",  top: "14%", left: "52%", size: 34, dur: "7.0s", dx: "32px",  dy: "-24px", r1: "16deg",  r2: "-20deg" },
+                { cls: "greens",     top: "20%", left: "76%", size: 36, dur: "8.0s", dx: "-34px", dy: "26px",  r1: "-14deg", r2: "18deg" },
+                { cls: "leaf-green", top: "42%", left: "12%", size: 36, dur: "7.8s", dx: "34px",  dy: "-28px", r1: "-20deg", r2: "20deg" },
+                { cls: "leaf-gold",  top: "48%", left: "38%", size: 30, dur: "7.2s", dx: "-26px", dy: "22px",  r1: "15deg",  r2: "-22deg" },
+                { cls: "tomato",     top: "44%", left: "66%", size: 34, dur: "8.5s", dx: "32px",  dy: "24px",  r1: "-12deg", r2: "14deg" },
+                { cls: "greens",     top: "52%", left: "88%", size: 34, dur: "7.6s", dx: "-30px", dy: "-24px", r1: "-16deg", r2: "18deg" },
+                { cls: "tomato",     top: "74%", left: "14%", size: 36, dur: "8.1s", dx: "34px",  dy: "-26px", r1: "-10deg", r2: "12deg" },
+                { cls: "leaf-green", top: "78%", left: "44%", size: 34, dur: "7.4s", dx: "-30px", dy: "-22px", r1: "18deg",  r2: "-20deg" },
+                { cls: "leaf-gold",  top: "76%", left: "74%", size: 38, dur: "7.9s", dx: "-34px", dy: "-26px", r1: "16deg",  r2: "-24deg" },
+                { cls: "greens",     top: "85%", left: "90%", size: 32, dur: "8.3s", dx: "-28px", dy: "-20px", r1: "-14deg", r2: "16deg" }
+            ];
+
+            const items = isMobile ? presets.slice(0, 6) : presets;
+            items.forEach((p, idx) => {
+                const el = document.createElement("span");
+                el.className = `produce-item ${p.cls}`;
+                el.style.setProperty("--p-top", p.top);
+                el.style.setProperty("--p-left", p.left);
+                el.style.setProperty("--p-size", `${p.size}px`);
+                el.style.setProperty("--p-dur", p.dur);
+                el.style.setProperty("--p-delay", `${-(idx * 0.7)}s`);
+                el.style.setProperty("--p-dx", p.dx);
+                el.style.setProperty("--p-dy", p.dy);
+                el.style.setProperty("--p-r1", p.r1);
+                el.style.setProperty("--p-r2", p.r2);
+                field.appendChild(el);
+            });
+        }
+    }
+
+    function ensureToggleButton() {
+        if (document.querySelector(".theme-toggle-btn, [data-theme-toggle]")) return;
+        const container = document.querySelector(".header-actions") || document.querySelector(".header");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theme-toggle-btn";
+        btn.setAttribute("data-theme-toggle", "true");
+        btn.title = "الوضع الليلي / النهاري";
+        btn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+
+        if (container) {
+            container.prepend(btn);
+        } else {
+            btn.style.cssText = "position:fixed;top:14px;left:14px;z-index:2500;";
+            document.body.appendChild(btn);
+        }
+    }
+
+    function boot() {
+        ensureAmbientLayer();
+        ensureToggleButton();
+        let saved = null;
+        try {
+            saved = localStorage.getItem(THEME_KEY);
+        } catch (_) {}
+        applyThemeState(saved === "dark");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot, { once: true });
+    } else {
+        boot();
+    }
+
+    document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".theme-toggle-btn, [data-theme-toggle]");
+        if (!btn) return;
+        const nextDark = !document.body.classList.contains("dark-mode");
+        applyThemeState(nextDark);
+    });
+})();
+
+
+
+// HIDE PRELOADER IMMEDIATELY & SAFELY
 // ======================================
 function hidePageLoader() {
     const loader = document.getElementById("pageLoader");
