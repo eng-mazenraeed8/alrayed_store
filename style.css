@@ -1729,3 +1729,122 @@ body.dark-mode .input-group input {
 @media (max-width: 400px) {
     .products-grid { grid-template-columns: 1fr; }
 }
+/* =====================================
+   RICH FLOATING LEAVES & BUTTON LEAF BURST
+===================================== */
+
+.ambient-bg .leaves-field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ambient-bg .leaf-item {
+    position: absolute;
+    width: var(--leaf-size, 36px);
+    height: var(--leaf-size, 36px);
+    top: var(--leaf-top, 50%);
+    left: var(--leaf-left, 50%);
+    opacity: var(--leaf-opacity, 0.24);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    will-change: transform;
+    animation:
+        leafSmoothFloat var(--leaf-duration, 9s) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
+        leafGentleSpin calc(var(--leaf-duration, 9s) * 1.35) ease-in-out infinite alternate;
+    animation-delay: var(--leaf-delay, 0s);
+}
+
+/* ورقة شجر خضراء فخمة */
+.ambient-bg .leaf-item.green {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13M31 36l13 2M36 31l2-14'/%3E%3C/svg%3E");
+}
+
+/* ورقة شجر ذهبية فخمة */
+.ambient-bg .leaf-item.gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23D97706' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FEF3C7' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13M31 36l13 2M36 31l2-14'/%3E%3C/svg%3E");
+}
+
+/* إخفاء الأوراق القديمة لو كانت موجودة */
+.leaf-decor {
+    display: none !important;
+}
+
+@keyframes leafSmoothFloat {
+    0% {
+        translate: 0px 0px;
+    }
+    50% {
+        translate: var(--leaf-drift-x, 38px) calc(var(--leaf-drift-y, -34px) * 0.6);
+    }
+    100% {
+        translate: calc(var(--leaf-drift-x, 38px) * -0.75) var(--leaf-drift-y, -34px);
+    }
+}
+
+@keyframes leafGentleSpin {
+    0% {
+        rotate: var(--leaf-rot-start, -22deg);
+        scale: 0.94;
+    }
+    100% {
+        rotate: var(--leaf-rot-end, 26deg);
+        scale: 1.06;
+    }
+}
+
+/* حركة تطاير أوراق الشجر عند الضغط على أي زرار */
+.click-leaf-particle {
+    position: fixed;
+    width: var(--p-size, 22px);
+    height: var(--p-size, 22px);
+    left: var(--p-x, 0px);
+    top: var(--p-y, 0px);
+    pointer-events: none;
+    z-index: 3000;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    transform: translate(-50%, -50%) rotate(var(--p-rot, 0deg)) scale(0.5);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: buttonLeafBurst var(--p-dur, 850ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.click-leaf-particle.green {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2.2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
+}
+
+.click-leaf-particle.gold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23F59E0B' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FFFBEB' stroke-width='2.2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13'/%3E%3C/svg%3E");
+}
+
+@keyframes buttonLeafBurst {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) rotate(var(--p-rot, 0deg)) scale(0.55);
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--p-tx, 50px)),
+                calc(-50% + var(--p-ty, -65px))
+            )
+            rotate(calc(var(--p-rot, 0deg) + var(--p-spin, 140deg)))
+            scale(1.08);
+    }
+}
+
+/* دارك مود */
+body.dark-mode .ambient-bg .leaf-item {
+    opacity: calc(var(--leaf-opacity, 0.24) * 0.85);
+}
+
+@media (max-width: 768px) {
+    .ambient-bg .leaf-item:nth-child(n+11) {
+        display: none;
+    }
+}
