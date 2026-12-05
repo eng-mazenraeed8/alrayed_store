@@ -1301,3 +1301,20 @@ window.addEventListener("load", () => {
 displayProducts();
 updateCart();
 applyScrollAnimations();
+(function fixSeamlessMarquee() {
+    const track = document.querySelector(".marquee-track");
+    if (!track) return;
+
+    const existingGroups = track.querySelectorAll(".marquee-group");
+    let baseHTML = "";
+
+    if (existingGroups.length > 0) {
+        baseHTML = existingGroups[0].outerHTML;
+    } else {
+        const spans = Array.from(track.children).filter(el => el.tagName === "SPAN");
+        if (!spans.length) return;
+        baseHTML = `<div class="marquee-group">${spans.map(s => s.outerHTML).join("")}</div>`;
+    }
+
+    track.innerHTML = baseHTML + baseHTML;
+})();

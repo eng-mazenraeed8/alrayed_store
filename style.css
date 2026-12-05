@@ -1529,7 +1529,7 @@ body.dark-mode {
 
 html.dark-mode .ambient-bg,
 body.dark-mode .ambient-bg {
-    background: linear-gradient(150deg, #07120D 0%, #0D2218 52%, #141F14 100%);
+    background: linear-gradient(150deg, #23372e 0%, #0D2218 52%, #141F14 100%);
 }
 
 html.dark-mode .ambient-bg .produce-item,
@@ -1790,4 +1790,139 @@ body.dark-mode .close-tracker {
 
 @media (max-width: 400px) {
     .products-grid { grid-template-columns: 1fr; }
+}
+/* شريط متحرك متواصل بدون تقطيع */
+.marquee-bar {
+    direction: ltr;
+    background-color: #102A1E;
+    color: #D8F3DC;
+    padding: 7px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 10px 24px rgba(15, 38, 29, 0.14);
+}
+
+.marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+    animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding-inline-end: 28px;
+    flex-shrink: 0;
+}
+
+.marquee-group span {
+    direction: rtl;
+    display: inline-block;
+}
+
+@keyframes marqueeScroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+/* تحسين وضوح مربع البحث في الدارك مود */
+html.dark-mode .search-box,
+body.dark-mode .search-box {
+    background: #132E22;
+    border: 1.5px solid rgba(110, 231, 183, 0.35);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+html.dark-mode .search-box button,
+body.dark-mode .search-box button {
+    background-color: var(--accent-gold);
+    color: #FFFFFF;
+}
+
+/* إبعاد زر خدمة العملاء عن مربع البحث على الشاشات الكبيرة */
+@media (min-width: 769px) {
+    .floating-wa {
+        bottom: 20px;
+        right: 20px;
+        z-index: 1200;
+    }
+
+    .hero-section {
+        padding-bottom: 56px;
+    }
+}
+.ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(37, 89, 65, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(217, 119, 6, 0.14) 0%, transparent 45%),
+        linear-gradient(155deg, #EEF6EB 0%, #E1EFE0 52%, #F6E7C6 100%);
+}
+
+.ambient-bg .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.ambient-bg .orb-1 {
+    width: 480px;
+    height: 480px;
+    top: -110px;
+    right: -80px;
+    background: radial-gradient(circle, rgba(22, 163, 74, 0.24) 0%, transparent 72%);
+}
+
+.ambient-bg .orb-2 {
+    width: 460px;
+    height: 460px;
+    bottom: 5%;
+    left: -90px;
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.24) 0%, transparent 72%);
+}
+
+.ambient-bg .produce-item {
+    opacity: calc(var(--p-op, 0.36) * 1.35);
+}
+
+html.dark-mode .ambient-bg,
+body.dark-mode .ambient-bg {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 82% 30%, rgba(245, 158, 11, 0.14) 0%, transparent 48%),
+        linear-gradient(155deg, #091811 0%, #0E251B 52%, #172114 100%);
+}
+
+html.dark-mode .ambient-bg .orb-1,
+body.dark-mode .ambient-bg .orb-1 {
+    opacity: 0.55;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, transparent 72%);
+}
+
+html.dark-mode .ambient-bg .orb-2,
+body.dark-mode .ambient-bg .orb-2 {
+    opacity: 0.55;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.20) 0%, transparent 72%);
+}
+
+html.dark-mode .ambient-bg .produce-item,
+body.dark-mode .ambient-bg .produce-item {
+    opacity: calc(var(--p-op, 0.36) * 1.65);
+    filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.32));
 }
