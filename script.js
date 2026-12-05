@@ -1416,3 +1416,25 @@ const maxBurstLeaves = isMobileDevice ? 4 : 8;
     field.appendChild(fragment);
     ambientBg.appendChild(field);
 })();
+(function fixDarkModeToggle() {
+    function applyTheme(isDark) {
+        document.documentElement.classList.toggle("dark-mode", isDark);
+        document.body.classList.toggle("dark-mode", isDark);
+        try {
+            localStorage.setItem("alRayedTheme", isDark ? "dark" : "light");
+        } catch (e) {}
+    }
+
+    const saved = localStorage.getItem("alRayedTheme");
+    if (saved === "dark") {
+        applyTheme(true);
+    }
+
+    document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".theme-toggle-btn");
+        if (!btn) return;
+        const nextDark = !document.body.classList.contains("dark-mode");
+        applyTheme(nextDark);
+        btn.innerHTML = nextDark ? "☀️" : "🌙";
+    });
+})();

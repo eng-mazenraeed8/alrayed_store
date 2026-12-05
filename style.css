@@ -2251,3 +2251,75 @@ body.dark-mode .search-box input {
         display: none !important;
     }
 }
+/* =====================================
+   DEFINITIVE DARK MODE + LIVE PRODUCE MOTION
+===================================== */
+html.dark-mode,
+body.dark-mode {
+    background-color: #07120D !important;
+    color: #F3F4F6 !important;
+}
+
+html.dark-mode .ambient-bg,
+body.dark-mode .ambient-bg {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: linear-gradient(145deg, #07120D 0%, #0E241A 52%, #151E14 100%) !important;
+}
+
+html.dark-mode .ambient-bg .produce-field,
+body.dark-mode .ambient-bg .produce-field {
+    position: relative !important;
+    z-index: 1 !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+html.dark-mode .ambient-bg .produce-item,
+body.dark-mode .ambient-bg .produce-item {
+    display: block !important;
+    opacity: 0.52 !important;
+    animation:
+        produceDrift var(--p-dur, 9s) ease-in-out infinite alternate,
+        produceTilt calc(var(--p-dur, 9s) * 1.25) ease-in-out infinite alternate !important;
+    animation-play-state: running !important;
+}
+
+html.dark-mode .product-card,
+body.dark-mode .product-card,
+html.dark-mode .search-box,
+body.dark-mode .search-box,
+html.dark-mode .category-btn:not(.active),
+body.dark-mode .category-btn:not(.active),
+html.dark-mode .learn-more-btn,
+body.dark-mode .learn-more-btn {
+    background: rgba(16, 36, 28, 0.90) !important;
+    color: #ECFDF5 !important;
+    border-color: rgba(110, 231, 183, 0.18) !important;
+}
+
+html.dark-mode .search-box input,
+body.dark-mode .search-box input {
+    color: #FFFFFF !important;
+}
+
+html.dark-mode .hero-text h1,
+body.dark-mode .hero-text h1,
+html.dark-mode .section-heading h2,
+body.dark-mode .section-heading h2,
+html.dark-mode .product-price,
+body.dark-mode .product-price {
+    color: #ECFDF5 !important;
+}
+
+html.dark-mode .hero-text p,
+body.dark-mode .hero-text p,
+html.dark-mode .section-heading p,
+body.dark-mode .section-heading p {
+    color: #A7F3D0 !important;
+}
