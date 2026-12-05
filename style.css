@@ -2150,3 +2150,104 @@ body.dark-mode .ambient-bg .produce-item.greens {
         display: none !important;
     }
 }
+/* =====================================
+   FORCE LIVE MOTION IN DARK MODE
+===================================== */
+html.dark-mode,
+body.dark-mode {
+    background-color: #07120D !important;
+    color: #F3F4F6 !important;
+}
+
+html.dark-mode .ambient-bg,
+body.dark-mode .ambient-bg {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: linear-gradient(145deg, #07120D 0%, #0D2219 52%, #141E14 100%) !important;
+}
+
+html.dark-mode .ambient-bg .produce-field,
+body.dark-mode .ambient-bg .produce-field {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+html.dark-mode .ambient-bg .produce-item,
+body.dark-mode .ambient-bg .produce-item {
+    display: block !important;
+    opacity: 0.45 !important;
+    animation-name: produceDrift, produceTilt !important;
+    animation-play-state: running !important;
+}
+
+html.dark-mode .ambient-bg .orb-1,
+body.dark-mode .ambient-bg .orb-1 {
+    display: block !important;
+    opacity: 0.5 !important;
+    filter: blur(65px) !important;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 72%) !important;
+    animation: richOrbMove1 12s ease-in-out infinite alternate !important;
+}
+
+html.dark-mode .ambient-bg .orb-2,
+body.dark-mode .ambient-bg .orb-2 {
+    display: block !important;
+    opacity: 0.5 !important;
+    filter: blur(65px) !important;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.26) 0%, transparent 72%) !important;
+    animation: richOrbMove2 14s ease-in-out infinite alternate !important;
+}
+
+html.dark-mode .product-card,
+body.dark-mode .product-card {
+    background: rgba(16, 36, 28, 0.92) !important;
+    border-color: rgba(110, 231, 183, 0.16) !important;
+    color: #F3F4F6 !important;
+}
+
+html.dark-mode .product-info h3,
+body.dark-mode .product-price,
+body.dark-mode .hero-text h1,
+body.dark-mode .section-heading h2,
+body.dark-mode .products-total {
+    color: #ECFDF5 !important;
+}
+
+html.dark-mode .hero-text p,
+body.dark-mode .section-heading p {
+    color: #A7F3D0 !important;
+}
+
+html.dark-mode .search-box,
+body.dark-mode .search-box,
+html.dark-mode .category-btn:not(.active),
+body.dark-mode .category-btn:not(.active),
+html.dark-mode .learn-more-btn,
+body.dark-mode .learn-more-btn {
+    background: rgba(16, 36, 28, 0.92) !important;
+    color: #ECFDF5 !important;
+    border-color: rgba(110, 231, 183, 0.18) !important;
+}
+
+html.dark-mode .search-box input,
+body.dark-mode .search-box input {
+    color: #FFFFFF !important;
+}
+
+@media (max-width: 768px) {
+    html.dark-mode .ambient-bg .orb-1,
+    html.dark-mode .ambient-bg .orb-2,
+    body.dark-mode .ambient-bg .orb-1,
+    body.dark-mode .ambient-bg .orb-2 {
+        animation: none !important;
+        filter: none !important;
+        opacity: 0.22 !important;
+    }
+
+    html.dark-mode .ambient-bg .produce-item:nth-child(n+9),
+    body.dark-mode .ambient-bg .produce-item:nth-child(n+9) {
+        display: none !important;
+    }
+}

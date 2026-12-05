@@ -1018,18 +1018,26 @@ backToTopBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+const savedTheme = localStorage.getItem("alRayedTheme");
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    document.documentElement.classList.add("dark-mode");
+    if (metaTheme) metaTheme.setAttribute("content", "#0B1913");
+}
+
 const headerActions = document.querySelector(".header-actions");
 if (headerActions) {
     const themeBtn = document.createElement("button");
     themeBtn.classList.add("theme-toggle-btn");
-    themeBtn.innerHTML = "🌙";
+    const isInitiallyDark = document.body.classList.contains("dark-mode");
+    themeBtn.innerHTML = isInitiallyDark ? "☀️" : "🌙";
     themeBtn.title = "تبديل الوضع الليلي";
     headerActions.prepend(themeBtn);
 
     themeBtn.addEventListener("click", () => {
-        document.body.classList.toggle("dark-mode");
-        document.documentElement.classList.toggle("dark-mode");
-        const isDark = document.body.classList.contains("dark-mode");
+        const isDark = document.body.classList.toggle("dark-mode");
+        document.documentElement.classList.toggle("dark-mode", isDark);
+        localStorage.setItem("alRayedTheme", isDark ? "dark" : "light");
         themeBtn.innerHTML = isDark ? "☀️" : "🌙";
         if (metaTheme) {
             metaTheme.setAttribute("content", isDark ? "#0B1913" : "#1B4332");
