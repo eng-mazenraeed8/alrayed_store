@@ -18,6 +18,11 @@ if (document.readyState === "loading") {
 }
 setTimeout(hidePageLoader, 2500);
 
+// تنظيف أي مفتاح قديم للدارك مود من المتصفح
+try {
+    localStorage.removeItem("alRayedTheme");
+} catch (_) {}
+
 // ======================================
 // 2. AL RAYED STORE - PRODUCTS DATA
 // ======================================
@@ -232,7 +237,6 @@ const products = [
 // ======================================
 const STORE_WHATSAPP = "966597098044";
 const FREE_SHIPPING_GOAL = 100;
-const THEME_STORAGE_KEY = "alRayedTheme";
 
 const productsGrid = document.getElementById("productsGrid");
 const categories = document.getElementById("categories");
@@ -905,12 +909,12 @@ if (loginBtn && authOverlay) {
             if (tab.dataset.tab === "login") {
                 loginForm.classList.add("active");
                 registerForm.classList.remove("active");
-                authTitle.textContent = "مرحبًا بعودتك 🌿";
+                authTitle.textContent = "مرحبًا بعودتك";
                 authSubtitle.textContent = "سجل دخولك لمتابعة طلباتك وعروض متجر الرايد";
             } else {
                 registerForm.classList.add("active");
                 loginForm.classList.remove("active");
-                authTitle.textContent = "انضم لعائلة الرايد 🛒";
+                authTitle.textContent = "انضم لعائلة الرايد";
                 authSubtitle.textContent = "أنشئ حسابك في ثوانٍ واستمتع بتجربة تسوق أسهل";
             }
         });
@@ -944,40 +948,12 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ======================================
-// 15. DEALS, DARK MODE & AMBIENT UI
+// 15. DEALS & AMBIENT UI
 // ======================================
 let totalSeconds = (14 * 3600) + (45 * 60) + 30;
 const hoursEl = document.getElementById("hoursVal");
 const minsEl = document.getElementById("minsVal");
 const secsEl = document.getElementById("secsVal");
-const metaTheme = document.getElementById("themeColorMeta");
-
-function setDarkThemeState(isDark, notify = false) {
-    document.documentElement.classList.toggle("dark-mode", isDark);
-    document.body.classList.toggle("dark-mode", isDark);
-
-    try {
-        localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
-    } catch (_) {}
-
-    if (metaTheme) {
-        metaTheme.setAttribute("content", isDark ? "#07120D" : "#163829");
-    }
-
-    document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
-        btn.innerHTML = isDark ? "☀️" : "🌙";
-    });
-
-    if (notify) {
-        showToast(isDark ? "تم تفعيل الوضع الليلي الفخم 🌙" : "تم تفعيل الوضع النهاري ☀️");
-    }
-}
-
-let initialDark = false;
-try {
-    initialDark = localStorage.getItem(THEME_STORAGE_KEY) === "dark";
-} catch (_) {}
-setDarkThemeState(initialDark, false);
 
 if (hoursEl && minsEl && secsEl) {
     setInterval(() => {
@@ -1041,21 +1017,6 @@ window.addEventListener("scroll", () => {
 backToTopBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
-
-const headerActions = document.querySelector(".header-actions");
-if (headerActions && !headerActions.querySelector(".theme-toggle-btn")) {
-    const themeBtn = document.createElement("button");
-    themeBtn.type = "button";
-    themeBtn.classList.add("theme-toggle-btn");
-    themeBtn.innerHTML = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
-    themeBtn.title = "تبديل الوضع الليلي";
-    headerActions.prepend(themeBtn);
-
-    themeBtn.addEventListener("click", () => {
-        const nextDark = !document.body.classList.contains("dark-mode");
-        setDarkThemeState(nextDark, true);
-    });
-}
 
 const floatingWa = document.createElement("a");
 floatingWa.classList.add("floating-wa");
@@ -1296,11 +1257,8 @@ window.addEventListener("load", () => {
 })();
 
 // ======================================
-// 19. INITIAL RENDER
+// 19. SEAMLESS MARQUEE & INITIAL RENDER
 // ======================================
-displayProducts();
-updateCart();
-applyScrollAnimations();
 (function fixSeamlessMarquee() {
     const track = document.querySelector(".marquee-track");
     if (!track) return;
@@ -1318,3 +1276,7 @@ applyScrollAnimations();
 
     track.innerHTML = baseHTML + baseHTML;
 })();
+
+displayProducts();
+updateCart();
+applyScrollAnimations();

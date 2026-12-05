@@ -10,23 +10,16 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="./assets/Al Rayed Store Organic Emblem.png">
 
-
-    <meta name="theme-color" content="#0F261D" id="themeColorMeta">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
+    <meta name="theme-color" content="#3B1219" id="themeColorMeta">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 
-  <div class="ambient-bg" aria-hidden="true">
-    <span class="orb orb-1"></span>
-    <span class="orb orb-2"></span>
-    <span class="leaf-decor leaf-1"></span>
-    <span class="leaf-decor leaf-2"></span>
-    <span class="leaf-decor leaf-3"></span>
-    <span class="leaf-decor leaf-4"></span>
-</div>
-
+    <div class="ambient-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+    </div>
 
     <!-- شاشة التحميل الفخمة (Luxury Brand Preloader) -->
     <div class="page-loader" id="pageLoader">
@@ -39,7 +32,7 @@
 
             <div class="loader-brand">
                 <h3>AL RAYED STORE</h3>
-                <span>نخبة المنتجات الطازجة والتمور الفاخرة 🌿</span>
+                <span>نخبة المنتجات الطازجة والتمور الفاخرة</span>
             </div>
 
             <div class="loader-progress-track">
@@ -74,30 +67,34 @@
         <!-- شريط المميزات المتحرك (مدمج أسفل الهيدر) -->
         <div class="marquee-bar">
             <div class="marquee-track">
-                <span>منتجات طازجة تُقطف يوميًا</span>
-                <span>•</span>
-                <span>توصيل سريع ومبرد لباب بيتك</span>
-                <span>•</span>
-                <span>أجود أنواع التمور السعودية الفاخرة</span>
-                <span>•</span>
-                <span>توصيل مجاني للطلبات فوق 100 ر.س</span>
-                <span>•</span>
-                <span>منتجات طازجة تُقطف يوميًا</span>
-                <span>•</span>
-                <span>توصيل سريع ومبرد لباب بيتك</span>
-                <span>•</span>
-                <span>أجود أنواع التمور السعودية الفاخرة</span>
-                <span>•</span>
-                <span>توصيل مجاني للطلبات فوق 100 ر.س</span>
-                <span>•</span>
+                <div class="marquee-group">
+                    <span>منتجات طازجة تُقطف يوميًا</span>
+                    <span>•</span>
+                    <span>توصيل سريع ومبرد لباب بيتك</span>
+                    <span>•</span>
+                    <span>أجود أنواع التمور السعودية الفاخرة</span>
+                    <span>•</span>
+                    <span>توصيل مجاني للطلبات فوق 100 ر.س</span>
+                    <span>•</span>
+                </div>
+                <div class="marquee-group">
+                    <span>منتجات طازجة تُقطف يوميًا</span>
+                    <span>•</span>
+                    <span>توصيل سريع ومبرد لباب بيتك</span>
+                    <span>•</span>
+                    <span>أجود أنواع التمور السعودية الفاخرة</span>
+                    <span>•</span>
+                    <span>توصيل مجاني للطلبات فوق 100 ر.س</span>
+                    <span>•</span>
+                </div>
             </div>
         </div>
     </div>
-    
+
     <!-- 2. قسم الواجهة الرئيسية (Hero Section) -->
     <section class="hero-section" id="home">
         <div class="hero-text">
-            <span class="hero-badge"> طازج يوميًا لحد باب بيتك</span>
+            <span class="hero-badge">طازج يوميًا لحد باب بيتك</span>
             <h1>كل اللي بيتك يحتاجه.. في مكان واحد</h1>
             <p>
                 في <strong>Al Rayed Store</strong> بنوفرلك احتياجاتك اليومية من أجود المنتجات الغذائية، الخضروات والفواكه الطازجة، والتمور الفاخرة بأسعار مناسبة وتجربة تسوق مريحة.
@@ -120,7 +117,6 @@
         </div>
     </section>
 
-   
     <!-- 3. قسم المنتجات -->
     <section class="products-section" id="products">
         <div class="section-heading">
@@ -146,7 +142,7 @@
         <div class="products-grid" id="productsGrid"></div>
     </section>
 
-    <!-- قسم عروض التوفير الحصرية (Dark Luxury Deal Section) -->
+    <!-- قسم عروض التوفير الحصرية -->
     <section class="deals-section reveal" id="deals">
         <div class="deals-container">
             <div class="deals-text">
@@ -199,10 +195,8 @@
             <button id="closeCart" class="close-cart" aria-label="إغلاق السلة">✕</button>
         </div>
 
-        <!-- مكان عرض المنتجات داخل السلة -->
         <div class="cart-items" id="cartItems"></div>
 
-        <!-- فوتر السلة -->
         <div class="cart-footer">
             <div class="free-shipping-box">
                 <p id="shippingText">أضف منتجات بقيمة <strong>100.00 ر.س</strong> للحصول على توصيل مجاني 🚚</p>
@@ -210,14 +204,13 @@
                     <div class="shipping-progress" id="shippingProgress"></div>
                 </div>
             </div>
-<!-- خانة كود الخصم (Promo Code) -->
+
             <div class="promo-box">
                 <input type="text" id="promoInput" placeholder="عندك كود خصم؟ جرب RAYED10">
                 <button type="button" id="applyPromoBtn">تطبيق</button>
             </div>
             <p class="promo-msg" id="promoMsg" style="display: none;"></p>
-            
-            
+
             <div class="total-row">
                 <span>الإجمالي:</span>
                 <strong id="cartTotal">0.00 ر.س</strong>
@@ -228,7 +221,6 @@
                 <input type="tel" id="customerPhone" placeholder="رقم الجوال (05xxxxxxxx)" required>
                 <input type="text" id="customerAddress" placeholder="المدينة / الحي / العنوان" required>
 
-                <!-- اختيار طريقة الدفع -->
                 <div class="payment-methods">
                     <label class="payment-label">طريقة الدفع المفضلة:</label>
                     <div class="payment-options">
@@ -246,7 +238,6 @@
                         </label>
                     </div>
 
-                    <!-- تفاصيل التحويل -->
                     <div class="transfer-info-box" id="transferInfoBox" style="display: none;">
                         <p id="transferDetailsText"></p>
                     </div>
@@ -266,7 +257,7 @@
     <footer class="main-footer" id="footer">
         <div class="footer-container">
             <div class="footer-column footer-about">
-                <h2 class="footer-logo">Al Rayed Store <span></span></h2>
+                <h2 class="footer-logo">Al Rayed Store</h2>
                 <p>
                     متجر الرايد وجهتك المثالية لتسوق الخضروات والفواكه والتمور والمنتجات الغذائية. نوفر لك أجود المنتجات بأسعار مناسبة وتجربة تسوق سهلة ومريحة.
                 </p>
@@ -300,7 +291,6 @@
             </div>
         </div>
 
-        <!-- شريط التوثيق الرسمي السعودي (السجل التجاري + المركز السعودي للأعمال) -->
         <div class="official-trust-strip">
             <div class="cr-info">
                 <span>🏛️ <strong>السجل التجاري:</strong> 1010XXXXXX (قيد التحديث)</span>
@@ -338,10 +328,10 @@
     <div class="auth-overlay" id="authOverlay">
         <div class="auth-modal">
             <button class="close-auth" id="closeAuth" aria-label="إغلاق">✕</button>
-            
+
             <div class="auth-header">
                 <img src="./assets/Al Rayed Store Organic Emblem.png" alt="Al Rayed Store" class="auth-logo">
-                <h2 id="authTitle">مرحبًا بعودتك 🌿</h2>
+                <h2 id="authTitle">مرحبًا بعودتك</h2>
                 <p id="authSubtitle">سجل دخولك لمتابعة طلباتك وعروض متجر الرايد</p>
             </div>
 
@@ -384,17 +374,17 @@
     <div class="qv-overlay" id="qvOverlay">
         <div class="qv-modal">
             <button class="close-qv" id="closeQv" aria-label="إغلاق">✕</button>
-            
+
             <div class="qv-content">
                 <div class="qv-image-box">
                     <img id="qvImage" src="" alt="صورة المنتج">
                 </div>
-                
+
                 <div class="qv-details">
                     <span class="qv-category" id="qvCategory">القسم</span>
                     <h2 id="qvName">اسم المنتج</h2>
                     <div class="qv-price" id="qvPrice">0.00 ر.س</div>
-                    
+
                     <p class="qv-desc" id="qvDesc">
                         منتج طازج ومختار بعناية فائقة من أجود المصادر لضمان أفضل جودة وطعم لبيتك وعائلتك.
                     </p>
@@ -405,7 +395,7 @@
                             <span id="qvQtyValue">1</span>
                             <button type="button" id="qvDecrease">-</button>
                         </div>
-                        
+
                         <button type="button" class="qv-add-btn" id="qvAddBtn">
                             🛒 أضف للسلة
                         </button>
@@ -414,7 +404,8 @@
             </div>
         </div>
     </div>
-<!-- شريط تتبع الطلب الحي (Live Order Tracker) -->
+
+    <!-- شريط تتبع الطلب الحي (Live Order Tracker) -->
     <div class="order-tracker-card" id="orderTrackerCard" style="display: none;">
         <div class="tracker-header">
             <span class="tracker-status-badge" id="trackerBadge">⏳ جاري التجهيز</span>
@@ -434,11 +425,11 @@
             <div class="t-step" id="tStep3">🛵 مع المندوب</div>
         </div>
     </div>
+
     <!-- إشعار التنبيهات (Toast) -->
     <div class="toast" id="toast"></div>
 
-<script type="module" src="firebase-db.js"></script>
-
+    <script type="module" src="firebase-db.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
