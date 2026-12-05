@@ -1730,70 +1730,6 @@ body.dark-mode .input-group input {
     .products-grid { grid-template-columns: 1fr; }
 }
 /* =====================================
-   RICH FLOATING LEAVES & BUTTON LEAF BURST
-===================================== */
-
-.ambient-bg .leaves-field {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.ambient-bg .leaf-item {
-    position: absolute;
-    width: var(--leaf-size, 36px);
-    height: var(--leaf-size, 36px);
-    top: var(--leaf-top, 50%);
-    left: var(--leaf-left, 50%);
-    opacity: var(--leaf-opacity, 0.24);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    will-change: transform;
-    animation:
-        leafSmoothFloat var(--leaf-duration, 9s) cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
-        leafGentleSpin calc(var(--leaf-duration, 9s) * 1.35) ease-in-out infinite alternate;
-    animation-delay: var(--leaf-delay, 0s);
-}
-
-/* ورقة شجر خضراء فخمة */
-.ambient-bg .leaf-item.green {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23255941' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23D8F3DC' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13M31 36l13 2M36 31l2-14'/%3E%3C/svg%3E");
-}
-
-/* ورقة شجر ذهبية فخمة */
-.ambient-bg .leaf-item.gold {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23D97706' d='M54 8C34 9 18 19 12 35c-3 8-2 16 1 21 5 3 13 4 21 1 16-6 26-22 27-42l1-7-7 0z'/%3E%3Cpath fill='none' stroke='%23FEF3C7' stroke-width='2' stroke-linecap='round' d='M13 55C24 44 37 30 53 13M31 36l13 2M36 31l2-14'/%3E%3C/svg%3E");
-}
-
-/* إخفاء الأوراق القديمة لو كانت موجودة */
-.leaf-decor {
-    display: none !important;
-}
-
-@keyframes leafSmoothFloat {
-    0% {
-        translate: 0px 0px;
-    }
-    50% {
-        translate: var(--leaf-drift-x, 38px) calc(var(--leaf-drift-y, -34px) * 0.6);
-    }
-    100% {
-        translate: calc(var(--leaf-drift-x, 38px) * -0.75) var(--leaf-drift-y, -34px);
-    }
-}
-
-@keyframes leafGentleSpin {
-    0% {
-        rotate: var(--leaf-rot-start, -22deg);
-        scale: 0.94;
-    }
-    100% {
-        rotate: var(--leaf-rot-end, 26deg);
-        scale: 1.06;
-    }
-}
 
 /* حركة تطاير أوراق الشجر عند الضغط على أي زرار */
 .click-leaf-particle {
@@ -1845,6 +1781,193 @@ body.dark-mode .ambient-bg .leaf-item {
 
 @media (max-width: 768px) {
     .ambient-bg .leaf-item:nth-child(n+11) {
+        display: none;
+    }
+}
+/* تخفيف ضغط الخلفية على الموبايل لمنع الانهيار والـ Reload */
+@media (max-width: 768px) {
+    .ambient-bg .orb {
+        filter: none !important;
+        opacity: 0.25 !important;
+    }
+
+    .ambient-bg .leaf-item {
+        will-change: auto !important;
+    }
+
+    .ambient-bg .leaf-item:nth-child(n+6) {
+        display: none !important;
+    }
+}
+/* =====================================
+   LUXURY SHIMMER ORBS & RIPPLE BURST
+   Lightweight, Smooth on Mobile & Desktop
+===================================== */
+
+.ambient-bg .leaves-field {
+    display: none !important;
+}
+
+.ambient-bg .shimmer-field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* حلقات ضوئية هندسية فخمة وناعمة بدون blur ثقيل */
+.ambient-bg .aura-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.ambient-bg .aura-ring.ring-a {
+    width: 340px;
+    height: 340px;
+    top: 12%;
+    left: 6%;
+    border: 1.5px solid rgba(37, 89, 65, 0.14);
+    background: radial-gradient(circle, rgba(216, 243, 220, 0.22) 0%, transparent 70%);
+    animation: ringGlideA 14s ease-in-out infinite alternate;
+}
+
+.ambient-bg .aura-ring.ring-b {
+    width: 280px;
+    height: 280px;
+    bottom: 14%;
+    right: 8%;
+    border: 1.5px solid rgba(217, 119, 6, 0.16);
+    background: radial-gradient(circle, rgba(254, 243, 199, 0.22) 0%, transparent 70%);
+    animation: ringGlideB 16s ease-in-out infinite alternate;
+}
+
+/* نقاط ضوئية متلألئة فخمة */
+.ambient-bg .spark-dot {
+    position: absolute;
+    width: var(--s-size, 7px);
+    height: var(--s-size, 7px);
+    top: var(--s-top, 50%);
+    left: var(--s-left, 50%);
+    border-radius: 50%;
+    opacity: var(--s-op, 0.45);
+    will-change: transform, opacity;
+    animation: sparkFloat var(--s-dur, 7s) ease-in-out infinite alternate;
+    animation-delay: var(--s-delay, 0s);
+}
+
+.ambient-bg .spark-dot.gold {
+    background: radial-gradient(circle, #FBBF24 0%, rgba(217, 119, 6, 0.2) 75%, transparent 100%);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+
+.ambient-bg .spark-dot.emerald {
+    background: radial-gradient(circle, #34D399 0%, rgba(37, 89, 65, 0.2) 75%, transparent 100%);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.35);
+}
+
+@keyframes ringGlideA {
+    0% { transform: translate3d(0, 0, 0) scale(0.96); }
+    100% { transform: translate3d(45px, 35px, 0) scale(1.06); }
+}
+
+@keyframes ringGlideB {
+    0% { transform: translate3d(0, 0, 0) scale(1.04); }
+    100% { transform: translate3d(-50px, -35px, 0) scale(0.95); }
+}
+
+@keyframes sparkFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.85);
+        opacity: calc(var(--s-op, 0.45) * 0.55);
+    }
+    50% {
+        opacity: var(--s-op, 0.45);
+    }
+    100% {
+        transform: translate3d(var(--s-dx, 24px), var(--s-dy, -26px), 0) scale(1.2);
+        opacity: calc(var(--s-op, 0.45) * 0.7);
+    }
+}
+
+/* أنيميشن الضغط على الأزرار: موجة ضوئية ناعمة + شرارات خفيفة */
+.btn-ripple-ring {
+    position: fixed;
+    left: var(--r-x, 0px);
+    top: var(--r-y, 0px);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(217, 119, 6, 0.75);
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 3000;
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.9;
+    will-change: transform, opacity;
+    animation: rippleExpand 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rippleExpand {
+    0% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(4.2);
+    }
+}
+
+.btn-spark-particle {
+    position: fixed;
+    left: var(--p-x, 0px);
+    top: var(--p-y, 0px);
+    width: var(--p-size, 7px);
+    height: var(--p-size, 7px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3000;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    will-change: transform, opacity;
+    animation: sparkBurstOut var(--p-dur, 620ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.btn-spark-particle.gold {
+    background: #FBBF24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+.btn-spark-particle.green {
+    background: #34D399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+}
+
+@keyframes sparkBurstOut {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.6);
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--p-tx, 35px)),
+                calc(-50% + var(--p-ty, -35px))
+            )
+            scale(0.15);
+    }
+}
+
+/* تخفيف إضافي للموبايل لضمان سلاسة تامة بدون أي ريلود أو تهنيج */
+@media (max-width: 768px) {
+    .ambient-bg .aura-ring {
+        display: none;
+    }
+
+    .ambient-bg .spark-dot:nth-child(n+9) {
         display: none;
     }
 }

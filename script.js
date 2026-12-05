@@ -1180,91 +1180,93 @@ window.addEventListener("load", () => {
     setTimeout(syncCloudProducts, 800);
 });
 
-// ======================================
-// 18. INITIALIZE
-// ======================================
-displayProducts();
-updateCart();
+
+/* حد أقصى لعناصر التطاير على الموبايل لمنع ضغط الذاكرة */
+const isMobileDevice = window.matchMedia("(max-width: 768px)").matches;
+const maxBurstLeaves = isMobileDevice ? 4 : 8;
 
 /* =====================================
-   RICH AMBIENT LEAVES & CLICK LEAF BURST
+   LUXURY AMBIENT SPARKS & BUTTON RIPPLE
 ===================================== */
-(function initLeafEffects() {
+(function initLuxuryMotion() {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const ambientBg = document.querySelector(".ambient-bg");
-    if (ambientBg && !ambientBg.querySelector(".leaves-field")) {
+
+    if (ambientBg && !ambientBg.querySelector(".shimmer-field")) {
         const field = document.createElement("div");
-        field.className = "leaves-field";
+        field.className = "shimmer-field";
         field.setAttribute("aria-hidden", "true");
 
-        const leavesConfig = [
-            { top: "8%",  left: "6%",  size: 42, tone: "green", dur: "8.5s", delay: "0s",    dx: 42,  dy: 32,  r1: -20, r2: 28,  op: 0.24 },
-            { top: "14%", left: "24%", size: 28, tone: "gold",  dur: "7.2s", delay: "-1.5s", dx: -34, dy: 28,  r1: 18,  r2: -26, op: 0.22 },
-            { top: "11%", left: "48%", size: 34, tone: "green", dur: "9.0s", delay: "-3s",   dx: 36,  dy: -28, r1: -12, r2: 24,  op: 0.18 },
-            { top: "16%", left: "72%", size: 30, tone: "gold",  dur: "7.8s", delay: "-2s",   dx: -40, dy: 34,  r1: 22,  r2: -18, op: 0.22 },
-            { top: "9%",  left: "91%", size: 46, tone: "green", dur: "8.2s", delay: "-4s",   dx: -44, dy: 36,  r1: -28, r2: 22,  op: 0.25 },
+        const ringA = document.createElement("span");
+        ringA.className = "aura-ring ring-a";
+        field.appendChild(ringA);
 
-            { top: "32%", left: "11%", size: 32, tone: "gold",  dur: "7.6s", delay: "-1s",   dx: 38,  dy: -32, r1: 15,  r2: -28, op: 0.22 },
-            { top: "36%", left: "36%", size: 26, tone: "green", dur: "8.8s", delay: "-5s",   dx: -30, dy: 26,  r1: -24, r2: 18,  op: 0.17 },
-            { top: "30%", left: "61%", size: 38, tone: "gold",  dur: "7.4s", delay: "-2.5s", dx: 42,  dy: 30,  r1: 20,  r2: -22, op: 0.21 },
-            { top: "38%", left: "86%", size: 34, tone: "green", dur: "8.4s", delay: "-3.5s", dx: -38, dy: -30, r1: -18, r2: 26,  op: 0.23 },
+        const ringB = document.createElement("span");
+        ringB.className = "aura-ring ring-b";
+        field.appendChild(ringB);
 
-            { top: "58%", left: "7%",  size: 38, tone: "green", dur: "7.9s", delay: "-1.8s", dx: 40,  dy: -34, r1: -22, r2: 24,  op: 0.23 },
-            { top: "62%", left: "29%", size: 30, tone: "gold",  dur: "8.6s", delay: "-4.2s", dx: -36, dy: -28, r1: 24,  r2: -20, op: 0.20 },
-            { top: "55%", left: "54%", size: 28, tone: "green", dur: "7.5s", delay: "-2.8s", dx: 34,  dy: 32,  r1: -16, r2: 28,  op: 0.18 },
-            { top: "64%", left: "78%", size: 40, tone: "gold",  dur: "8.1s", delay: "-0.8s", dx: -42, dy: -32, r1: 18,  r2: -26, op: 0.22 },
-            { top: "52%", left: "93%", size: 32, tone: "green", dur: "7.7s", delay: "-3.8s", dx: -32, dy: 28,  r1: -25, r2: 20,  op: 0.22 },
-
-            { top: "82%", left: "14%", size: 44, tone: "gold",  dur: "8.3s", delay: "-2.2s", dx: 38,  dy: -36, r1: 22,  r2: -24, op: 0.23 },
-            { top: "86%", left: "42%", size: 32, tone: "green", dur: "7.6s", delay: "-4.6s", dx: -36, dy: -30, r1: -20, r2: 25,  op: 0.20 },
-            { top: "80%", left: "68%", size: 36, tone: "gold",  dur: "8.7s", delay: "-1.2s", dx: 34,  dy: -34, r1: 16,  r2: -28, op: 0.22 },
-            { top: "88%", left: "89%", size: 42, tone: "green", dur: "7.4s", delay: "-3.2s", dx: -40, dy: -28, r1: -26, r2: 22,  op: 0.24 }
+        const sparks = [
+            { top: "14%", left: "12%", size: 8, tone: "gold",    dur: "6.5s", delay: "0s",    dx: 24,  dy: -22, op: 0.5 },
+            { top: "20%", left: "34%", size: 6, tone: "emerald", dur: "7.2s", delay: "-1.5s", dx: -20, dy: 24,  op: 0.42 },
+            { top: "16%", left: "65%", size: 7, tone: "gold",    dur: "6.8s", delay: "-2.5s", dx: 22,  dy: -18, op: 0.48 },
+            { top: "24%", left: "86%", size: 8, tone: "emerald", dur: "7.5s", delay: "-1s",   dx: -24, dy: -20, op: 0.44 },
+            { top: "45%", left: "9%",  size: 6, tone: "emerald", dur: "6.9s", delay: "-3s",   dx: 20,  dy: 22,  op: 0.40 },
+            { top: "50%", left: "52%", size: 7, tone: "gold",    dur: "7.4s", delay: "-2s",   dx: -18, dy: -24, op: 0.45 },
+            { top: "48%", left: "91%", size: 6, tone: "gold",    dur: "6.6s", delay: "-3.8s", dx: -22, dy: 18,  op: 0.42 },
+            { top: "74%", left: "16%", size: 8, tone: "gold",    dur: "7.1s", delay: "-1.2s", dx: 24,  dy: -24, op: 0.48 },
+            { top: "78%", left: "44%", size: 6, tone: "emerald", dur: "6.7s", delay: "-2.8s", dx: 18,  dy: -20, op: 0.40 },
+            { top: "76%", left: "75%", size: 8, tone: "gold",    dur: "7.3s", delay: "-4s",   dx: -24, dy: -22, op: 0.46 },
+            { top: "86%", left: "88%", size: 6, tone: "emerald", dur: "6.9s", delay: "-1.8s", dx: -20, dy: -18, op: 0.42 }
         ];
 
-        leavesConfig.forEach((cfg) => {
-            const leaf = document.createElement("span");
-            leaf.className = `leaf-item ${cfg.tone}`;
-            leaf.style.setProperty("--leaf-top", cfg.top);
-            leaf.style.setProperty("--leaf-left", cfg.left);
-            leaf.style.setProperty("--leaf-size", `${cfg.size}px`);
-            leaf.style.setProperty("--leaf-duration", cfg.dur);
-            leaf.style.setProperty("--leaf-delay", cfg.delay);
-            leaf.style.setProperty("--leaf-drift-x", `${cfg.dx}px`);
-            leaf.style.setProperty("--leaf-drift-y", `${cfg.dy}px`);
-            leaf.style.setProperty("--leaf-rot-start", `${cfg.r1}deg`);
-            leaf.style.setProperty("--leaf-rot-end", `${cfg.r2}deg`);
-            leaf.style.setProperty("--leaf-opacity", String(cfg.op));
-            field.appendChild(leaf);
+        sparks.forEach((sp) => {
+            const dot = document.createElement("span");
+            dot.className = `spark-dot ${sp.tone}`;
+            dot.style.setProperty("--s-top", sp.top);
+            dot.style.setProperty("--s-left", sp.left);
+            dot.style.setProperty("--s-size", `${sp.size}px`);
+            dot.style.setProperty("--s-dur", sp.dur);
+            dot.style.setProperty("--s-delay", sp.delay);
+            dot.style.setProperty("--s-dx", `${sp.dx}px`);
+            dot.style.setProperty("--s-dy", `${sp.dy}px`);
+            dot.style.setProperty("--s-op", String(sp.op));
+            field.appendChild(dot);
         });
 
         ambientBg.appendChild(field);
     }
 
-    function spawnLeafBurst(x, y, count = 8) {
-        const tones = ["green", "gold"];
+    function triggerButtonEffect(x, y) {
+        const ring = document.createElement("span");
+        ring.className = "btn-ripple-ring";
+        ring.style.setProperty("--r-x", `${x}px`);
+        ring.style.setProperty("--r-y", `${y}px`);
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 580);
+
+        const count = isMobile ? 5 : 9;
+        const tones = ["gold", "green"];
+
         for (let i = 0; i < count; i++) {
             const p = document.createElement("span");
             const tone = tones[i % tones.length];
-            const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.45 - 0.225);
-            const distance = 42 + Math.random() * 52;
-            const tx = Math.cos(angle) * distance;
-            const ty = Math.sin(angle) * distance - 18;
-            const size = 16 + Math.round(Math.random() * 10);
-            const rot = Math.round(Math.random() * 360);
-            const spin = (Math.random() > 0.5 ? 1 : -1) * (110 + Math.round(Math.random() * 120));
-            const dur = 720 + Math.round(Math.random() * 280);
+            const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+            const dist = 28 + Math.random() * 34;
+            const tx = Math.cos(angle) * dist;
+            const ty = Math.sin(angle) * dist - 10;
+            const size = 5 + Math.round(Math.random() * 4);
+            const dur = 520 + Math.round(Math.random() * 180);
 
-            p.className = `click-leaf-particle ${tone}`;
+            p.className = `btn-spark-particle ${tone}`;
             p.style.setProperty("--p-x", `${x}px`);
             p.style.setProperty("--p-y", `${y}px`);
             p.style.setProperty("--p-tx", `${tx.toFixed(1)}px`);
             p.style.setProperty("--p-ty", `${ty.toFixed(1)}px`);
             p.style.setProperty("--p-size", `${size}px`);
-            p.style.setProperty("--p-rot", `${rot}deg`);
-            p.style.setProperty("--p-spin", `${spin}deg`);
             p.style.setProperty("--p-dur", `${dur}ms`);
 
             document.body.appendChild(p);
-            setTimeout(() => p.remove(), dur + 60);
+            setTimeout(() => p.remove(), dur + 50);
         }
     }
 
@@ -1274,6 +1276,6 @@ updateCart();
         const rect = btn.getBoundingClientRect();
         const x = e.clientX || rect.left + rect.width / 2;
         const y = e.clientY || rect.top + rect.height / 2;
-        spawnLeafBurst(x, y, 8);
+        triggerButtonEffect(x, y);
     });
 })();
