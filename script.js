@@ -10,6 +10,55 @@ function hidePageLoader() {
         }, 800);
     }
 }
+// ======================================
+// PAGE ENTRANCE ANIMATION (RUNS ONCE ON OPEN)
+// ======================================
+(function initOncePageEntrance() {
+    let entranceStarted = false;
+
+    document.body.classList.add("page-animating");
+
+    function triggerPageEntrance() {
+        if (entranceStarted) return;
+        entranceStarted = true;
+
+        requestAnimationFrame(() => {
+            document.body.classList.remove("page-animating");
+            document.body.classList.add("page-entered");
+
+            setTimeout(() => {
+                document.body.classList.remove("page-entered");
+                document.querySelectorAll(
+                    ".top-nav-wrapper, .hero-text, .hero-visual-frame, .category-index"
+                ).forEach((el) => {
+                    el.style.willChange = "auto";
+                    el.style.opacity = "1";
+                    el.style.transform = "none";
+                });
+            }, 1200);
+        });
+    }
+
+    const originalHideLoader = typeof hidePageLoader === "function" ? hidePageLoader : null;
+    if (originalHideLoader) {
+        window.hidePageLoader = function wrappedHidePageLoader() {
+            originalHideLoader();
+            setTimeout(triggerPageEntrance, 180);
+        };
+    }
+
+    if (document.readyState === "complete") {
+        setTimeout(triggerPageEntrance, 650);
+    } else {
+        window.addEventListener("load", () => {
+            setTimeout(triggerPageEntrance, 650);
+        }, { once: true });
+    }
+
+    setTimeout(triggerPageEntrance, 2200);
+})();
+
+
 
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => setTimeout(hidePageLoader, 1100));

@@ -1854,3 +1854,77 @@ body {
 @media (max-width: 400px) {
     .products-grid { grid-template-columns: 1fr; }
 }
+/* =====================================
+   PAGE ENTRANCE ANIMATION (ONCE ON LOAD)
+===================================== */
+
+@keyframes pageEntranceUp {
+    0% {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageEntranceFade {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* تجهيز العناصر قبل بدء حركة الدخول فقط */
+body.page-animating .top-nav-wrapper,
+body.page-animating .hero-text,
+body.page-animating .hero-visual-frame,
+body.page-animating .category-index {
+    opacity: 0;
+}
+
+/* تشغيل الحركة مرة واحدة بعد فتح الصفحة */
+body.page-entered .top-nav-wrapper {
+    animation: pageEntranceFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.page-entered .hero-text {
+    animation: pageEntranceUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+body.page-entered .hero-visual-frame {
+    animation: pageEntranceUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+body.page-entered .category-index {
+    animation: pageEntranceUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+
+/* ضمان ثبات العناصر بعد انتهاء الحركة وعدم تكرارها */
+body.page-entered .top-nav-wrapper,
+body.page-entered .hero-text,
+body.page-entered .hero-visual-frame,
+body.page-entered .category-index {
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.page-animating .top-nav-wrapper,
+    body.page-animating .hero-text,
+    body.page-animating .hero-visual-frame,
+    body.page-animating .category-index {
+        opacity: 1;
+    }
+
+    body.page-entered .top-nav-wrapper,
+    body.page-entered .hero-text,
+    body.page-entered .hero-visual-frame,
+    body.page-entered .category-index {
+        animation: none !important;
+    }
+}
