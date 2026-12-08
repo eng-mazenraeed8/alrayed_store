@@ -1494,3 +1494,108 @@ applyScrollAnimations();
         });
     });
 })();
+
+
+// ======================================
+// TRUE SECTION VIEW SWITCHER (PRODUCTS / DEALS / HOME)
+// ======================================
+(function initTrueSectionSwitcher() {
+    const navLinks = document.querySelectorAll(".header-links a");
+    const productsSection = document.getElementById("products");
+    const dealsSection = document.getElementById("deals");
+
+    if (!navLinks.length) return;
+
+    function createBackBar(parentSection, labelText) {
+        if (!parentSection || parentSection.querySelector(".section-view-bar")) return;
+        const bar = document.createElement("div");
+        bar.className = "section-view-bar";
+        bar.innerHTML = `
+            <span>${labelText}</span>
+            <button type="button" class="section-show-all-btn">عرض الصفحة كاملة</button>
+        `;
+        bar.querySelector(".section-show-all-btn").addEventListener("click", () => {
+            activateView("#");
+        });
+        parentSection.prepend(bar);
+    }
+
+    createBackBar(productsSection, "أنت الآن في قسم المنتجات");
+    createBackBar(dealsSection, "أنت الآن في قسم العروض الحصرية");
+
+    function setActiveLink(href) {
+        navLinks.forEach((a) => {
+            a.classList.toggle("active-link", a.getAttribute("href") === href);
+        });
+    }
+
+    function clearSectionModes() {
+        document.body.classList.remove("section-mode-products", "section-mode-deals");
+    }
+
+    function activateView(href) {
+        clearSectionModes();
+        setActiveLink(href || "#");
+
+        if (href === "#products") {
+            document.body.classList.add("section-mode-products");
+            if (productsSection) {
+                productsSection.classList.remove("reveal");
+                productsSection.classList.add("active", "liquid-section-focus");
+            }
+            if (typeof displayProducts === "function") displayProducts();
+            window.scrollTo({ top: 0, behavior: "instant" });
+            return;
+        }
+
+        if (href === "#deals") {
+            document.body.classList.add("section-mode-deals");
+            if (dealsSection) {
+                dealsSection.classList.remove("reveal");
+                dealsSection.classList.add("active", "liquid-section-focus");
+            }
+            window.scrollTo({ top: 0, behavior: "instant" });
+            return;
+        }
+
+        if (href === "#footer") {
+            const footerEl = document.getElementById("footer");
+            if (footerEl) {
+                footerEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            return;
+        }
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+            if (!href) return;
+            if (href === "#" || href.startsWith("#")) {
+                e.preventDefault();
+                activateView(href);
+            }
+        });
+    });
+
+    const shopNowBtn = document.querySelector(".shop-now-btn");
+    if (shopNowBtn) {
+        shopNowBtn.addEventListener("click", (e) => {
+            const href = shopNowBtn.getAttribute("href");
+            if (href === "#products") {
+                e.preventDefault();
+                activateView("#products");
+            }
+        });
+    }
+
+    const dealsFooterLink = document.querySelector('a[href="#deals"]:not(.header-links a)');
+    if (dealsFooterLink) {
+        dealsFooterLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            activateView("#deals");
+        });
+    }
+})();
