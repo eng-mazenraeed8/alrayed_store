@@ -1890,19 +1890,19 @@ body.page-animating .category-index {
 
 /* تشغيل الحركة مرة واحدة بعد فتح الصفحة */
 body.page-entered .top-nav-wrapper {
-    animation: pageEntranceFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageEntranceFade 1.0s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 body.page-entered .hero-text {
-    animation: pageEntranceUp 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    animation: pageEntranceUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 body.page-entered .hero-visual-frame {
-    animation: pageEntranceUp 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    animation: pageEntranceUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
 body.page-entered .category-index {
-    animation: pageEntranceUp 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+    animation: pageEntranceUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
 }
 
 /* ضمان ثبات العناصر بعد انتهاء الحركة وعدم تكرارها */

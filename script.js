@@ -35,7 +35,7 @@ function hidePageLoader() {
                     el.style.opacity = "1";
                     el.style.transform = "none";
                 });
-            }, 1700);
+            }, 1900);
         });
     }
 
