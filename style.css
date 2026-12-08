@@ -1857,74 +1857,56 @@ body {
 /* =====================================
    PAGE ENTRANCE ANIMATION (ONCE ON LOAD)
 ===================================== */
+/* =====================================
+   PAGE ENTRANCE ANIMATION (MOBILE + DESKTOP)
+===================================== */
 
-@keyframes pageEntranceUp {
+@keyframes alrayedSlideDown {
     0% {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translate3d(0, -16px, 0);
     }
     100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
-@keyframes pageEntranceFade {
+@keyframes alrayedSlideUp {
     0% {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translate3d(0, 28px, 0);
     }
     100% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
-/* تجهيز العناصر قبل بدء حركة الدخول فقط */
-body.page-animating .top-nav-wrapper,
-body.page-animating .hero-text,
-body.page-animating .hero-visual-frame,
-body.page-animating .category-index {
+body.alrayed-enter-ready .top-nav-wrapper,
+body.alrayed-enter-ready .hero-text,
+body.alrayed-enter-ready .hero-visual-frame,
+body.alrayed-enter-ready .category-index {
     opacity: 0;
+    transform: translate3d(0, 24px, 0);
 }
 
-/* تشغيل الحركة مرة واحدة بعد فتح الصفحة */
-body.page-entered .top-nav-wrapper {
-    animation: pageEntranceFade 1.0s cubic-bezier(0.22, 1, 0.36, 1) both;
+body.alrayed-enter-ready .top-nav-wrapper {
+    transform: translate3d(0, -14px, 0);
 }
 
-body.page-entered .hero-text {
-    animation: pageEntranceUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+body.alrayed-enter-active .top-nav-wrapper {
+    animation: alrayedSlideDown 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-body.page-entered .hero-visual-frame {
-    animation: pageEntranceUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+body.alrayed-enter-active .hero-text {
+    animation: alrayedSlideUp 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
 }
 
-body.page-entered .category-index {
-    animation: pageEntranceUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+body.alrayed-enter-active .hero-visual-frame {
+    animation: alrayedSlideUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
 }
 
-/* ضمان ثبات العناصر بعد انتهاء الحركة وعدم تكرارها */
-body.page-entered .top-nav-wrapper,
-body.page-entered .hero-text,
-body.page-entered .hero-visual-frame,
-body.page-entered .category-index {
-    will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    body.page-animating .top-nav-wrapper,
-    body.page-animating .hero-text,
-    body.page-animating .hero-visual-frame,
-    body.page-animating .category-index {
-        opacity: 1;
-    }
-
-    body.page-entered .top-nav-wrapper,
-    body.page-entered .hero-text,
-    body.page-entered .hero-visual-frame,
-    body.page-entered .category-index {
-        animation: none !important;
-    }
+body.alrayed-enter-active .category-index {
+    animation: alrayedSlideUp 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
 }

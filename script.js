@@ -11,51 +11,53 @@ function hidePageLoader() {
     }
 }
 // ======================================
+// ======================================
 // PAGE ENTRANCE ANIMATION (RUNS ONCE ON OPEN)
 // ======================================
 (function initOncePageEntrance() {
-    let entranceStarted = false;
+    let started = false;
+    let fallbackTimer = null;
 
-    document.body.classList.add("page-animating");
+    document.body.classList.add("alrayed-enter-ready");
 
-    function triggerPageEntrance() {
-        if (entranceStarted) return;
-        entranceStarted = true;
+    const targets = document.querySelectorAll(
+        ".top-nav-wrapper, .hero-text, .hero-visual-frame, .category-index"
+    );
+
+    function startEntrance() {
+        if (started) return;
+        started = true;
+        clearTimeout(fallbackTimer);
 
         requestAnimationFrame(() => {
-            document.body.classList.remove("page-animating");
-            document.body.classList.add("page-entered");
+            requestAnimationFrame(() => {
+                document.body.classList.remove("alrayed-enter-ready");
+                document.body.classList.add("alrayed-enter-active");
 
-            setTimeout(() => {
-                document.body.classList.remove("page-entered");
-                document.querySelectorAll(
-                    ".top-nav-wrapper, .hero-text, .hero-visual-frame, .category-index"
-                ).forEach((el) => {
-                    el.style.willChange = "auto";
-                    el.style.opacity = "1";
-                    el.style.transform = "none";
-                });
-            }, 1900);
+                setTimeout(() => {
+                    document.body.classList.remove("alrayed-enter-active");
+                    targets.forEach((el) => {
+                        el.style.opacity = "1";
+                        el.style.transform = "none";
+                    });
+                }, 1990);
+            });
         });
     }
 
-    const originalHideLoader = typeof hidePageLoader === "function" ? hidePageLoader : null;
-    if (originalHideLoader) {
-        window.hidePageLoader = function wrappedHidePageLoader() {
-            originalHideLoader();
-            setTimeout(triggerPageEntrance, 180);
+    const baseHideLoader = typeof hidePageLoader === "function" ? hidePageLoader : null;
+    if (baseHideLoader) {
+        window.hidePageLoader = function () {
+            baseHideLoader();
+            setTimeout(startEntrance, 220);
         };
     }
 
-    if (document.readyState === "complete") {
-        setTimeout(triggerPageEntrance, 650);
-    } else {
-        window.addEventListener("load", () => {
-            setTimeout(triggerPageEntrance, 650);
-        }, { once: true });
-    }
+    window.addEventListener("load", () => {
+        setTimeout(startEntrance, 750);
+    }, { once: true });
 
-    setTimeout(triggerPageEntrance, 2200);
+    fallbackTimer = setTimeout(startEntrance, 2200);
 })();
 
 
