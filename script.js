@@ -1350,3 +1350,147 @@ window.addEventListener("load", () => {
 displayProducts();
 updateCart();
 applyScrollAnimations();
+
+// ======================================
+// HEADER SECTION SWITCHER & SMOOTH FOCUS
+// ======================================
+(function initHeaderSectionSwitcher() {
+    const navLinks = document.querySelectorAll(".header-links a");
+    if (!navLinks.length) return;
+
+    function setActiveNav(targetHref) {
+        navLinks.forEach((link) => {
+            link.classList.toggle("active-link", link.getAttribute("href") === targetHref);
+        });
+    }
+
+    function focusSection(selector) {
+        const cleanId = selector && selector.startsWith("#") ? selector : "#home";
+        const targetEl = cleanId === "#" ? document.getElementById("home") : document.querySelector(cleanId);
+
+        setActiveNav(cleanId);
+
+        if (cleanId === "#" || cleanId === "#home") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+        }
+
+        if (!targetEl) return;
+
+        targetEl.style.display = "";
+        targetEl.classList.remove("reveal");
+        targetEl.classList.add("active");
+
+        targetEl.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        targetEl.classList.remove("section-focused");
+        void targetEl.offsetWidth;
+        targetEl.classList.add("section-focused");
+
+        setTimeout(() => {
+            targetEl.classList.remove("section-focused");
+        }, 700);
+    }
+
+    navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+            if (!href) return;
+
+            if (href === "#" || href.startsWith("#")) {
+                e.preventDefault();
+                focusSection(href);
+            }
+        });
+    });
+
+    const shopNowBtn = document.querySelector(".shop-now-btn");
+    if (shopNowBtn) {
+        shopNowBtn.addEventListener("click", (e) => {
+            const href = shopNowBtn.getAttribute("href");
+            if (href && href.startsWith("#")) {
+                e.preventDefault();
+                focusSection(href);
+            }
+        });
+    }
+
+    window.addEventListener("scroll", () => {
+        const scrollPos = window.scrollY + 180;
+        const dealsEl = document.getElementById("deals");
+        const productsEl = document.getElementById("products");
+        const footerEl = document.getElementById("footer");
+
+        if (footerEl && scrollPos >= footerEl.offsetTop) {
+            setActiveNav("#footer");
+        } else if (dealsEl && scrollPos >= dealsEl.offsetTop) {
+            setActiveNav("#deals");
+        } else if (productsEl && scrollPos >= productsEl.offsetTop) {
+            setActiveNav("#products");
+        } else {
+            setActiveNav("#");
+        }
+    }, { passive: true });
+})();
+
+// ======================================
+// LIQUID GLASS TRIGGER (LOAD & SECTION FOCUS)
+// ======================================
+(function initLiquidGlassMotion() {
+    const glassTargets = [
+        document.querySelector(".header"),
+        document.querySelector(".hero-visual-frame"),
+        document.querySelector(".deals-container")
+    ].filter(Boolean);
+
+    glassTargets.forEach((el) => el.classList.add("liquid-glass-surface"));
+
+    function triggerSweep(el) {
+        if (!el) return;
+        el.classList.add("liquid-glass-surface");
+        el.classList.remove("liquid-sweep-active");
+        void el.offsetWidth;
+        el.classList.add("liquid-sweep-active");
+
+        setTimeout(() => {
+            el.classList.remove("liquid-sweep-active");
+        }, 1250);
+    }
+
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            glassTargets.forEach((el, idx) => {
+                setTimeout(() => triggerSweep(el), idx * 180);
+            });
+        }, 850);
+    }, { once: true });
+
+    document.querySelectorAll(".header-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+            const href = link.getAttribute("href");
+            if (!href) return;
+
+            const sectionEl = href === "#"
+                ? document.querySelector(".hero-visual-frame")
+                : document.querySelector(href);
+
+            if (sectionEl) {
+                sectionEl.classList.remove("liquid-section-focus");
+                void sectionEl.offsetWidth;
+                sectionEl.classList.add("liquid-section-focus");
+
+                const sweepTarget = sectionEl.matches(".liquid-glass-surface")
+                    ? sectionEl
+                    : sectionEl.querySelector(".liquid-glass-surface, .deals-container, .hero-visual-frame");
+                triggerSweep(sweepTarget);
+
+                setTimeout(() => {
+                    sectionEl.classList.remove("liquid-section-focus");
+                }, 850);
+            }
+        });
+    });
+})();
