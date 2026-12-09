@@ -10,57 +10,6 @@ function hidePageLoader() {
         }, 800);
     }
 }
-// ======================================
-// ======================================
-// PAGE ENTRANCE ANIMATION (RUNS ONCE ON OPEN)
-// ======================================
-(function initOncePageEntrance() {
-    let started = false;
-    let fallbackTimer = null;
-
-    document.body.classList.add("alrayed-enter-ready");
-
-    const targets = document.querySelectorAll(
-        ".top-nav-wrapper, .hero-text, .hero-visual-frame, .category-index"
-    );
-
-    function startEntrance() {
-        if (started) return;
-        started = true;
-        clearTimeout(fallbackTimer);
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                document.body.classList.remove("alrayed-enter-ready");
-                document.body.classList.add("alrayed-enter-active");
-
-                setTimeout(() => {
-                    document.body.classList.remove("alrayed-enter-active");
-                    targets.forEach((el) => {
-                        el.style.opacity = "1";
-                        el.style.transform = "none";
-                    });
-                }, 1990);
-            });
-        });
-    }
-
-    const baseHideLoader = typeof hidePageLoader === "function" ? hidePageLoader : null;
-    if (baseHideLoader) {
-        window.hidePageLoader = function () {
-            baseHideLoader();
-            setTimeout(startEntrance, 220);
-        };
-    }
-
-    window.addEventListener("load", () => {
-        setTimeout(startEntrance, 750);
-    }, { once: true });
-
-    fallbackTimer = setTimeout(startEntrance, 2200);
-})();
-
-
 
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => setTimeout(hidePageLoader, 1100));
@@ -347,7 +296,7 @@ function showToast(message) {
 }
 
 // ======================================
-// 6. SCROLL REVEAL OBSERVER
+// 6. SCROLL REVEAL OBSERVER (CLEAR STAGGER)
 // ======================================
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -355,7 +304,7 @@ const revealObserver = new IntersectionObserver((entries) => {
             entry.target.classList.add("active");
         }
     });
-}, { threshold: 0.12 });
+}, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
 
 function applyScrollAnimations() {
     document.querySelectorAll(".section-heading, .category-index, .footer-column").forEach(sec => {
@@ -365,7 +314,7 @@ function applyScrollAnimations() {
 
     document.querySelectorAll(".product-card").forEach((card, index) => {
         card.classList.add("reveal");
-        card.style.transitionDelay = `${(index % 4) * 0.06}s`;
+        card.style.transitionDelay = `${(index % 4) * 0.09}s`;
         revealObserver.observe(card);
     });
 }
@@ -1352,94 +1301,58 @@ updateCart();
 applyScrollAnimations();
 
 // ======================================
-// HEADER SECTION SWITCHER & SMOOTH FOCUS
+// 20. SINGLE UNIFIED CONTROLLER:
+// ONCE ENTRANCE + LIQUID GLASS + SECTION VIEW
 // ======================================
-(function initHeaderSectionSwitcher() {
-    const navLinks = document.querySelectorAll(".header-links a");
-    if (!navLinks.length) return;
+(function initAlRayedUnifiedController() {
+    const navLinks = Array.from(document.querySelectorAll(".header-links a"));
+    const productsSection = document.getElementById("products");
+    const dealsSection = document.getElementById("deals");
+    const footerSection = document.getElementById("footer");
 
-    function setActiveNav(targetHref) {
-        navLinks.forEach((link) => {
-            link.classList.toggle("active-link", link.getAttribute("href") === targetHref);
+    // 1) Once-on-load entrance animation (smooth, clear timing)
+    let entranceStarted = false;
+    document.body.classList.add("alrayed-enter-ready");
+    const enterTargets = document.querySelectorAll(
+        ".top-nav-wrapper, .hero-text, .hero-visual-frame, .category-index"
+    );
+
+    function startOnceEntrance() {
+        if (entranceStarted) return;
+        entranceStarted = true;
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                document.body.classList.remove("alrayed-enter-ready");
+                document.body.classList.add("alrayed-enter-active");
+
+                setTimeout(() => {
+                    document.body.classList.remove("alrayed-enter-active");
+                    enterTargets.forEach((el) => {
+                        el.style.opacity = "1";
+                        el.style.transform = "none";
+                    });
+                }, 2350);
+            });
         });
     }
 
-    function focusSection(selector) {
-        const cleanId = selector && selector.startsWith("#") ? selector : "#home";
-        const targetEl = cleanId === "#" ? document.getElementById("home") : document.querySelector(cleanId);
-
-        setActiveNav(cleanId);
-
-        if (cleanId === "#" || cleanId === "#home") {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            return;
-        }
-
-        if (!targetEl) return;
-
-        targetEl.style.display = "";
-        targetEl.classList.remove("reveal");
-        targetEl.classList.add("active");
-
-        targetEl.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-        targetEl.classList.remove("section-focused");
-        void targetEl.offsetWidth;
-        targetEl.classList.add("section-focused");
-
-        setTimeout(() => {
-            targetEl.classList.remove("section-focused");
-        }, 700);
+    const baseHideLoader = typeof hidePageLoader === "function" ? hidePageLoader : null;
+    if (baseHideLoader) {
+        window.hidePageLoader = function wrappedHideLoader() {
+            baseHideLoader();
+            setTimeout(startOnceEntrance, 260);
+        };
     }
 
-    navLinks.forEach((link) => {
-        link.addEventListener("click", (e) => {
-            const href = link.getAttribute("href");
-            if (!href) return;
-
-            if (href === "#" || href.startsWith("#")) {
-                e.preventDefault();
-                focusSection(href);
-            }
-        });
-    });
-
-    const shopNowBtn = document.querySelector(".shop-now-btn");
-    if (shopNowBtn) {
-        shopNowBtn.addEventListener("click", (e) => {
-            const href = shopNowBtn.getAttribute("href");
-            if (href && href.startsWith("#")) {
-                e.preventDefault();
-                focusSection(href);
-            }
-        });
+    if (document.readyState === "complete") {
+        setTimeout(startOnceEntrance, 750);
+    } else {
+        window.addEventListener("load", () => setTimeout(startOnceEntrance, 750), { once: true });
     }
+    setTimeout(startOnceEntrance, 2300);
 
-    window.addEventListener("scroll", () => {
-        const scrollPos = window.scrollY + 180;
-        const dealsEl = document.getElementById("deals");
-        const productsEl = document.getElementById("products");
-        const footerEl = document.getElementById("footer");
-
-        if (footerEl && scrollPos >= footerEl.offsetTop) {
-            setActiveNav("#footer");
-        } else if (dealsEl && scrollPos >= dealsEl.offsetTop) {
-            setActiveNav("#deals");
-        } else if (productsEl && scrollPos >= productsEl.offsetTop) {
-            setActiveNav("#products");
-        } else {
-            setActiveNav("#");
-        }
-    }, { passive: true });
-})();
-
-// ======================================
-// LIQUID GLASS TRIGGER (LOAD & SECTION FOCUS)
-// ======================================
-(function initLiquidGlassMotion() {
+    // 2) Liquid Glass sweep helper
     const glassTargets = [
         document.querySelector(".header"),
         document.querySelector(".hero-visual-frame"),
@@ -1448,240 +1361,128 @@ applyScrollAnimations();
 
     glassTargets.forEach((el) => el.classList.add("liquid-glass-surface"));
 
-    function triggerSweep(el) {
+    function triggerLiquidSweep(el) {
         if (!el) return;
         el.classList.add("liquid-glass-surface");
         el.classList.remove("liquid-sweep-active");
         void el.offsetWidth;
         el.classList.add("liquid-sweep-active");
-
-        setTimeout(() => {
-            el.classList.remove("liquid-sweep-active");
-        }, 1250);
+        setTimeout(() => el.classList.remove("liquid-sweep-active"), 1550);
     }
 
     window.addEventListener("load", () => {
         setTimeout(() => {
-            glassTargets.forEach((el, idx) => {
-                setTimeout(() => triggerSweep(el), idx * 180);
+            glassTargets.forEach((el, i) => {
+                setTimeout(() => triggerLiquidSweep(el), i * 240);
             });
-        }, 850);
+        }, 950);
     }, { once: true });
 
-    document.querySelectorAll(".header-links a").forEach((link) => {
-        link.addEventListener("click", () => {
-            const href = link.getAttribute("href");
-            if (!href) return;
+    // 3) Section view switcher (click-only active state; no scroll hijacking)
+    function createViewBar(parent, text) {
+        if (!parent || parent.querySelector(".section-view-bar")) return;
+        const bar = document.createElement("div");
+        bar.className = "section-view-bar";
+        bar.innerHTML = `
+            <span>${text}</span>
+            <button type="button" class="section-show-all-btn">عرض الصفحة كاملة</button>
+        `;
+        bar.querySelector(".section-show-all-btn").addEventListener("click", () => {
+            switchSection("#");
+        });
+        parent.prepend(bar);
+    }
 
-            const sectionEl = href === "#"
-                ? document.querySelector(".hero-visual-frame")
-                : document.querySelector(href);
+    createViewBar(productsSection, "أنت الآن في قسم المنتجات");
+    createViewBar(dealsSection, "أنت الآن في قسم العروض");
 
-            if (sectionEl) {
-                sectionEl.classList.remove("liquid-section-focus");
-                void sectionEl.offsetWidth;
-                sectionEl.classList.add("liquid-section-focus");
+    function markActiveNav(targetHref) {
+        const normalized = targetHref === "#home" ? "#" : targetHref;
+        navLinks.forEach((a) => {
+            const linkHref = a.getAttribute("href") === "#home" ? "#" : a.getAttribute("href");
+            a.classList.toggle("active-link", linkHref === normalized);
+        });
+    }
 
-                const sweepTarget = sectionEl.matches(".liquid-glass-surface")
-                    ? sectionEl
-                    : sectionEl.querySelector(".liquid-glass-surface, .deals-container, .hero-visual-frame");
-                triggerSweep(sweepTarget);
+    function resetSectionModes() {
+        document.body.classList.remove("section-mode-products", "section-mode-deals");
+    }
 
-                setTimeout(() => {
-                    sectionEl.classList.remove("liquid-section-focus");
-                }, 850);
+    function focusLiquid(el) {
+        if (!el) return;
+        el.classList.remove("liquid-section-focus");
+        void el.offsetWidth;
+        el.classList.add("liquid-section-focus");
+
+        const sweepEl = el.matches(".liquid-glass-surface")
+            ? el
+            : el.querySelector(".liquid-glass-surface, .deals-container, .hero-visual-frame");
+        triggerLiquidSweep(sweepEl);
+
+        setTimeout(() => el.classList.remove("liquid-section-focus"), 1100);
+    }
+
+    function switchSection(rawHref) {
+        const href = !rawHref || rawHref === "#home" ? "#" : rawHref;
+        resetSectionModes();
+        markActiveNav(href);
+
+        try {
+            const nextUrl = href === "#" ? window.location.pathname : `${window.location.pathname}${href}`;
+            window.history.replaceState(null, "", nextUrl);
+        } catch (_) {}
+
+        if (href === "#products") {
+            document.body.classList.add("section-mode-products");
+            if (productsSection) {
+                productsSection.classList.remove("reveal");
+                productsSection.classList.add("active");
+                focusLiquid(productsSection);
             }
+            if (typeof displayProducts === "function") displayProducts();
+            window.scrollTo({ top: 0, behavior: "instant" });
+            return;
+        }
+
+        if (href === "#deals") {
+            document.body.classList.add("section-mode-deals");
+            if (dealsSection) {
+                dealsSection.classList.remove("reveal");
+                dealsSection.classList.add("active");
+                focusLiquid(dealsSection);
+            }
+            window.scrollTo({ top: 0, behavior: "instant" });
+            return;
+        }
+
+        if (href === "#footer") {
+            if (footerSection) {
+                footerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                focusLiquid(footerSection);
+            }
+            return;
+        }
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+        focusLiquid(document.querySelector(".hero-visual-frame"));
+    }
+
+    navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+            e.preventDefault();
+            switchSection(href);
         });
     });
-})();
 
-
-// ======================================
-// AL RAYED STORE - CLEAN SECTION VIEW,
-// ONCE ENTRANCE & LIQUID GLASS
-// ======================================
-(function initAlRayedCleanController() {
-  const navLinks = Array.from(document.querySelectorAll(".header-links a"));
-  const productsSection = document.getElementById("products");
-  const dealsSection = document.getElementById("deals");
-  const footerSection = document.getElementById("footer");
-
-  // 1) Once-on-load entrance animation
-  let entranceStarted = false;
-  document.body.classList.add("alrayed-enter-ready");
-  const enterTargets = document.querySelectorAll(
-    ".top-nav-wrapper, .hero-text, .hero-visual-frame, .category-index"
-  );
-
-  function startOnceEntrance() {
-    if (entranceStarted) return;
-    entranceStarted = true;
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.body.classList.remove("alrayed-enter-ready");
-        document.body.classList.add("alrayed-enter-active");
-
-        setTimeout(() => {
-          document.body.classList.remove("alrayed-enter-active");
-          enterTargets.forEach((el) => {
-            el.style.opacity = "1";
-            el.style.transform = "none";
-          });
-        }, 1800);
-      });
-    });
-  }
-
-  const baseHideLoader = typeof hidePageLoader === "function" ? hidePageLoader : null;
-  if (baseHideLoader) {
-    window.hidePageLoader = function wrappedHideLoader() {
-      baseHideLoader();
-      setTimeout(startOnceEntrance, 220);
-    };
-  }
-
-  if (document.readyState === "complete") {
-    setTimeout(startOnceEntrance, 700);
-  } else {
-    window.addEventListener("load", () => setTimeout(startOnceEntrance, 700), { once: true });
-  }
-  setTimeout(startOnceEntrance, 2200);
-
-  // 2) Liquid Glass sweep helper
-  const glassTargets = [
-    document.querySelector(".header"),
-    document.querySelector(".hero-visual-frame"),
-    document.querySelector(".deals-container")
-  ].filter(Boolean);
-
-  glassTargets.forEach((el) => el.classList.add("liquid-glass-surface"));
-
-  function triggerLiquidSweep(el) {
-    if (!el) return;
-    el.classList.add("liquid-glass-surface");
-    el.classList.remove("liquid-sweep-active");
-    void el.offsetWidth;
-    el.classList.add("liquid-sweep-active");
-    setTimeout(() => el.classList.remove("liquid-sweep-active"), 1250);
-  }
-
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      glassTargets.forEach((el, i) => {
-        setTimeout(() => triggerLiquidSweep(el), i * 180);
-      });
-    }, 850);
-  }, { once: true });
-
-  // 3) Section view switcher (no scroll hijacking of active-link)
-  function createViewBar(parent, text) {
-    if (!parent || parent.querySelector(".section-view-bar")) return;
-    const bar = document.createElement("div");
-    bar.className = "section-view-bar";
-    bar.innerHTML = `
-      <span>${text}</span>
-      <button type="button" class="section-show-all-btn">عرض الصفحة كاملة</button>
-    `;
-    bar.querySelector(".section-show-all-btn").addEventListener("click", () => {
-      switchSection("#");
-    });
-    parent.prepend(bar);
-  }
-
-  createViewBar(productsSection, "أنت الآن في قسم المنتجات");
-  createViewBar(dealsSection, "أنت الآن في قسم العروض");
-
-  function markActiveNav(targetHref) {
-    const normalized = targetHref === "#home" ? "#" : targetHref;
-    navLinks.forEach((a) => {
-      const linkHref = a.getAttribute("href") === "#home" ? "#" : a.getAttribute("href");
-      a.classList.toggle("active-link", linkHref === normalized);
-    });
-  }
-
-  function resetSectionModes() {
-    document.body.classList.remove("section-mode-products", "section-mode-deals");
-  }
-
-  function focusLiquid(el) {
-    if (!el) return;
-    el.classList.remove("liquid-section-focus");
-    void el.offsetWidth;
-    el.classList.add("liquid-section-focus");
-
-    const sweepEl = el.matches(".liquid-glass-surface")
-      ? el
-      : el.querySelector(".liquid-glass-surface, .deals-container, .hero-visual-frame");
-    triggerLiquidSweep(sweepEl);
-
-    setTimeout(() => el.classList.remove("liquid-section-focus"), 800);
-  }
-
-  function switchSection(rawHref) {
-    const href = !rawHref || rawHref === "#home" ? "#" : rawHref;
-    resetSectionModes();
-    markActiveNav(href);
-
-    try {
-      const nextUrl = href === "#" ? window.location.pathname : `${window.location.pathname}${href}`;
-      window.history.replaceState(null, "", nextUrl);
-    } catch {
-      // Ignore history API restrictions
+    const shopNowBtn = document.querySelector(".shop-now-btn");
+    if (shopNowBtn) {
+        shopNowBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            switchSection("#products");
+        });
     }
 
-    if (href === "#products") {
-      document.body.classList.add("section-mode-products");
-      if (productsSection) {
-        productsSection.classList.remove("reveal");
-        productsSection.classList.add("active");
-        focusLiquid(productsSection);
-      }
-      if (typeof displayProducts === "function") displayProducts();
-      window.scrollTo({ top: 0, behavior: "instant" });
-      return;
-    }
-
-    if (href === "#deals") {
-      document.body.classList.add("section-mode-deals");
-      if (dealsSection) {
-        dealsSection.classList.remove("reveal");
-        dealsSection.classList.add("active");
-        focusLiquid(dealsSection);
-      }
-      window.scrollTo({ top: 0, behavior: "instant" });
-      return;
-    }
-
-    if (href === "#footer") {
-      if (footerSection) {
-        footerSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        focusLiquid(footerSection);
-      }
-      return;
-    }
-
-    // Home / Full view
-    window.scrollTo({ top: 0, behavior: "instant" });
-    focusLiquid(document.querySelector(".hero-visual-frame"));
-  }
-
-  navLinks.forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const href = link.getAttribute("href");
-      if (!href || (!href.startsWith("#"))) return;
-      e.preventDefault();
-      switchSection(href);
-    });
-  });
-
-  const shopNowBtn = document.querySelector(".shop-now-btn");
-  if (shopNowBtn) {
-    shopNowBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      switchSection("#products");
-    });
-  }
-
-  markActiveNav("#");
+    markActiveNav("#");
 })();
