@@ -26,6 +26,63 @@ try {
 // 2. AL RAYED STORE - PRODUCTS & DEALS DATA
 // ======================================
 const products = [
+    // --- البوكس الأساسي + عروض إضافية (تظهر في العروض وفي شبكة المنتجات) ---
+    {
+        id: 99,
+        name: "بوكس التمور الملكية والعسل (عرض خاص)",
+        category: "dates",
+        categoryName: "عروض حصرية",
+        price: 119,
+        oldPrice: 155,
+        isDeal: true,
+        dealLabel: "عرض البوكس",
+        image: "assets/Gemini_Generated_Image_n1teven1teven1te.png"
+    },
+    {
+        id: 101,
+        name: "عرض 2 كجم تمر مجدول فاخر",
+        category: "dates",
+        categoryName: "عروض التمور",
+        price: 74,
+        oldPrice: 90,
+        isDeal: true,
+        dealLabel: "خصم 18%",
+        image: "https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg"
+    },
+    {
+        id: 102,
+        name: "عرض عبوتين عسل طبيعي صافي",
+        category: "food",
+        categoryName: "عروض العسل",
+        price: 58,
+        oldPrice: 70,
+        isDeal: true,
+        dealLabel: "وفر 12 ر.س",
+        image: "https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp"
+    },
+    {
+        id: 103,
+        name: "سلة الفواكه الموسمية الطازجة",
+        category: "fruits",
+        categoryName: "عروض الطازج",
+        price: 24,
+        oldPrice: 30,
+        isDeal: true,
+        dealLabel: "خصم 20%",
+        image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600"
+    },
+    {
+        id: 104,
+        name: "عرض زيت زيتون بكر + أرز بسمتي 5 كجم",
+        category: "food",
+        categoryName: "عروض المطبخ",
+        price: 54,
+        oldPrice: 66,
+        isDeal: true,
+        dealLabel: "وفر 12 ر.س",
+        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600"
+    },
+
     // --- خضروات ---
     {
         id: 1,
@@ -218,48 +275,6 @@ const products = [
         categoryName: "سناكس ومشروبات",
         price: 9,
         image: "https://images.unsplash.com/photo-1546173159-315724a31696?w=600"
-    },
-
-    // --- البوكس الأساسي + عروض إضافية ---
-    {
-        id: 99,
-        name: "بوكس التمور الملكية والعسل (عرض خاص)",
-        category: "dates",
-        categoryName: "عروض حصرية",
-        price: 119,
-        image: "assets/Gemini_Generated_Image_n1teven1teven1te.png"
-    },
-    {
-        id: 101,
-        name: "عرض 2 كجم تمر مجدول فاخر",
-        category: "dates",
-        categoryName: "عروض التمور",
-        price: 74,
-        image: "https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg"
-    },
-    {
-        id: 102,
-        name: "عرض عبوتين عسل طبيعي صافي",
-        category: "food",
-        categoryName: "عروض العسل",
-        price: 58,
-        image: "https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp"
-    },
-    {
-        id: 103,
-        name: "سلة الفواكه الموسمية الطازجة",
-        category: "fruits",
-        categoryName: "عروض الطازج",
-        price: 24,
-        image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600"
-    },
-    {
-        id: 104,
-        name: "عرض زيت زيتون بكر + أرز بسمتي 5 كجم",
-        category: "food",
-        categoryName: "عروض المطبخ",
-        price: 54,
-        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600"
     }
 ];
 
@@ -454,17 +469,16 @@ function renderExtraOffers() {
 }
 
 // ======================================
-// 8. DISPLAY PRODUCTS + FRAMED EDITORIAL CARDS
+// 8. DISPLAY PRODUCTS + DEALS INSIDE MAIN GRID
 // ======================================
 function updateCategoryCounts() {
-    const visibleProducts = products.filter(p => p.id < 99);
     const allCountEl = document.querySelector('[data-count-for="all"]');
-    if (allCountEl) allCountEl.textContent = visibleProducts.length;
+    if (allCountEl) allCountEl.textContent = products.length;
 
     ["vegetables", "fruits", "dates", "food", "snacks"].forEach(cat => {
         const el = document.querySelector(`[data-count-for="${cat}"]`);
         if (el) {
-            el.textContent = visibleProducts.filter(p => p.category === cat).length;
+            el.textContent = products.filter(p => p.category === cat).length;
         }
     });
 }
@@ -474,9 +488,9 @@ function displayProducts() {
     updateCategoryCounts();
 
     const filteredProducts = products.filter(product => {
-        if (product.id >= 99) return false;
         const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
-        const matchesSearch = product.name.includes(searchTerm);
+        const matchesSearch = product.name.includes(searchTerm) ||
+            (product.categoryName && product.categoryName.includes(searchTerm));
         return matchesCategory && matchesSearch;
     });
 
@@ -496,7 +510,13 @@ function displayProducts() {
         let noteHTML = "";
         let priceInnerHTML = `<span class="product-price">${formatPrice(product.price)}</span>`;
 
-        if (index % 3 === 0) {
+        if (product.isDeal) {
+            noteHTML = `<span class="deal-card-mark">${product.dealLabel || "عرض خاص"}</span>`;
+            const oldVal = product.oldPrice
+                ? product.oldPrice.toFixed(2)
+                : (product.price * 1.2).toFixed(2);
+            priceInnerHTML = `<span class="product-price">${product.price.toFixed(2)} ر.س</span><span class="old-price">${oldVal}</span>`;
+        } else if (index % 3 === 0) {
             noteHTML = `<span class="editorial-note gold-note">الأكثر طلبًا</span>`;
             const oldVal = (product.price * 1.2).toFixed(2);
             priceInnerHTML = `<span class="product-price">${product.price.toFixed(2)} ر.س</span><span class="old-price">${oldVal}</span>`;
