@@ -26,7 +26,7 @@ try {
 // 2. AL RAYED STORE - PRODUCTS & DEALS DATA
 // ======================================
 const products = [
-    // --- البوكس الأساسي + عروض إضافية (تظهر في العروض وفي شبكة المنتجات) ---
+    // --- البوكس الأساسي + عروض إضافية ---
     {
         id: 99,
         name: "بوكس التمور الملكية والعسل (عرض خاص)",
@@ -397,7 +397,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
 
 function applyScrollAnimations() {
-    document.querySelectorAll(".section-heading, .category-index, .footer-column, .deal-card").forEach(sec => {
+    document.querySelectorAll(".section-heading, .category-index, .footer-column, .deal-card, .grid-mega-offer-box").forEach(sec => {
         sec.classList.add("reveal");
         revealObserver.observe(sec);
     });
@@ -469,7 +469,7 @@ function renderExtraOffers() {
 }
 
 // ======================================
-// 8. DISPLAY PRODUCTS + DEALS INSIDE MAIN GRID
+// 8. DISPLAY PRODUCTS + DEALS + MEGA BOX
 // ======================================
 function updateCategoryCounts() {
     const allCountEl = document.querySelector('[data-count-for="all"]');
@@ -552,7 +552,66 @@ function displayProducts() {
         `;
     }).join("");
 
+    // بوكس العروض الكبير بالعداد أسفل شبكة المنتجات
+    const oldMegaBox = document.getElementById("gridMegaOfferBox");
+    if (oldMegaBox) oldMegaBox.remove();
+
+    const showMegaBox = selectedCategory === "all" && !searchTerm;
+    if (showMegaBox && filteredProducts.length > 0) {
+        const megaBox = document.createElement("div");
+        megaBox.id = "gridMegaOfferBox";
+        megaBox.className = "grid-mega-offer-box reveal active";
+
+        const hEl = document.getElementById("hoursVal");
+        const mEl = document.getElementById("minsVal");
+        const sEl = document.getElementById("secsVal");
+        const initH = hEl ? hEl.textContent : "14";
+        const initM = mEl ? mEl.textContent : "45";
+        const initS = sEl ? sEl.textContent : "30";
+
+        megaBox.innerHTML = `
+            <div class="grid-mega-offer-media">
+                <img src="assets/Gemini_Generated_Image_n1teven1teven1te.png" alt="بوكس التمور الملكية والعسل">
+            </div>
+            <div class="grid-mega-offer-content">
+                <span class="grid-mega-offer-badge">عرض البوكس الملكي لفترة محدودة</span>
+                <h3>بوكس التمور الملكية والعسل (عرض خاص)</h3>
+                <p>تشكيلة مختارة بعناية من أفخر التمور مع عسل طبيعي صافي وتغليف أنيق يناسب البيت والضيافة.</p>
+                <div class="grid-mega-timer" aria-label="الوقت المتبقي للعرض">
+                    <div class="grid-mega-timer-unit"><strong id="gridMegaHours">${initH}</strong><span>ساعة</span></div>
+                    <div class="grid-mega-timer-unit"><strong id="gridMegaMins">${initM}</strong><span>دقيقة</span></div>
+                    <div class="grid-mega-timer-unit"><strong id="gridMegaSecs">${initS}</strong><span>ثانية</span></div>
+                </div>
+                <div class="grid-mega-offer-footer">
+                    <div class="grid-mega-prices">
+                        <strong>119.00 ر.س</strong>
+                        <del>155.00 ر.س</del>
+                    </div>
+                    <button type="button" class="grid-mega-add-btn" id="gridMegaAddBtn">أضف البوكس للسلة</button>
+                </div>
+            </div>
+        `;
+
+        productsGrid.appendChild(megaBox);
+
+        const megaAddBtn = document.getElementById("gridMegaAddBtn");
+        if (megaAddBtn) {
+            megaAddBtn.addEventListener("click", () => {
+                addToCart(99);
+                openCart();
+            });
+        }
+    }
+
     applyScrollAnimations();
+
+    requestAnimationFrame(() => {
+        document.querySelectorAll("#products .product-card.reveal, #gridMegaOfferBox.reveal").forEach(el => {
+            el.classList.add("active");
+            el.style.opacity = "1";
+            el.style.transform = "none";
+        });
+    });
 }
 
 // ======================================
@@ -1121,22 +1180,32 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ======================================
-// 16. DEALS & AMBIENT UI
+// 16. DEALS TIMER & AMBIENT UI
 // ======================================
 let totalSeconds = (14 * 3600) + (45 * 60) + 30;
 const hoursEl = document.getElementById("hoursVal");
 const minsEl = document.getElementById("minsVal");
 const secsEl = document.getElementById("secsVal");
 
-if (hoursEl && minsEl && secsEl) {
-    setInterval(() => {
-        if (totalSeconds <= 0) totalSeconds = 12 * 3600;
-        totalSeconds--;
-        hoursEl.textContent = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
-        minsEl.textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
-        secsEl.textContent = String(totalSeconds % 60).padStart(2, "0");
-    }, 1000);
-}
+setInterval(() => {
+    if (totalSeconds <= 0) totalSeconds = 12 * 3600;
+    totalSeconds--;
+
+    const hStr = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+    const mStr = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+    const sStr = String(totalSeconds % 60).padStart(2, "0");
+
+    if (hoursEl) hoursEl.textContent = hStr;
+    if (minsEl) minsEl.textContent = mStr;
+    if (secsEl) secsEl.textContent = sStr;
+
+    const gHours = document.getElementById("gridMegaHours");
+    const gMins = document.getElementById("gridMegaMins");
+    const gSecs = document.getElementById("gridMegaSecs");
+    if (gHours) gHours.textContent = hStr;
+    if (gMins) gMins.textContent = mStr;
+    if (gSecs) gSecs.textContent = sStr;
+}, 1000);
 
 const orderDealBtn = document.getElementById("orderDealBtn");
 if (orderDealBtn) {
@@ -1311,16 +1380,22 @@ if (applyPromoBtn && promoInput) {
 async function syncCloudProducts() {
     if (!window.AlRayedDB || typeof window.AlRayedDB.loadCloudProducts !== "function") return;
     const extraProducts = await window.AlRayedDB.loadCloudProducts();
-    if (extraProducts.length > 0) {
+    if (Array.isArray(extraProducts) && extraProducts.length > 0) {
         extraProducts.forEach(item => {
-            if (!products.some(p => p.name === item.name)) {
+            const exists = products.some(
+                p => String(p.id) === String(item.id) || p.name.trim() === String(item.name || "").trim()
+            );
+            if (!exists && item.name) {
                 products.unshift({
-                    id: Number(item.id) || Date.now(),
+                    id: Number(item.id) || Date.now() + Math.floor(Math.random() * 1000),
                     name: item.name,
                     category: item.category || "dates",
                     categoryName: item.categoryName || "منتجات مميزة",
-                    price: Number(item.price),
-                    image: item.image
+                    price: Number(item.price) || 0,
+                    oldPrice: item.oldPrice ? Number(item.oldPrice) : undefined,
+                    isDeal: Boolean(item.isDeal),
+                    dealLabel: item.dealLabel || "عرض خاص",
+                    image: item.image || "assets/Gemini_Generated_Image_n1teven1teven1te.png"
                 });
             }
         });
@@ -1598,12 +1673,17 @@ applyScrollAnimations();
 
         if (href === "#deals") {
             document.body.classList.add("section-mode-deals");
+            if (typeof renderExtraOffers === "function") {
+                renderExtraOffers();
+            }
             if (dealsSection) {
                 dealsSection.classList.remove("reveal");
                 dealsSection.classList.add("active");
-                dealsSection.querySelectorAll(".deal-card, .deals-container").forEach(el => {
+                dealsSection.querySelectorAll(".deal-card, .deals-container, .deals-extra-wrapper").forEach(el => {
                     el.classList.remove("reveal");
                     el.classList.add("active");
+                    el.style.opacity = "1";
+                    el.style.transform = "none";
                 });
                 focusLiquid(dealsSection);
             }
