@@ -23,7 +23,7 @@ try {
 } catch (_) {}
 
 // ======================================
-// 2. AL RAYED STORE - PRODUCTS DATA
+// 2. AL RAYED STORE - PRODUCTS & DEALS DATA
 // ======================================
 const products = [
     // --- خضروات ---
@@ -220,7 +220,7 @@ const products = [
         image: "https://images.unsplash.com/photo-1546173159-315724a31696?w=600"
     },
 
-    // --- العرض الخاص ---
+    // --- البوكس الأساسي + عروض إضافية ---
     {
         id: 99,
         name: "بوكس التمور الملكية والعسل (عرض خاص)",
@@ -228,6 +228,81 @@ const products = [
         categoryName: "عروض حصرية",
         price: 119,
         image: "assets/Gemini_Generated_Image_n1teven1teven1te.png"
+    },
+    {
+        id: 101,
+        name: "عرض 2 كجم تمر مجدول فاخر",
+        category: "dates",
+        categoryName: "عروض التمور",
+        price: 74,
+        image: "https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg"
+    },
+    {
+        id: 102,
+        name: "عرض عبوتين عسل طبيعي صافي",
+        category: "food",
+        categoryName: "عروض العسل",
+        price: 58,
+        image: "https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp"
+    },
+    {
+        id: 103,
+        name: "سلة الفواكه الموسمية الطازجة",
+        category: "fruits",
+        categoryName: "عروض الطازج",
+        price: 24,
+        image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600"
+    },
+    {
+        id: 104,
+        name: "عرض زيت زيتون بكر + أرز بسمتي 5 كجم",
+        category: "food",
+        categoryName: "عروض المطبخ",
+        price: 54,
+        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600"
+    }
+];
+
+const extraOffers = [
+    {
+        id: 101,
+        title: "عرض 2 كجم تمر مجدول فاخر",
+        sub: "حبات مختارة بعناية وتغليف محكم يحفظ الطراوة.",
+        tag: "عروض التمور",
+        badge: "خصم 18%",
+        price: 74,
+        oldPrice: 90,
+        image: "https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg"
+    },
+    {
+        id: 102,
+        title: "عرض عبوتين عسل طبيعي",
+        sub: "مناسب للعائلة أو الهدايا بسعر توفير مميز.",
+        tag: "عروض العسل",
+        badge: "وفر 12 ر.س",
+        price: 58,
+        oldPrice: 70,
+        image: "https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp"
+    },
+    {
+        id: 103,
+        title: "سلة الفواكه الطازجة اليومية",
+        sub: "تشكيلة فواكه مختارة من أفضل المزارع يومياً.",
+        tag: "عروض الطازج",
+        badge: "خصم 20%",
+        price: 24,
+        oldPrice: 30,
+        image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600"
+    },
+    {
+        id: 104,
+        title: "باقة زيت الزيتون + أرز بسمتي",
+        sub: "تجهيز متكامل للمطبخ اليومي بسعر مخفض.",
+        tag: "عروض المطبخ",
+        badge: "وفر 12 ر.س",
+        price: 54,
+        oldPrice: 66,
+        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600"
     }
 ];
 
@@ -307,7 +382,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
 
 function applyScrollAnimations() {
-    document.querySelectorAll(".section-heading, .category-index, .footer-column").forEach(sec => {
+    document.querySelectorAll(".section-heading, .category-index, .footer-column, .deal-card").forEach(sec => {
         sec.classList.add("reveal");
         revealObserver.observe(sec);
     });
@@ -320,10 +395,69 @@ function applyScrollAnimations() {
 }
 
 // ======================================
-// 7. DISPLAY PRODUCTS + FRAMED EDITORIAL CARDS
+// 7. RENDER EXTRA DEALS CARDS IN #deals
+// ======================================
+function renderExtraOffers() {
+    const dealsSection = document.getElementById("deals");
+    const dealsContainer = document.querySelector(".deals-container");
+    if (!dealsSection || !dealsContainer) return;
+
+    let showcase = dealsSection.querySelector(".deals-extra-wrapper");
+    if (!showcase) {
+        showcase = document.createElement("div");
+        showcase.className = "deals-extra-wrapper";
+        showcase.innerHTML = `
+            <div class="deals-showcase-header">
+                <div>
+                    <span>SPECIAL BUNDLES & OFFERS</span>
+                    <h3>عروض إضافية لفترة محدودة</h3>
+                </div>
+            </div>
+            <div class="deals-grid" id="dealsGrid"></div>
+        `;
+        dealsContainer.after(showcase);
+    }
+
+    const dealsGrid = document.getElementById("dealsGrid");
+    if (!dealsGrid) return;
+
+    dealsGrid.innerHTML = extraOffers.map((offer, idx) => `
+        <article class="deal-card" style="transition-delay: ${idx * 0.08}s;">
+            <div class="deal-card-top">
+                <span class="deal-off-badge">${offer.badge}</span>
+                <span class="deal-tag-text">${offer.tag}</span>
+            </div>
+            <div class="deal-card-img">
+                <img src="${offer.image}" alt="${offer.title}" loading="lazy">
+            </div>
+            <h4 class="deal-card-title">${offer.title}</h4>
+            <p class="deal-card-sub">${offer.sub}</p>
+            <div class="deal-card-footer">
+                <div class="deal-prices">
+                    <strong>${offer.price.toFixed(2)} ر.س</strong>
+                    <del>${offer.oldPrice.toFixed(2)} ر.س</del>
+                </div>
+                <button type="button" class="deal-card-btn" data-deal-id="${offer.id}">
+                    أضف العرض
+                </button>
+            </div>
+        </article>
+    `).join("");
+
+    dealsGrid.querySelectorAll(".deal-card-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const dealId = Number(btn.dataset.dealId);
+            addToCart(dealId);
+            openCart();
+        });
+    });
+}
+
+// ======================================
+// 8. DISPLAY PRODUCTS + FRAMED EDITORIAL CARDS
 // ======================================
 function updateCategoryCounts() {
-    const visibleProducts = products.filter(p => p.id !== 99);
+    const visibleProducts = products.filter(p => p.id < 99);
     const allCountEl = document.querySelector('[data-count-for="all"]');
     if (allCountEl) allCountEl.textContent = visibleProducts.length;
 
@@ -340,7 +474,7 @@ function displayProducts() {
     updateCategoryCounts();
 
     const filteredProducts = products.filter(product => {
-        if (product.id === 99) return false;
+        if (product.id >= 99) return false;
         const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
         const matchesSearch = product.name.includes(searchTerm);
         return matchesCategory && matchesSearch;
@@ -402,7 +536,7 @@ function displayProducts() {
 }
 
 // ======================================
-// 8. CATEGORY & SEARCH
+// 9. CATEGORY & SEARCH
 // ======================================
 if (categories) {
     categories.addEventListener("click", (event) => {
@@ -430,7 +564,7 @@ if (searchInput) {
 }
 
 // ======================================
-// 9. CART FUNCTIONS
+// 10. CART FUNCTIONS
 // ======================================
 function saveCart() {
     localStorage.setItem("alRayedCart", JSON.stringify(cart));
@@ -528,7 +662,7 @@ function updateCart() {
 }
 
 // ======================================
-// 10. CART CONTROLS & DRAWER OPEN/CLOSE
+// 11. CART CONTROLS & DRAWER OPEN/CLOSE
 // ======================================
 if (cartItems) {
     cartItems.addEventListener("click", (event) => {
@@ -590,7 +724,7 @@ if (continueShopping) continueShopping.addEventListener("click", closeCartDrawer
 if (cartOverlay) cartOverlay.addEventListener("click", closeCartDrawer);
 
 // ======================================
-// 11. LIVE ORDER TRACKING (5 MINUTES TIMER)
+// 12. LIVE ORDER TRACKING (5 MINUTES TIMER)
 // ======================================
 const orderTrackerCard = document.getElementById("orderTrackerCard");
 const trackerBadge = document.getElementById("trackerBadge");
@@ -663,7 +797,7 @@ if (closeTracker) {
 renderOrderTracker();
 
 // ======================================
-// 12. PAYMENT METHODS & WHATSAPP CHECKOUT
+// 13. PAYMENT METHODS & WHATSAPP CHECKOUT
 // ======================================
 const customerName = document.getElementById("customerName");
 const customerPhone = document.getElementById("customerPhone");
@@ -792,7 +926,7 @@ if (checkoutBtn) {
 }
 
 // ======================================
-// 13. PRODUCT GRID CLICKS (CART, WISHLIST, QUICK VIEW)
+// 14. PRODUCT GRID CLICKS (CART, WISHLIST, QUICK VIEW)
 // ======================================
 const qvOverlay = document.getElementById("qvOverlay");
 const closeQv = document.getElementById("closeQv");
@@ -897,7 +1031,7 @@ if (qvOverlay) {
 }
 
 // ======================================
-// 14. AUTH MODAL (LOGIN / REGISTER)
+// 15. AUTH MODAL (LOGIN / REGISTER)
 // ======================================
 const loginBtn = document.querySelector(".login-btn");
 const authOverlay = document.getElementById("authOverlay");
@@ -967,7 +1101,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ======================================
-// 15. DEALS & AMBIENT UI
+// 16. DEALS & AMBIENT UI
 // ======================================
 let totalSeconds = (14 * 3600) + (45 * 60) + 30;
 const hoursEl = document.getElementById("hoursVal");
@@ -1046,7 +1180,7 @@ floatingWa.innerHTML = `<span class="wa-online-dot"></span> خدمة العمل�
 document.body.appendChild(floatingWa);
 
 // ======================================
-// 16. LEGAL POLICIES MODAL & PROMO CODE
+// 17. LEGAL POLICIES MODAL & PROMO CODE
 // ======================================
 const policiesContent = {
     privacy: {
@@ -1152,7 +1286,7 @@ if (applyPromoBtn && promoInput) {
 }
 
 // ======================================
-// 17. CLOUD PRODUCTS SYNC (FIREBASE)
+// 18. CLOUD PRODUCTS SYNC (FIREBASE)
 // ======================================
 async function syncCloudProducts() {
     if (!window.AlRayedDB || typeof window.AlRayedDB.loadCloudProducts !== "function") return;
@@ -1180,7 +1314,7 @@ window.addEventListener("load", () => {
 });
 
 // ======================================
-// 18. FLOATING PRODUCE MOTION & BUTTON LEAF BURST
+// 19. FLOATING PRODUCE MOTION & BUTTON LEAF BURST
 // ======================================
 (function initProduceAndLeafEffects() {
     const ambientBg = document.querySelector(".ambient-bg");
@@ -1276,7 +1410,7 @@ window.addEventListener("load", () => {
 })();
 
 // ======================================
-// 19. SEAMLESS MARQUEE & INITIAL RENDER
+// 20. SEAMLESS MARQUEE & INITIAL RENDER
 // ======================================
 (function fixSeamlessMarquee() {
     const track = document.querySelector(".marquee-track");
@@ -1296,12 +1430,13 @@ window.addEventListener("load", () => {
     track.innerHTML = baseHTML + baseHTML;
 })();
 
+renderExtraOffers();
 displayProducts();
 updateCart();
 applyScrollAnimations();
 
 // ======================================
-// 20. SINGLE UNIFIED CONTROLLER:
+// 21. SINGLE UNIFIED CONTROLLER:
 // ONCE ENTRANCE + LIQUID GLASS + SECTION VIEW
 // ======================================
 (function initAlRayedUnifiedController() {
@@ -1310,7 +1445,6 @@ applyScrollAnimations();
     const dealsSection = document.getElementById("deals");
     const footerSection = document.getElementById("footer");
 
-    // 1) Once-on-load entrance animation (smooth, clear timing)
     let entranceStarted = false;
     document.body.classList.add("alrayed-enter-ready");
     const enterTargets = document.querySelectorAll(
@@ -1352,7 +1486,6 @@ applyScrollAnimations();
     }
     setTimeout(startOnceEntrance, 2300);
 
-    // 2) Liquid Glass sweep helper
     const glassTargets = [
         document.querySelector(".header"),
         document.querySelector(".hero-visual-frame"),
@@ -1378,7 +1511,6 @@ applyScrollAnimations();
         }, 950);
     }, { once: true });
 
-    // 3) Section view switcher (click-only active state; no scroll hijacking)
     function createViewBar(parent, text) {
         if (!parent || parent.querySelector(".section-view-bar")) return;
         const bar = document.createElement("div");
@@ -1449,6 +1581,10 @@ applyScrollAnimations();
             if (dealsSection) {
                 dealsSection.classList.remove("reveal");
                 dealsSection.classList.add("active");
+                dealsSection.querySelectorAll(".deal-card, .deals-container").forEach(el => {
+                    el.classList.remove("reveal");
+                    el.classList.add("active");
+                });
                 focusLiquid(dealsSection);
             }
             window.scrollTo({ top: 0, behavior: "instant" });
