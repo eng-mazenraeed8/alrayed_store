@@ -2266,3 +2266,32 @@ body.section-mode-deals .section-view-bar {
         font-size: 21px;
     }
 }
+/* =====================================
+   FIX HUGE EMPTY SPACE BELOW PRODUCTS
+===================================== */
+
+#products,
+.products-section,
+.products-grid {
+    margin-bottom: 0 !important;
+    padding-bottom: 36px !important;
+    min-height: auto !important;
+    height: auto !important;
+}
+
+.products-grid {
+    display: grid !important;
+    grid-auto-rows: max-content !important;
+    align-content: start !important;
+}
+
+/* تأكد إن الكروت الظاهرة متفضلش مخفية بـ reveal */
+.products-grid .product-card.reveal:not(.active) {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+#deals {
+    margin-top: 24px !important;
+    padding-top: 24px !important;
+}

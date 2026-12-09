@@ -1722,3 +1722,11 @@ applyScrollAnimations();
 
     markActiveNav("#");
 })();
+// ضمان إظهار جميع الكروت فوراً وعدم ترك فراغ أسفل الشبكة
+    requestAnimationFrame(() => {
+        document.querySelectorAll("#products .product-card.reveal").forEach(card => {
+            card.classList.add("active");
+            card.style.opacity = "1";
+            card.style.transform = "none";
+        });
+    });
