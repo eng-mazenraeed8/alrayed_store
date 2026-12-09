@@ -47,7 +47,7 @@ const products = [
         oldPrice: 90,
         isDeal: true,
         dealLabel: "خصم 18%",
-        image: "https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg"
+        image: "[https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg](https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg)"
     },
     {
         id: 102,
@@ -58,7 +58,7 @@ const products = [
         oldPrice: 70,
         isDeal: true,
         dealLabel: "وفر 12 ر.س",
-        image: "https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp"
+        image: "[https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp](https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp)"
     },
     {
         id: 103,
@@ -69,7 +69,7 @@ const products = [
         oldPrice: 30,
         isDeal: true,
         dealLabel: "خصم 20%",
-        image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600"
+        image: "[https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600](https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600)"
     },
     {
         id: 104,
@@ -80,7 +80,7 @@ const products = [
         oldPrice: 66,
         isDeal: true,
         dealLabel: "وفر 12 ر.س",
-        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600"
+        image: "[https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600](https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600)"
     },
 
     // --- خضروات ---
@@ -90,7 +90,7 @@ const products = [
         category: "vegetables",
         categoryName: "خضروات",
         price: 4.5,
-        image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600"
+        image: "[https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600](https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600)"
     },
     {
         id: 2,
@@ -98,7 +98,7 @@ const products = [
         category: "vegetables",
         categoryName: "خضروات",
         price: 5,
-        image: "https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=600"
+        image: "[https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=600](https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=600)"
     },
     {
         id: 3,
@@ -106,7 +106,7 @@ const products = [
         category: "vegetables",
         categoryName: "خضروات",
         price: 6,
-        image: "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=600"
+        image: "[https://images.unsplash.com/photo-1445282768818-728615cc910a?w=600](https://images.unsplash.com/photo-1445282768818-728615cc910a?w=600)"
     },
     {
         id: 12,
@@ -114,7 +114,7 @@ const products = [
         category: "vegetables",
         categoryName: "خضروات",
         price: 8,
-        image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=600"
+        image: "[https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=600](https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=600)"
     },
 
     // --- فواكه ---
@@ -124,7 +124,7 @@ const products = [
         category: "fruits",
         categoryName: "فواكه",
         price: 9,
-        image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600"
+        image: "[https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600](https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=600)"
     },
     {
         id: 5,
@@ -132,7 +132,7 @@ const products = [
         category: "fruits",
         categoryName: "فواكه",
         price: 7,
-        image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600"
+        image: "[https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600](https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600)"
     },
     {
         id: 6,
@@ -140,7 +140,7 @@ const products = [
         category: "fruits",
         categoryName: "فواكه",
         price: 6.5,
-        image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=600"
+        image: "[https://images.unsplash.com/photo-1547514701-42782101795e?w=600](https://images.unsplash.com/photo-1547514701-42782101795e?w=600)"
     },
     {
         id: 11,
@@ -148,7 +148,7 @@ const products = [
         category: "fruits",
         categoryName: "فواكه",
         price: 12,
-        image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600"
+        image: "[https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600](https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600)"
     },
 
     // --- تمور سعودية فاخرة ---
@@ -158,7 +158,7 @@ const products = [
         category: "dates",
         categoryName: "تمور",
         price: 28,
-        image: "https://i.ebayimg.com/images/g/Na8AAOSwqCpmOn42/s-l1600.webp"
+        image: "[https://i.ebayimg.com/images/g/Na8AAOSwqCpmOn42/s-l1600.webp](https://i.ebayimg.com/images/g/Na8AAOSwqCpmOn42/s-l1600.webp)"
     },
     {
         id: 8,
@@ -166,7 +166,7 @@ const products = [
         category: "dates",
         categoryName: "تمور",
         price: 45,
-        image: "https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg"
+        image: "[https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg](https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg)"
     },
     {
         id: 21,
@@ -174,7 +174,7 @@ const products = [
         category: "dates",
         categoryName: "تمور",
         price: 55,
-        image: "https://m.media-amazon.com/images/I/91j2btmiJ+L.jpg"
+        image: "[https://m.media-amazon.com/images/I/91j2btmiJ+L.jpg](https://m.media-amazon.com/images/I/91j2btmiJ+L.jpg)"
     },
     {
         id: 22,
@@ -182,7 +182,7 @@ const products = [
         category: "dates",
         categoryName: "تمور",
         price: 22,
-        image: "https://cdn.mafrservices.com/sys-master-root/h14/h06/11148243337246/571066_main.jpg?im=Resize=376"
+        image: "[https://cdn.mafrservices.com/sys-master-root/h14/h06/11148243337246/571066_main.jpg?im=Resize=376](https://cdn.mafrservices.com/sys-master-root/h14/h06/11148243337246/571066_main.jpg?im=Resize=376)"
     },
     {
         id: 23,
@@ -190,7 +190,7 @@ const products = [
         category: "dates",
         categoryName: "تمور",
         price: 34,
-        image: "https://i.ebayimg.com/images/g/eqMAAOSwloJlNNtL/s-l1600.webp"
+        image: "[https://i.ebayimg.com/images/g/eqMAAOSwloJlNNtL/s-l1600.webp](https://i.ebayimg.com/images/g/eqMAAOSwloJlNNtL/s-l1600.webp)"
     },
 
     // --- مواد غذائية ---
@@ -200,7 +200,7 @@ const products = [
         category: "food",
         categoryName: "مواد غذائية",
         price: 35,
-        image: "https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp"
+        image: "[https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp](https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp)"
     },
     {
         id: 10,
@@ -208,7 +208,7 @@ const products = [
         category: "food",
         categoryName: "مواد غذائية",
         price: 28,
-        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600"
+        image: "[https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600](https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600)"
     },
     {
         id: 13,
@@ -216,7 +216,7 @@ const products = [
         category: "food",
         categoryName: "مواد غذائية",
         price: 38,
-        image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600"
+        image: "[https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600](https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600)"
     },
     {
         id: 14,
@@ -224,7 +224,7 @@ const products = [
         category: "food",
         categoryName: "مواد غذائية",
         price: 9.5,
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHf073WoZH3FkDhOSjzbDjwiS39hS-7cfqimNbPoT1TQ&s=10"
+        image: "[https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHf073WoZH3FkDhOSjzbDjwiS39hS-7cfqimNbPoT1TQ&s=10](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHf073WoZH3FkDhOSjzbDjwiS39hS-7cfqimNbPoT1TQ&s=10)"
     },
     {
         id: 15,
@@ -232,7 +232,7 @@ const products = [
         category: "food",
         categoryName: "مواد غذائية",
         price: 16,
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6vqvQTB33nvQrG3pBuJYMuKt9LYv8AF7eA5VptvQIcg&s=10"
+        image: "[https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6vqvQTB33nvQrG3pBuJYMuKt9LYv8AF7eA5VptvQIcg&s=10](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6vqvQTB33nvQrG3pBuJYMuKt9LYv8AF7eA5VptvQIcg&s=10)"
     },
     {
         id: 16,
@@ -240,7 +240,7 @@ const products = [
         category: "food",
         categoryName: "مواد غذائية",
         price: 6,
-        image: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=600"
+        image: "[https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=600](https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=600)"
     },
 
     // --- سناكس وعصائر ---
@@ -250,7 +250,7 @@ const products = [
         category: "snacks",
         categoryName: "سناكس ومشروبات",
         price: 5.5,
-        image: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600"
+        image: "[https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600](https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600)"
     },
     {
         id: 18,
@@ -258,7 +258,7 @@ const products = [
         category: "snacks",
         categoryName: "سناكس ومشروبات",
         price: 5.5,
-        image: "https://images.unsplash.com/photo-1621447504864-d8686e12698c?w=600"
+        image: "[https://images.unsplash.com/photo-1621447504864-d8686e12698c?w=600](https://images.unsplash.com/photo-1621447504864-d8686e12698c?w=600)"
     },
     {
         id: 19,
@@ -266,7 +266,7 @@ const products = [
         category: "snacks",
         categoryName: "سناكس ومشروبات",
         price: 8,
-        image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600"
+        image: "[https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600](https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600)"
     },
     {
         id: 20,
@@ -274,7 +274,7 @@ const products = [
         category: "snacks",
         categoryName: "سناكس ومشروبات",
         price: 9,
-        image: "https://images.unsplash.com/photo-1546173159-315724a31696?w=600"
+        image: "[https://images.unsplash.com/photo-1546173159-315724a31696?w=600](https://images.unsplash.com/photo-1546173159-315724a31696?w=600)"
     }
 ];
 
@@ -287,7 +287,7 @@ const extraOffers = [
         badge: "خصم 18%",
         price: 74,
         oldPrice: 90,
-        image: "https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg"
+        image: "[https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg](https://cdn.salla.sa/bvYXx/MVjVJcdTBmyxcb2pK56EfAZ4YtLqdkWkkXroSWmF.jpg)"
     },
     {
         id: 102,
@@ -297,7 +297,7 @@ const extraOffers = [
         badge: "وفر 12 ر.س",
         price: 58,
         oldPrice: 70,
-        image: "https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp"
+        image: "[https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp](https://i.ebayimg.com/images/g/XrkAAOSwvkdl9i02/s-l1600.webp)"
     },
     {
         id: 103,
@@ -307,7 +307,7 @@ const extraOffers = [
         badge: "خصم 20%",
         price: 24,
         oldPrice: 30,
-        image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600"
+        image: "[https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600](https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600)"
     },
     {
         id: 104,
@@ -317,7 +317,7 @@ const extraOffers = [
         badge: "وفر 12 ر.س",
         price: 54,
         oldPrice: 66,
-        image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600"
+        image: "[https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600](https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600)"
     }
 ];
 
@@ -995,7 +995,7 @@ if (checkoutBtn) {
         closeCartDrawer();
 
         const cleanPhone = String(STORE_WHATSAPP).replace(/\D/g, "");
-        const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(orderDetails)}`;
+        const whatsappUrl = `[https://api.whatsapp.com/send?phone=$](https://api.whatsapp.com/send?phone=$){cleanPhone}&text=${encodeURIComponent(orderDetails)}`;
 
         showToast("تم تأكيد طلبك، جاري فتح واتساب...");
         setTimeout(() => {
@@ -1262,7 +1262,7 @@ backToTopBtn.addEventListener("click", () => {
 
 const floatingWa = document.createElement("a");
 floatingWa.classList.add("floating-wa");
-floatingWa.href = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent("مرحباً متجر الرايد، أود الاستفسار عن المنتجات")}`;
+floatingWa.href = `[https://wa.me/$](https://wa.me/$){STORE_WHATSAPP}?text=${encodeURIComponent("مرحباً متجر الرايد، أود الاستفسار عن المنتجات")}`;
 floatingWa.target = "_blank";
 floatingWa.rel = "noopener noreferrer";
 floatingWa.innerHTML = `<span class="wa-online-dot"></span> خدمة العملاء`;
@@ -1722,11 +1722,83 @@ applyScrollAnimations();
 
     markActiveNav("#");
 })();
-// ضمان إظهار جميع الكروت فوراً وعدم ترك فراغ أسفل الشبكة
-    requestAnimationFrame(() => {
-        document.querySelectorAll("#products .product-card.reveal").forEach(card => {
-            card.classList.add("active");
-            card.style.opacity = "1";
-            card.style.transform = "none";
+// ======================================
+// 22. ENHANCED PAGE & 3D CARD ANIMATIONS
+// ======================================
+(function initEnhancedAnimations() {
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
+    // 1. مراقب ظهور العناصر تدريجياً عند التمرير (Staggered Scroll Reveal)
+    const enhancedObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.add("active");
+            el.style.opacity = "1";
+            el.style.transform = "translate3d(0, 0, 0) scale(1)";
+            observer.unobserve(el);
         });
+    }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -20px 0px"
     });
+
+    function bindAnimationsToElements() {
+        // السكاشن الرئيسية
+        document.querySelectorAll(
+            ".hero-text, .hero-visual-frame, .section-heading, .category-index, .deals-container, .deals-showcase-header, .grid-mega-offer-box, .footer-column"
+        ).forEach((sec, idx) => {
+            if (!sec.dataset.animBound) {
+                sec.dataset.animBound = "1";
+                sec.classList.add("reveal");
+                sec.style.transitionDelay = `${Math.min(idx * 0.06, 0.3)}s`;
+                enhancedObserver.observe(sec);
+            }
+        });
+
+        // كروت المنتجات والعروض بتأخير متدرج (Stagger)
+        document.querySelectorAll(".product-card, .deal-card").forEach((card, idx) => {
+            if (!card.dataset.animBound) {
+                card.dataset.animBound = "1";
+                card.classList.add("reveal");
+                card.style.transitionDelay = `${(idx % 4) * 0.08}s`;
+                enhancedObserver.observe(card);
+            }
+
+            // تأثير 3D Tilt عند تحريك الماوس (على الديسكتوب فقط)
+            if (!isTouchDevice && !card.dataset.tiltBound) {
+                card.dataset.tiltBound = "1";
+
+                card.addEventListener("mousemove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+
+                    card.style.transition = "transform 0.1s ease-out, box-shadow 0.3s ease";
+                    card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
+                });
+
+                card.addEventListener("mouseleave", () => {
+                    card.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease";
+                    card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
+                });
+            }
+        });
+    }
+
+    // تشغيل عند تحميل الصفحة وبعد إعادة رسم المنتجات (فلترة أو بحث)
+    bindAnimationsToElements();
+
+    const gridEl = document.getElementById("productsGrid");
+    if (gridEl) {
+        const mutationObs = new MutationObserver(() => {
+            bindAnimationsToElements();
+        });
+        mutationObs.observe(gridEl, { childList: true });
+    }
+})();
